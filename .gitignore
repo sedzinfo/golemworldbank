@@ -14,3 +14,9 @@ rsconnect/shinyapps.io/sedzinfo/golemworldbank.dcf
 # built vignettes, left by devtools::build_vignettes()
 /doc/
 /Meta/
+
+# raw World Bank downloads read by financial_indicators.R: kept on disk only. They are over
+# GitHub's 100 MB limit for normal files, and Git LFS is not used on purpose: every download
+# of an LFS file counts against the account's monthly LFS bandwidth (see README, Update data)
+/data-raw/WDI_CSV.zip
+/data-raw/WDICSV.csv

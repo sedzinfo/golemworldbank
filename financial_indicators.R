@@ -6,18 +6,18 @@ cat("\014")
 graphics.off()
 directory<-paste0(dirname(rstudioapi::getActiveDocumentContext()$path),"/")
 # download.file("https://databank.worldbank.org/data/download/WDI_CSV.zip",
-#               paste0(directory,"data/WDI_CSV.zip"),
+#               paste0(directory,"data-raw/WDI_CSV.zip"),
 #               method="libcurl",quiet=FALSE,mode="w",
 #               cacheOK=FALSE,extra=getOption("download.file.extra"),headers=NULL)
-unzip(zipfile=paste0(directory,"data/WDI_CSV.zip"),
-      exdir=paste0(directory,"data/"),
+unzip(zipfile=paste0(directory,"data-raw/WDI_CSV.zip"),
+      exdir=paste0(directory,"data-raw/"),
       files=c("WDICSV.csv"),list=FALSE,overwrite=TRUE,junkpaths=FALSE,
       unzip="internal",setTimes=FALSE)
-df_wdi<-read.csv(paste0(directory,"data/WDICSV.csv"),
+df_wdi<-read.csv(paste0(directory,"data-raw/WDICSV.csv"),
                  stringsAsFactors=FALSE,
                  check.names=FALSE,
                  na.strings="")
-country_code<-read.csv(paste0(directory,"data/WDICountry.csv"),
+country_code<-read.csv(paste0(directory,"data-raw/WDICountry.csv"),
                        stringsAsFactors=FALSE,
                        check.names=FALSE,
                        na.strings="")
@@ -107,7 +107,7 @@ row.names(mfi_population)<-NULL
 # Topic and definition of each indicator, for the Index tab. Joined on the code,
 # not the name: WDISeries.csv words ~100 names differently from WDICSV.csv
 # ("Adjusted savings, ..." vs "Adjusted savings: ...").
-series<-read.csv(unz(paste0(directory,"data/WDI_CSV.zip"),"WDISeries.csv",encoding="UTF-8-BOM"),
+series<-read.csv(unz(paste0(directory,"data-raw/WDI_CSV.zip"),"WDISeries.csv",encoding="UTF-8-BOM"),
                  stringsAsFactors=FALSE,
                  check.names=FALSE,
                  na.strings="")

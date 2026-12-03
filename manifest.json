@@ -2473,15 +2473,6 @@
     "data/mfi.rda": {
       "checksum": "b9b01f9cd33a8533fcfdfc4a70b49d1b"
     },
-    "data/WDI_CSV.zip": {
-      "checksum": "563eb6f5de143766108e160aca7bae09"
-    },
-    "data/WDICountry.csv": {
-      "checksum": "13e35e66febb2c24b5dec99dae72e6f6"
-    },
-    "data/WDICSV.csv": {
-      "checksum": "b1d508e9b849d84ad81f77f2f3975393"
-    },
     "DESCRIPTION": {
       "checksum": "085047b0fc6cc4bcac94d7ffd7c9c219"
     },
