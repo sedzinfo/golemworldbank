@@ -128,21 +128,16 @@
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
-<h4 id="from-a-clone-of-the-repository-with-git-lfs">From a clone of the repository, with Git LFS<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository-with-git-lfs"></a>
+<h4 id="from-a-clone-of-the-repository">From a clone of the repository<a class="anchor" aria-label="anchor" href="#from-a-clone-of-the-repository"></a>
 </h4>
-<p>The package data are normal files in the repository. Only the raw World Bank downloads that <code>financial_indicators.R</code> reads (in <code>data/</code> and <code>data-raw/</code>) are stored with <a href="https://git-lfs.com" class="external-link">Git LFS</a>: you need them, and Git LFS, only to regenerate the data (see <a href="#update-data">Update data</a>). Without Git LFS, the clone and the installation below still work, and those files stay small pointer files.</p>
-<p><strong>1. Install <a href="https://git-scm.com/downloads" class="external-link">Git</a> and Git LFS</strong>, once per computer. Git for Windows includes Git LFS; on macOS run <code>brew install git-lfs</code>, on Ubuntu or Debian <code>sudo apt install git-lfs</code>, or use the installer from <a href="https://git-lfs.com" class="external-link">git-lfs.com</a>. Then turn it on:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">git</span> lfs install</span></code></pre></div>
-<p><strong>2. Clone the repository and download the LFS files:</strong></p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sedzinfo/golemworldbank.git</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="bu">cd</span> golemworldbank</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">git</span> lfs pull</span></code></pre></div>
-<p><code>git lfs ls-files</code> lists the files in Git LFS. If you cloned before installing Git LFS, they are small pointer files: run <code>git lfs install</code> and <code>git lfs pull</code> to download them.</p>
+<p><strong>1. Install <a href="https://git-scm.com/downloads" class="external-link">Git</a></strong>, once per computer.</p>
+<p><strong>2. Clone the repository:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sedzinfo/golemworldbank.git</span></code></pre></div>
 <p><strong>3. Install the package from the clone:</strong></p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span>   <span class="co"># once</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install.html" class="external-link">local_install</a></span><span class="op">(</span><span class="st">"path/to/golemworldbank"</span><span class="op">)</span></span></code></pre></div>
-<p>To update it later, run <code>git pull</code> and <code>git lfs pull</code> in the clone, and install again.</p>
+<p>To update it later, run <code>git pull</code> in the clone, and install again.</p>
 </div>
 </div>
 </div>
@@ -160,7 +155,7 @@
 <div class="section level2">
 <h2 id="update-data">Update data<a class="anchor" aria-label="anchor" href="#update-data"></a>
 </h2>
-<p>In order to update the data: 1. run the financial_indicators.R script 2. run the generate_package.R script</p>
+<p>In order to update the data: 1. download <a href="https://databank.worldbank.org/data/download/WDI_CSV.zip" class="external-link">WDI_CSV.zip</a> (about 280 MB) into <code>data-raw/</code>: the raw World Bank files are kept out of the repository (they are over GitHub’s 100 MB file limit) 2. run the financial_indicators.R script 3. run the generate_package.R script</p>
 <p>The data updates almost yearly so there is no need for frequent updates</p>
 </div>
 <div class="section level2">

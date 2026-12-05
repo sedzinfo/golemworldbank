@@ -23,7 +23,7 @@ pre.sourceCode code {
   white-space: inherit;
 }
 
-/* Footer like https://sedzinfo.github.io/: one centred line of small grey text under a full-width rule,
+/* Footer like https://sedzinfo.github.io/: one centered line of small gray text under a full-width rule,
    with a link back to the home page at the right */
 footer {
   display: grid;
@@ -52,7 +52,7 @@ footer a {
   color: inherit;
 }
 
-/* on phones the two parts stack, centred */
+/* on phones the two parts stack, centered */
 @media (max-width: 575.98px) {
   footer {
     grid-template-columns: 1fr;

@@ -55,13 +55,7 @@ installs the packages golemworldbank needs.
 
 #### From R-universe (recommended)
 
-``` r
-
-install.packages(
-  "golemworldbank",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
-)
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemworldbank"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [R-universe](https://sedzinfo.r-universe.dev/golemworldbank) builds
 golemworldbank from this repository after every change, ready to install
@@ -69,11 +63,7 @@ on Windows, macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-``` r
-
-install.packages("pak")   # once
-pak::pak("sedzinfo/golemworldbank")
-```
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemworldbank"``)`
 
 #### From the release tarball
 
@@ -82,53 +72,23 @@ release](https://github.com/sedzinfo/golemworldbank/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-``` r
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz"``)`
 
-install.packages("pak")   # once
-pak::pak("url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz")
-```
+#### From a clone of the repository
 
-#### From a clone of the repository, with Git LFS
+**1. Install [Git](https://git-scm.com/downloads)**, once per computer.
 
-The package data are normal files in the repository. Only the raw World
-Bank downloads that `financial_indicators.R` reads (in `data/` and
-`data-raw/`) are stored with [Git LFS](https://git-lfs.com): you need
-them, and Git LFS, only to regenerate the data (see [Update
-data](#update-data)). Without Git LFS, the clone and the installation
-below still work, and those files stay small pointer files.
-
-**1. Install [Git](https://git-scm.com/downloads) and Git LFS**, once
-per computer. Git for Windows includes Git LFS; on macOS run
-`brew install git-lfs`, on Ubuntu or Debian `sudo apt install git-lfs`,
-or use the installer from [git-lfs.com](https://git-lfs.com). Then turn
-it on:
-
-``` bash
-git lfs install
-```
-
-**2. Clone the repository and download the LFS files:**
+**2. Clone the repository:**
 
 ``` bash
 git clone https://github.com/sedzinfo/golemworldbank.git
-cd golemworldbank
-git lfs pull
 ```
-
-`git lfs ls-files` lists the files in Git LFS. If you cloned before
-installing Git LFS, they are small pointer files: run `git lfs install`
-and `git lfs pull` to download them.
 
 **3. Install the package from the clone:**
 
-``` r
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemworldbank"``)`
 
-install.packages("pak")   # once
-pak::local_install("path/to/golemworldbank")
-```
-
-To update it later, run `git pull` and `git lfs pull` in the clone, and
-install again.
+To update it later, run `git pull` in the clone, and install again.
 
 ## Usage
 
@@ -148,8 +108,11 @@ tab](reference/figures/worldbank8.png)
 
 ## Update data
 
-In order to update the data: 1. run the financial_indicators.R script 2.
-run the generate_package.R script
+In order to update the data: 1. download
+[WDI_CSV.zip](https://databank.worldbank.org/data/download/WDI_CSV.zip)
+(about 280 MB) into `data-raw/`: the raw World Bank files are kept out
+of the repository (they are over GitHub’s 100 MB file limit) 2. run the
+financial_indicators.R script 3. run the generate_package.R script
 
 The data updates almost yearly so there is no need for frequent updates
 
