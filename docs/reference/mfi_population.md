@@ -55,12 +55,12 @@ World Bank Open Data (<https://data.worldbank.org>).
 ``` r
 # \donttest{
 head(mfi_population)
-#>   Country Name                                                Indicator Name Year     value   age    unit    sex
-#> 1        Aruba            Population ages 40-44, male (% of male population) 1960 4.7785742 40-44 Percent   Male
-#> 2        Aruba        Population ages 40-44, female (% of female population) 1960 4.8538127 40-44 Percent Female
-#> 3        Aruba            Population ages 75-79, male (% of male population) 1960 0.3963624 75-79 Percent   Male
-#> 4        Aruba Population ages 80 and above, female (% of female population) 1960 0.4601364   80+ Percent Female
-#> 5        Aruba     Population ages 80 and above, male (% of male population) 1960 0.2704154   80+ Percent   Male
-#> 6        Aruba            Population ages 60-64, male (% of male population) 1960 1.6780575 60-64 Percent   Male
+#>   Country Name                                         Indicator Name Year    value   age    unit    sex
+#> 1        Aruba     Population ages 25-29, male (% of male population) 1960 6.602952 25-29 Percent   Male
+#> 2        Aruba Population ages 30-34, female (% of female population) 1960 6.142911 30-34 Percent Female
+#> 3        Aruba     Population ages 30-34, male (% of male population) 1960 5.699098 30-34 Percent   Male
+#> 4        Aruba Population ages 35-39, female (% of female population) 1960 5.072243 35-39 Percent Female
+#> 5        Aruba     Population ages 35-39, male (% of male population) 1960 5.124928 35-39 Percent   Male
+#> 6        Aruba Population ages 40-44, female (% of female population) 1960 4.853813 40-44 Percent Female
 # }
 ```

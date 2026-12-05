@@ -25,11 +25,11 @@ A data frame with 5 columns: `Country Code`, `Country Name` and
 
 ``` r
 head(mfi_table())
-#>   Country Code Country Name                                                Indicator Name Year       value
-#> 1          ABW        Aruba            Population ages 40-44, male (% of male population) 1960   4.7785742
-#> 2          ABW        Aruba        Population ages 40-44, female (% of female population) 1960   4.8538127
-#> 3          ABW        Aruba            Population ages 75-79, male (% of male population) 1960   0.3963624
-#> 4          ABW        Aruba Population ages 80 and above, female (% of female population) 1960   0.4601364
-#> 5          ABW        Aruba          Population ages 65 and above (% of total population) 1960   2.8558683
-#> 6          ABW        Aruba                          Population ages 65 and above, female 1960 934.0000000
+#>   Country Code Country Name                                         Indicator Name Year        value
+#> 1          ABW        Aruba                          Population ages 15-64, female 1960 15424.000000
+#> 2          ABW        Aruba Population ages 15-64, female (% of female population) 1960    55.230695
+#> 3          ABW        Aruba     Population ages 25-29, male (% of male population) 1960     6.602952
+#> 4          ABW        Aruba Population ages 30-34, female (% of female population) 1960     6.142911
+#> 5          ABW        Aruba     Population ages 30-34, male (% of male population) 1960     5.699098
+#> 6          ABW        Aruba Population ages 35-39, female (% of female population) 1960     5.072243
 ```

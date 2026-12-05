@@ -86,7 +86,7 @@ head(res$decreased)
 #> 1                  Net lending (+) / net borrowing (-) (current LCU) -5.720000e+09 -1.612600e+10 -1.040600e+10  -181.92
 #> 2 Carbon dioxide (CO2) net fluxes from LULUCF - Other Land (Mt CO2e) -1.258600e+00 -3.237100e+00 -1.978500e+00  -157.20
 #> 3                     Net lending (+) / net borrowing (-) (% of GDP) -4.200904e+00 -9.625192e+00 -5.424288e+00  -129.12
-#> 4                        Fossil fuel energy consumption (% of total)  9.438860e+01  0.000000e+00 -9.438860e+01  -100.00
-#> 5                People practicing open defecation (% of population)  5.191913e-01  0.000000e+00 -5.191913e-01  -100.00
-#> 6   People practicing open defecation, rural (% of rural population)  1.439888e+00  0.000000e+00 -1.439888e+00  -100.00
+#> 4                People practicing open defecation (% of population)  5.191913e-01  0.000000e+00 -5.191913e-01  -100.00
+#> 5   People practicing open defecation, rural (% of rural population)  1.439888e+00  0.000000e+00 -1.439888e+00  -100.00
+#> 6   People practicing open defecation, urban (% of urban population)  1.737336e-01  0.000000e+00 -1.737336e-01  -100.00
 ```
