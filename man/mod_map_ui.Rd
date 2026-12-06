@@ -17,7 +17,7 @@ A picker for the indicator and the animated choropleth map of \code{\link[=plot_
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_map_ui("map"))
+shiny::fluidPage(mod_map_ui(id = "map"))
 }
 }
 \keyword{internal}

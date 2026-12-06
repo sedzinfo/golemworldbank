@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_country_comp_ui("country_comp"))
+#' shiny::fluidPage(mod_country_comp_ui(id = "country_comp"))
 #' }
 mod_country_comp_ui <- function(id) {
   ns <- NS(id)
@@ -47,7 +47,7 @@ mod_country_comp_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_country_comp_server("country_comp", mfi)
+#'   mod_country_comp_server(id = "country_comp", mfi = mfi)
 #' }
 #' }
 mod_country_comp_server <- function(id, mfi) {

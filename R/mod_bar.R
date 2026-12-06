@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_bar_ui("bar"))
+#' shiny::fluidPage(mod_bar_ui(id = "bar"))
 #' }
 mod_bar_ui <- function(id) {
   ns <- NS(id)
@@ -54,7 +54,7 @@ mod_bar_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_bar_server("bar", mfi)
+#'   mod_bar_server(id = "bar", mfi = mfi)
 #' }
 #' }
 mod_bar_server <- function(id, mfi) {

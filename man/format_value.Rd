@@ -19,6 +19,6 @@ their sign and digits (6.02M, 1.42B, 0.0752, -5.72B).
 Used for the labels and the hover text of the bars in \code{\link[=plot_bar]{plot_bar()}}.
 }
 \examples{
-format_value(c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
+format_value(n = c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
 #> [1] "0.0752" "950" "1.52k" "6.02M" "-5.72B" "29.2T"
 }

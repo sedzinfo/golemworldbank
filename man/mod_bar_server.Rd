@@ -25,7 +25,7 @@ number of countries and country to follow.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_bar_server("bar", mfi)
+  mod_bar_server(id = "bar", mfi = mfi)
 }
 }
 }

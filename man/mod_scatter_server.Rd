@@ -27,7 +27,7 @@ server, as the list is long) and draws \code{\link[=plot_cor]{plot_cor()}} for t
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_scatter_server("scatter", mfi, country_code)
+  mod_scatter_server(id = "scatter", mfi = mfi, country_code = country_code)
 }
 }
 }

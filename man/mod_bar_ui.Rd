@@ -19,7 +19,7 @@ bar chart race of \code{\link[=plot_bar]{plot_bar()}}.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_bar_ui("bar"))
+shiny::fluidPage(mod_bar_ui(id = "bar"))
 }
 }
 \keyword{internal}

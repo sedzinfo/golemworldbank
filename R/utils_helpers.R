@@ -49,7 +49,7 @@ globalVariables(c("mfi", "mfi_population", "country_code", "indicator_info", "Ye
 #' @return A character vector of formatted values.
 #' @export
 #' @examples
-#' format_value(c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
+#' format_value(n = c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
 #' #> [1] "0.0752" "950" "1.52k" "6.02M" "-5.72B" "29.2T"
 format_value <- function(n) {
   a <- abs(n)
@@ -72,7 +72,7 @@ format_value <- function(n) {
 #' # an animated chart with one frame per year
 #' d <- data.frame(x = 1:3, y = c(2, 4, 3), year = c("1960", "1961", "1962"))
 #' p <- plotly::plot_ly(d, x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers")
-#' plotly::layout(p, updatemenus = animation_buttons("1960"))
+#' plotly::layout(p, updatemenus = animation_buttons(first_frame = "1960"))
 animation_buttons <- function(first_frame) {
   # duration 0 makes plotly drop the queued frames instead of finishing them
   halt <- list(mode = "immediate", frame = list(duration = 0, redraw = TRUE), transition = list(duration = 0))
@@ -131,7 +131,8 @@ jump_slider <- function(p) {
 #' @return The built `plotly` object.
 #' @export
 #' @examples
-#' keep_legend_clicks(plot_pyramid(mfi_population, country = "Greece", font_style = font_style))
+#' p <- plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = font_style)
+#' keep_legend_clicks(p = p)
 keep_legend_clicks <- function(p) {
   p <- plotly::plotly_build(p)
   without_visible <- function(trace) {

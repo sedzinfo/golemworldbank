@@ -27,5 +27,5 @@ that the two sexes stand back to back; the labels on the bars show them
 positive, and so do the axis ticks (-5 reads "5\%").
 }
 \examples{
-plot_pyramid(mfi_population, country = "Greece", font_style = font_style)
+plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = font_style)
 }

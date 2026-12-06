@@ -17,7 +17,7 @@ The table of every indicator with its topic and definition.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_index_table_ui("index_table"))
+shiny::fluidPage(mod_index_table_ui(id = "index_table"))
 }
 }
 \keyword{internal}

@@ -8,7 +8,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_map_ui("map"))
+#' shiny::fluidPage(mod_map_ui(id = "map"))
 #' }
 mod_map_ui <- function(id) {
   ns <- NS(id)
@@ -39,7 +39,7 @@ mod_map_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_map_server("map", mfi)
+#'   mod_map_server(id = "map", mfi = mfi)
 #' }
 #' }
 mod_map_server <- function(id, mfi) {

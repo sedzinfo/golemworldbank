@@ -78,7 +78,7 @@ writeLines(strwrap(info$Definition, 70))
 
 ```{r country-comp}
 plot_country_comp(
-  mfi_table(),
+  mfi = mfi_table(),
   countries = c("Greece", "Bulgaria"),
   indicator = "Population, total",
   font_style = font_style
@@ -93,7 +93,7 @@ A click on a country in the legend hides or shows its line.
 
 ```{r indicator-comp}
 plot_indicator_comp(
-  mfi_table(),
+  mfi = mfi_table(),
   country = "Greece",
   indicators = c("Population, female", "Population, male"),
   font_style = font_style
@@ -106,7 +106,7 @@ Every chart takes a `font_style`: the font of its text, which goes to `plotly::l
 
 ```{r font}
 plot_country_comp(
-  mfi_table(),
+  mfi = mfi_table(),
   countries = c("Greece", "Bulgaria", "Romania"),
   indicator = "GDP per capita (current US$)",
   font_style = list(size = 12)
@@ -119,7 +119,7 @@ The charts are plotly objects, so the functions of the plotly and htmlwidgets pa
 
 ```{r save, eval = FALSE}
 chart <- plot_country_comp(
-  mfi_table(),
+  mfi = mfi_table(),
   countries = c("Greece", "Bulgaria"),
   indicator = "Population, total",
   font_style = font_style

@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_pyramid_ui("pyramid"))
+#' shiny::fluidPage(mod_pyramid_ui(id = "pyramid"))
 #' }
 mod_pyramid_ui <- function(id) {
   ns <- NS(id)
@@ -39,7 +39,7 @@ mod_pyramid_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_pyramid_server("pyramid", mfi_population)
+#'   mod_pyramid_server(id = "pyramid", mfi_population = mfi_population)
 #' }
 #' }
 mod_pyramid_server <- function(id, mfi_population) {

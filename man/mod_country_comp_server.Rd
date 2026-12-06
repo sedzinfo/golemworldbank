@@ -25,7 +25,7 @@ value for at least one of them (keeping the chosen indicator), and draws
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_country_comp_server("country_comp", mfi)
+  mod_country_comp_server(id = "country_comp", mfi = mfi)
 }
 }
 }

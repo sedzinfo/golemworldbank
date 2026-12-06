@@ -18,7 +18,7 @@ animated bubble chart of \code{\link[=plot_cor]{plot_cor()}}.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_scatter_ui("scatter"))
+shiny::fluidPage(mod_scatter_ui(id = "scatter"))
 }
 }
 \keyword{internal}

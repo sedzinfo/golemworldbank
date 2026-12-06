@@ -23,7 +23,7 @@ library(golemworldbank)
 `indicator_change()` compares every indicator that a country has a value for in both years. The percent change is `(value2 - value1) / |value1| * 100`, the change relative to the value of the first year:
 
 ```{r change}
-res <- indicator_change(mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- indicator_change(mfi = mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 nrow(res$increased)
 nrow(res$decreased)
 ```
@@ -50,24 +50,24 @@ For an indicator that is itself a percentage, such as "Urban population (% of to
 <!-- the tables scroll sideways on a narrow screen instead of running over the side bar -->
 ::: {style="overflow-x: auto;"}
 ```{r increased}
-render_change_table(head(res$increased, 10))
+render_change_table(tab = head(res$increased, 10))
 ```
 :::
 
 ::: {style="overflow-x: auto;"}
 ```{r decreased}
-render_change_table(head(res$decreased, 10))
+render_change_table(tab = head(res$decreased, 10))
 ```
 :::
 
-`render_change_table(res$increased)` shows the whole table on one long page, as the app does.
+`render_change_table(tab = res$increased)` shows the whole table on one long page, as the app does.
 
 ## The indicator index
 
 `render_index_table()` lists the indicators of the data you give it, in the order they first appear there, with their World Bank topic and definition from `indicator_info`. The Index tab gives it the whole of `mfi_table()`, which lists all 1,497 indicators on one long page:
 
 ```{r index-all, eval = FALSE}
-render_index_table(mfi_table(), indicator_info)
+render_index_table(mfi = mfi_table(), indicator_info = indicator_info)
 ```
 
 Here it gets only the rows of the indicators whose names start with "GDP per capita":
@@ -75,7 +75,7 @@ Here it gets only the rows of the indicators whose names start with "GDP per cap
 ::: {style="overflow-x: auto;"}
 ```{r index}
 per_capita <- subset(mfi_table(), startsWith(`Indicator Name`, "GDP per capita"))
-render_index_table(per_capita, indicator_info)
+render_index_table(mfi = per_capita, indicator_info = indicator_info)
 ```
 :::
 
@@ -84,5 +84,5 @@ render_index_table(per_capita, indicator_info)
 `htmlwidgets::saveWidget()` saves any of the tables as a web page:
 
 ```{r save, eval = FALSE}
-htmlwidgets::saveWidget(render_change_table(res$increased), "increased.html")
+htmlwidgets::saveWidget(render_change_table(tab = res$increased), "increased.html")
 ```

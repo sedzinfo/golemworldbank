@@ -25,7 +25,7 @@ as the list is long) and draws \code{\link[=plot_map]{plot_map()}} for the chose
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_map_server("map", mfi)
+  mod_map_server(id = "map", mfi = mfi)
 }
 }
 }

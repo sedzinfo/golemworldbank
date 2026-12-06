@@ -20,7 +20,7 @@ the indicators that increased and decreased, in two tabs.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_change_ui("change"))
+shiny::fluidPage(mod_change_ui(id = "change"))
 }
 }
 \keyword{internal}

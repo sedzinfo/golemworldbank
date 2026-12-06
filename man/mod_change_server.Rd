@@ -27,7 +27,7 @@ tables.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_change_server("change", mfi)
+  mod_change_server(id = "change", mfi = mfi)
 }
 }
 }

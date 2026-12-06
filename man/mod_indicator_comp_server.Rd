@@ -24,7 +24,7 @@ value for it (keeping the chosen ones), and draws \code{\link[=plot_indicator_co
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_indicator_comp_server("indicator_comp", mfi)
+  mod_indicator_comp_server(id = "indicator_comp", mfi = mfi)
 }
 }
 }

@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_scatter_ui("scatter"))
+#' shiny::fluidPage(mod_scatter_ui(id = "scatter"))
 #' }
 mod_scatter_ui <- function(id) {
   ns <- NS(id)
@@ -55,7 +55,7 @@ mod_scatter_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_scatter_server("scatter", mfi, country_code)
+#'   mod_scatter_server(id = "scatter", mfi = mfi, country_code = country_code)
 #' }
 #' }
 mod_scatter_server <- function(id, mfi, country_code) {

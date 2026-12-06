@@ -18,7 +18,7 @@ chart of \code{\link[=plot_indicator_comp]{plot_indicator_comp()}}.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_indicator_comp_ui("indicator_comp"))
+shiny::fluidPage(mod_indicator_comp_ui(id = "indicator_comp"))
 }
 }
 \keyword{internal}

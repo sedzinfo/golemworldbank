@@ -24,7 +24,7 @@ Draws \code{\link[=plot_pyramid]{plot_pyramid()}} for the chosen country.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_pyramid_server("pyramid", mfi_population)
+  mod_pyramid_server(id = "pyramid", mfi_population = mfi_population)
 }
 }
 }

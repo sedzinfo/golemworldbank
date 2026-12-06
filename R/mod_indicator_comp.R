@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_indicator_comp_ui("indicator_comp"))
+#' shiny::fluidPage(mod_indicator_comp_ui(id = "indicator_comp"))
 #' }
 mod_indicator_comp_ui <- function(id) {
   ns <- NS(id)
@@ -46,7 +46,7 @@ mod_indicator_comp_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_indicator_comp_server("indicator_comp", mfi)
+#'   mod_indicator_comp_server(id = "indicator_comp", mfi = mfi)
 #' }
 #' }
 mod_indicator_comp_server <- function(id, mfi) {

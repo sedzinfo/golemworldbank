@@ -18,7 +18,7 @@ chart of \code{\link[=plot_country_comp]{plot_country_comp()}}.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_country_comp_ui("country_comp"))
+shiny::fluidPage(mod_country_comp_ui(id = "country_comp"))
 }
 }
 \keyword{internal}

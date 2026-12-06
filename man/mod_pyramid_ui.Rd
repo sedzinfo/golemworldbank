@@ -18,7 +18,7 @@ A picker for the country and the animated population pyramid of
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_pyramid_ui("pyramid"))
+shiny::fluidPage(mod_pyramid_ui(id = "pyramid"))
 }
 }
 \keyword{internal}
