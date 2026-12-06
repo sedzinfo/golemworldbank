@@ -2780,19 +2780,19 @@
       "checksum": "2cf6b28130585e04d1d950872371d2e0"
     },
     "data/country_code.rda": {
-      "checksum": "8b504285eb0e35b785eb118c442affeb"
+      "checksum": "181bf8c61dd3e0808c137a1a049b0000"
     },
     "data/indicator_info.rda": {
-      "checksum": "456e8052494e5502629ed2e4eefed732"
+      "checksum": "f45c325c380bf1d9d08bc267f7c2b216"
     },
     "data/mfi.rda": {
-      "checksum": "7975b5e6f8497ca24af4005b19fcf1c6"
+      "checksum": "a54f84a3946523e7eae354fbfdd3767e"
     },
     "data/mfi_population.rda": {
-      "checksum": "12a96d6e6891e6524b4526649212b50c"
+      "checksum": "1b3a047be627246ae3beaf3adf9341cc"
     },
     "DESCRIPTION": {
-      "checksum": "5b2489145cb0b2ef446e7f56700828a2"
+      "checksum": "b53a140afd47ae862528b14586237275"
     },
     "inst/app/www/favicon.ico": {
       "checksum": "a71f34baf41fe161313fb9ae5b4175fe"

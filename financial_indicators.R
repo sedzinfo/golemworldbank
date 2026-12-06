@@ -134,10 +134,10 @@ row.names(mfi)<-NULL
 # mfi_table() turns them back into text for the app.
 for(col in c("Country Code","Country Name","Indicator Name"))
   mfi[[col]]<-factor(mfi[[col]],levels=unique(mfi[[col]]))
-save(mfi,file=paste0(directory,"data/mfi.rda"),version=3)
-save(country_code,file=paste0(directory,"data/country_code.rda"),version=3)
-save(mfi_population,file=paste0(directory,"data/mfi_population.rda"),version=3)
-save(indicator_info,file=paste0(directory,"data/indicator_info.rda"),version=3)
+save(mfi,file=paste0(directory,"data/mfi.rda"),version=3,compress="xz")
+save(country_code,file=paste0(directory,"data/country_code.rda"),version=3,compress="xz")
+save(mfi_population,file=paste0(directory,"data/mfi_population.rda"),version=3,compress="xz")
+save(indicator_info,file=paste0(directory,"data/indicator_info.rda"),version=3,compress="xz")
 
 # rwf::cdf(mfi)
 # rwf::cdf(mfi_cor)
