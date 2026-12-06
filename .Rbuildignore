@@ -22,3 +22,4 @@
 ^TODO\.md$
 ^vignettes/articles$
 ^CITATION\.cff$
+^man/figures$
