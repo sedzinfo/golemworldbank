@@ -268,9 +268,14 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
 ##########################################################################################
 #' @title Build an animated choropleth map
 #' @description Colors every country of a world map by the value of one indicator, from
-#' white (lowest) to dark blue (highest), animated over `Year`, for the Choropleth
-#' tab. Countries are placed by their `Country Code`. Rows with a missing
-#' value are left out.
+#' dark red (lowest) through white (the middle of the range) to dark blue
+#' (highest), animated over `Year`, for the Choropleth tab. The colors keep the
+#' same scale in every year. When no value is negative the scale is a log
+#' scale, so that skewed indicators such as population spread over all the
+#' colors: a zero gets the color of the smallest positive value, and the
+#' colorbar and the hover text give the values, not their logs. With negative
+#' values the scale is linear. Countries are placed by their `Country Code`.
+#' Rows with a missing value are left out.
 #' @param mfi Data frame of World Bank indicator values (long format, with
 #'   `Country Name`, `Country Code`, `Indicator Name`, `Year`, `value`
 #'   columns).
@@ -286,17 +291,38 @@ plot_map <- function(mfi, indicator, font_style) {
   temp <- mfi[mfi$`Indicator Name` %in% indicator, ]
   temp <- temp[complete.cases(temp), ]
   temp$Year <- droplevels(temp$Year)
-  z_min <- min(temp$value, na.rm = TRUE)
-  z_max <- max(temp$value, na.rm = TRUE)
+  # a log scale spreads skewed indicators, such as population, over all the
+  # colors; it needs values of zero or more
+  log_scale <- all(temp$value >= 0) && any(temp$value > 0)
+  colorbar <- list(tickprefix = "", title = "")
+  if (log_scale) {
+    smallest <- min(temp$value[temp$value > 0])
+    # a zero gets the color of the smallest positive value
+    temp$z <- log10(pmax(temp$value, smallest))
+    # the colorbar gives the values, not their logs
+    ticks <- compute_log_ticks(low = smallest, high = max(temp$value))
+    colorbar <- list(
+      title = "log scale",
+      tickmode = "array",
+      tickvals = log10(ticks),
+      ticktext = format_value(ticks)
+    )
+  } else {
+    temp$z <- temp$value
+  }
+  z_min <- min(temp$z, na.rm = TRUE)
+  z_max <- max(temp$z, na.rm = TRUE)
   z_mid <- (z_min + z_max) / 2
+  temp$hover <- paste0(temp$`Country Name`, "<br>", format_value(temp$value))
   plotly::plot_ly(temp,
-    z = ~value,
+    z = ~z,
     frame = ~Year,
-    text = ~ temp$`Country Name`,
+    text = ~hover,
+    hoverinfo = "text",
     locations = ~ temp$`Country Code`,
-    color = ~ temp$value,
+    color = ~z,
     type = "choropleth",
-    colorbar = list(tickprefix = "", title = ""),
+    colorbar = colorbar,
     zmin = z_min,
     zmax = z_max,
     zmid = z_mid,

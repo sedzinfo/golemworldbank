@@ -99,14 +99,18 @@ test_that("the tabs of one indicator draw their charts", {
   )
 })
 
-test_that("the Barplot tab draws nothing for an indicator with one value", {
+test_that("the Barplot tab says why an indicator with one value has no chart", {
   one_value <- make_rows("Greece", gdp, "2020", 189e9)
   testServer(mod_bar_server, args = list(mfi = one_value), {
     session$setInputs(
       indicator_bar = gdp, top_n_bar = "30", country_bar = "Greece"
     )
-    # an empty chart, without an error
-    expect_match(output$plot_bar, '{"x":null', fixed = TRUE)
+    # a message in place of an empty chart
+    expect_error(
+      output$plot_bar,
+      "ranks positive values only, and this indicator has fewer than two",
+      class = "validation"
+    )
   })
 })
 

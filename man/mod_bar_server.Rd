@@ -19,7 +19,8 @@ None. Called for its side effect of registering the module server.
 \description{
 Fills the indicator picker with every indicator of \code{mfi} (on the server,
 as the list is long) and draws \code{\link[=plot_bar]{plot_bar()}} for the chosen indicator,
-number of countries and country to follow.
+number of countries and country to follow. An indicator with fewer than two
+positive values gets a message instead of an empty chart.
 }
 \examples{
 \dontrun{

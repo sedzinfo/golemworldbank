@@ -21,9 +21,14 @@ A \code{plotly} htmlwidget.
 }
 \description{
 Colors every country of a world map by the value of one indicator, from
-white (lowest) to dark blue (highest), animated over \code{Year}, for the Choropleth
-tab. Countries are placed by their \verb{Country Code}. Rows with a missing
-value are left out.
+dark red (lowest) through white (the middle of the range) to dark blue
+(highest), animated over \code{Year}, for the Choropleth tab. The colors keep the
+same scale in every year. When no value is negative the scale is a log
+scale, so that skewed indicators such as population spread over all the
+colors: a zero gets the color of the smallest positive value, and the
+colorbar and the hover text give the values, not their logs. With negative
+values the scale is linear. Countries are placed by their \verb{Country Code}.
+Rows with a missing value are left out.
 }
 \examples{
 plot_map(mfi = mfi_table(), indicator = "Population, total", font_style = font_style)

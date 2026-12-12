@@ -45,7 +45,8 @@ mod_bar_ui <- function(id) {
 #' @title Barplot tab - server
 #' @description Fills the indicator picker with every indicator of `mfi` (on the server,
 #' as the list is long) and draws [plot_bar()] for the chosen indicator,
-#' number of countries and country to follow.
+#' number of countries and country to follow. An indicator with fewer than two
+#' positive values gets a message instead of an empty chart.
 #' @param id Character. Module namespace id, must match the id used in
 #'   [mod_bar_ui()].
 #' @param mfi Data frame of World Bank indicator values (long format, with
@@ -70,10 +71,16 @@ mod_bar_server <- function(id, mfi) {
     )
     output$plot_bar <- plotly::renderPlotly({
       req(input$indicator_bar, input$top_n_bar, cancelOutput = TRUE)
-      plot_bar(mfi, input$indicator_bar, font_style,
+      plot <- plot_bar(mfi, input$indicator_bar, font_style,
         top_n = as.integer(input$top_n_bar),
         country = input$country_bar
       )
+      # plot_bar() gives NULL when there are fewer than two bars to rank
+      validate(need(
+        !is.null(plot),
+        "The Barplot ranks positive values only, and this indicator has fewer than two."
+      ))
+      plot
     })
   })
 }

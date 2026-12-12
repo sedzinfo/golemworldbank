@@ -21,8 +21,8 @@ pyramid <- function() {
   )
   return(result)
 }
-world_map <- function() {
-  return(plot_map(mfi = small_mfi, indicator = gdp, font_style = font_style))
+world_map <- function(mfi = small_mfi) {
+  return(plot_map(mfi = mfi, indicator = gdp, font_style = font_style))
 }
 scatter <- function(mfi = small_mfi) {
   result <- plot_cor(
@@ -129,14 +129,65 @@ test_that("the pyramid puts the men left and the women right", {
 
 test_that("the map colors every year on one scale, by the country code", {
   built <- build(world_map())
-  # the smallest and the largest GDP of all the years
-  expect_equal(c(built$data[[1]]$zmin, built$data[[1]]$zmax), c(28e9, 219e9))
+  # the smallest and the largest GDP of all the years, on a log scale
+  expect_equal(
+    10^c(built$data[[1]]$zmin, built$data[[1]]$zmax),
+    c(28e9, 219e9)
+  )
   expect_equal(frame_names(built), c("2020", "2021", "2022"))
   expect_equal(
     as.vector(built$frames[[1]]$data[[1]]$locations),
     c("GRC", "BGR")
   )
   expect_equal(built$layout$title, "Indicator: GDP (current US$)")
+})
+
+test_that("the map's colorbar and hover text give the values, not their logs", {
+  built <- build(world_map())
+  colorbar <- built$data[[1]]$colorbar
+  expect_equal(colorbar$title, "log scale")
+  # the GDPs span less than tenfold: round numbers, placed at their logs
+  expect_equal(10^as.vector(colorbar$tickvals), c(50e9, 100e9, 150e9, 200e9))
+  expect_equal(as.vector(colorbar$ticktext), c("50B", "100B", "150B", "200B"))
+  expect_setequal(
+    as.vector(built$frames[[3]]$data[[1]]$text),
+    c("Greece<br>219B", "Bulgaria<br>90B", "Cyprus<br>29B")
+  )
+})
+
+test_that("a zero takes the smallest color, and negatives a linear scale", {
+  rows <- rbind(
+    make_rows("Greece", gdp, "2020", 0),
+    make_rows("Bulgaria", gdp, "2020", 70e9),
+    make_rows("Cyprus", gdp, "2020", 28e9)
+  )
+  zero <- build(world_map(mfi = rows))$data[[1]]
+  # Greece gets the color of Cyprus, the smallest positive value, but its
+  # hover text says 0
+  expect_equal(10^as.vector(zero$z), c(28e9, 70e9, 28e9))
+  expect_equal(
+    as.vector(zero$text),
+    c("Greece<br>0", "Bulgaria<br>70B", "Cyprus<br>28B")
+  )
+  rows$value[1] <- -5e9
+  linear <- build(world_map(mfi = rows))$data[[1]]
+  expect_equal(as.vector(linear$z), c(-5e9, 70e9, 28e9))
+  expect_equal(c(linear$zmin, linear$zmax), c(-5e9, 70e9))
+  expect_null(linear$colorbar$tickvals)
+  expect_equal(as.vector(linear$text)[1], "Greece<br>-5B")
+})
+
+test_that("the ticks of a log scale are round values", {
+  # population: the powers of ten alone
+  expect_equal(compute_log_ticks(low = 2715, high = 1.46e9), 10^(4:9))
+  # a hundredfold range: also 2 and 5 times them
+  expect_equal(
+    compute_log_ticks(low = 5, high = 500),
+    c(5, 10, 20, 50, 100, 200, 500)
+  )
+  # less than tenfold, as life expectancy: round numbers
+  expect_equal(compute_log_ticks(low = 11, high = 86), c(20, 40, 60, 80))
+  expect_equal(compute_log_ticks(low = 7, high = 7), 7)
 })
 
 test_that("the scatterplot leaves out the countries without a region", {

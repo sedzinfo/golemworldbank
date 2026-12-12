@@ -146,3 +146,36 @@ keep_legend_clicks <- function(p) {
   }
   p
 }
+##########################################################################################
+#
+##########################################################################################
+#' @title Compute the ticks of a log color scale
+#' @description Chooses round values for the colorbar of a log scale: the powers of ten
+#' when the values span many of them, also 2 and 5 times them when they span a
+#' few, and round numbers as on a linear scale when the largest value is less
+#' than ten times the smallest. Used by [plot_map()].
+#' @param low Numeric. Smallest value of the scale, above zero.
+#' @param high Numeric. Largest value of the scale.
+#' @return A numeric vector of tick values from `low` to `high`.
+#' @noRd
+#' @examples
+#' compute_log_ticks(low = 2715, high = 1.46e9)
+#' compute_log_ticks(low = 5, high = 500)
+#' compute_log_ticks(low = 11, high = 86)
+compute_log_ticks <- function(low, high) {
+  if (high / low < 10) {
+    ticks <- pretty(c(low, high))
+  } else {
+    decades <- 10^seq(floor(log10(low)), ceiling(log10(high)))
+    ticks <- as.vector(outer(c(1, 2, 5), decades))
+    # with many powers of ten, those alone
+    if (sum(ticks >= low & ticks <= high) > 8) {
+      ticks <- decades
+    }
+  }
+  ticks <- sort(ticks[ticks >= low & ticks <= high])
+  if (length(ticks) == 0) {
+    ticks <- unique(c(low, high))
+  }
+  return(ticks)
+}
