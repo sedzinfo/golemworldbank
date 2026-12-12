@@ -11,7 +11,7 @@
 #' The names of the countries and indicators are stored as codes (factors),
 #' which keeps the file small enough for GitHub without Git LFS and quick to
 #' load; [mfi_table()] gives the table with them as text, as the app uses it.
-#' @format A data frame with 7,505,749 rows and 5 columns:
+#' @format A data frame with 7,510,137 rows and 5 columns:
 #' \describe{
 #'   \item{Country Code}{Three-letter World Bank code of the country, e.g. "GRC" (factor).}
 #'   \item{Country Name}{Country name, e.g. "Greece" (factor).}
@@ -30,10 +30,10 @@
 ##########################################################################################
 #' @title Population by age group and sex
 #' @description The share of each five-year age group in the male and in the female
-#' population, per country and year: the 32 indicators of [mfi] such as
+#' population, per country and year: the 34 indicators of [mfi] such as
 #' "Population ages 40-44, male (% of male population)", with their age group
 #' and sex in columns of their own. This is the data of the Pyramid tab.
-#' @format A data frame with 458,304 rows and 7 columns:
+#' @format A data frame with 486,948 rows and 7 columns:
 #' \describe{
 #'   \item{Country Name}{Country name.}
 #'   \item{Indicator Name}{Indicator name, as in [mfi].}
@@ -76,7 +76,8 @@
 #' \describe{
 #'   \item{Indicator Name}{Indicator name, as in [mfi].}
 #'   \item{Topic}{World Bank topic, e.g. "Health: Population: Structure".}
-#'   \item{Definition}{Short definition of the indicator.}
+#'   \item{Definition}{Short definition of the indicator, or the long one when
+#'   the World Bank gives no short one.}
 #' }
 #' @source World Bank Open Data (\url{https://data.worldbank.org}), WDISeries.csv.
 #' @examples

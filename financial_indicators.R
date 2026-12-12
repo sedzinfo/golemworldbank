@@ -91,6 +91,7 @@ mfi_population[grep(" 35-39", mfi_population$`Indicator Name`), "age"] <- "35-39
 mfi_population[grep(" 40-44", mfi_population$`Indicator Name`), "age"] <- "40-44"
 mfi_population[grep(" 45-49", mfi_population$`Indicator Name`), "age"] <- "45-49"
 mfi_population[grep(" 50-54", mfi_population$`Indicator Name`), "age"] <- "50-54"
+mfi_population[grep(" 55-59", mfi_population$`Indicator Name`), "age"] <- "55-59"
 mfi_population[grep(" 60-64", mfi_population$`Indicator Name`), "age"] <- "60-64"
 mfi_population[grep(" 65-69", mfi_population$`Indicator Name`), "age"] <- "65-69"
 mfi_population[grep(" 70-74", mfi_population$`Indicator Name`), "age"] <- "70-74"
@@ -104,9 +105,9 @@ mfi_population$age <- factor(mfi_population$age,
     "00-04", "05-09", "10-14",
     "15-19", "20-24", "25-29",
     "30-34", "35-39", "40-44",
-    "45-49", "50-54", "60-64",
-    "65-69", "70-74", "75-79",
-    "80+"
+    "45-49", "50-54", "55-59",
+    "60-64", "65-69", "70-74",
+    "75-79", "80+"
   )
 )
 mfi_population <- mfi_population[complete.cases(mfi_population), ]
@@ -126,12 +127,19 @@ series <- read.csv(unz(paste0(directory, "data-raw/WDI_CSV.zip"), "WDISeries.csv
 )
 indicator_info <- indicator_code[indicator_code$`Indicator Name` %in% mfi$`Indicator Name`, ]
 indicator_info <- merge(indicator_info,
-  series[, c("Series Code", "Topic", "Short definition")],
+  series[, c("Series Code", "Topic", "Short definition", "Long definition")],
   by.x = "Indicator Code",
   by.y = "Series Code",
   all.x = TRUE
 )
-names(indicator_info)[names(indicator_info) == "Short definition"] <- "Definition"
+# the short definition, or the long one where there is none: the November 2026
+# WDISeries.csv has no short definitions at all
+indicator_info$Definition <- ifelse(
+  is.na(indicator_info$`Short definition`),
+  indicator_info$`Long definition`,
+  indicator_info$`Short definition`
+)
+indicator_info$`Short definition` <- indicator_info$`Long definition` <- NULL
 indicator_info$`Indicator Code` <- NULL
 indicator_info <- indicator_info[order(indicator_info$`Indicator Name`), ]
 row.names(indicator_info) <- NULL

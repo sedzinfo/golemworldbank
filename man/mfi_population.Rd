@@ -5,7 +5,7 @@
 \alias{mfi_population}
 \title{Population by age group and sex}
 \format{
-A data frame with 458,304 rows and 7 columns:
+A data frame with 486,948 rows and 7 columns:
 \describe{
 \item{Country Name}{Country name.}
 \item{Indicator Name}{Indicator name, as in \link{mfi}.}
@@ -24,7 +24,7 @@ mfi_population
 }
 \description{
 The share of each five-year age group in the male and in the female
-population, per country and year: the 32 indicators of \link{mfi} such as
+population, per country and year: the 34 indicators of \link{mfi} such as
 "Population ages 40-44, male (\% of male population)", with their age group
 and sex in columns of their own. This is the data of the Pyramid tab.
 }

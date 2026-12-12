@@ -41,23 +41,45 @@ test_that("mfi has countries only, not regions or income groups", {
   expect_true(all(nzchar(region)))
 })
 
-test_that("the Index tab has the topic of every indicator", {
+test_that("the Index tab has the topic and definition of every indicator", {
   info <- indicator_info[
     match(levels(mfi$`Indicator Name`), indicator_info$`Indicator Name`),
   ]
   expect_false(anyNA(info$Topic))
   expect_true(all(nzchar(info$Topic)))
+  # the short definition, or the long one when the World Bank gives no short
+  # one (the November 2026 data has none)
+  expect_false(anyNA(info$Definition))
+  expect_true(all(nzchar(trimws(info$Definition))))
 })
 
 test_that("the Pyramid shows the share of each age group, by sex", {
   expect_setequal(unique(mfi_population$sex), c("Female", "Male"))
   expect_equal(unique(mfi_population$unit), "Percent")
   expect_s3_class(mfi_population$age, "factor")
-  expect_equal(levels(mfi_population$age)[1], "00-04")
-  expect_equal(tail(levels(mfi_population$age), 1), "80+")
+  # every five-year age group, from 00-04 to 80+
+  expect_equal(
+    levels(mfi_population$age),
+    c(sprintf("%02d-%02d", seq(0, 75, by = 5), seq(4, 79, by = 5)), "80+")
+  )
   expect_true(all(mfi_population$value >= 0 & mfi_population$value <= 100))
   indicators <- unique(mfi_population$`Indicator Name`)
   expect_true(all(indicators %in% levels(mfi$`Indicator Name`)))
+})
+
+test_that("the age groups of a country, year and sex add up to 100%", {
+  groups <- interaction(
+    mfi_population$`Country Name`, mfi_population$Year, mfi_population$sex,
+    drop = TRUE
+  )
+  # each country, year and sex has every age group, once
+  key <- as.integer(groups) * 100 + as.integer(mfi_population$age)
+  expect_equal(anyDuplicated(key), 0)
+  expect_true(all(table(groups) == nlevels(mfi_population$age)))
+  # a missing age group would leave a gap in the pyramid: the shares would add
+  # up to less than 100%
+  total <- tapply(mfi_population$value, groups, sum)
+  expect_true(all(abs(total - 100) < 0.1))
 })
 
 test_that("the Scatterplot finds the region of nearly every country", {

@@ -5,7 +5,7 @@
 \alias{mfi}
 \title{World Bank indicator values}
 \format{
-A data frame with 7,505,749 rows and 5 columns:
+A data frame with 7,510,137 rows and 5 columns:
 \describe{
 \item{Country Code}{Three-letter World Bank code of the country, e.g. "GRC" (factor).}
 \item{Country Name}{Country name, e.g. "Greece" (factor).}
