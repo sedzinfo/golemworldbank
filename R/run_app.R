@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Run the World Bank Indicators Explorer
 #' @description Builds the app: country and indicator comparisons over time, a population

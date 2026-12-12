@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Pipe operator
 #' @description Re-exported from dplyr, so that the code of the package and its users
@@ -16,7 +16,7 @@
 #' @export
 NULL
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Font of the charts
 #' @description The font of every chart of the app: 20 px, bold, dark gray. The app passes
@@ -30,7 +30,7 @@ NULL
 #' plotly::layout(p, font = font_style)
 font_style <- list(size = 20, color = "gray25", weight = "bold")
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @importFrom stats complete.cases reshape
 #' @importFrom utils globalVariables
@@ -38,7 +38,7 @@ NULL
 # the packaged datasets and the data frame columns that the code refers to by name
 globalVariables(c("mfi", "mfi_population", "country_code", "indicator_info", "Year", "value"))
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Format numbers compactly to 3 significant digits
 #' @description Abbreviates numbers to 3 significant digits with the suffixes k, M, B and T
@@ -58,7 +58,7 @@ format_value <- function(n) {
   paste0(trimws(formatC(signif(n / div, 3), format = "fg", digits = 3)), suf)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Pause and Stop buttons for an animated plotly chart
 #' @description Builds the `updatemenus` entry shown next to plotly's own Play button,

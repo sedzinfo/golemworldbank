@@ -77,7 +77,7 @@ app_meta <- list(
 #' shiny::tagList(golem_add_external_resources(), shiny::fluidPage())
 #' }
 golem_add_external_resources <- function() {
-  add_resource_path("www",app_sys("app/www"))
+  add_resource_path("www", app_sys("app/www"))
   tags$head(
     tags$meta(name = "description", content = app_meta$description),
     tags$meta(property = "og:type", content = "website"),

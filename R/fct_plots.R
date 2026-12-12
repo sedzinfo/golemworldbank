@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build a country comparison line chart
 #' @description Plots one indicator over the years, one line per country, for the Country
@@ -36,7 +36,8 @@ plot_country_comp <- function(mfi, countries, indicator, font_style) {
     color = ~ temp$`Country Name`,
     mode = "lines+markers",
     type = "scatter",
-    showlegend = TRUE) %>%
+    showlegend = TRUE
+  ) %>%
     plotly::layout(
       autosize = TRUE,
       margin = list(l = 50, r = 50, b = 0, t = 100, pad = 0),
@@ -50,7 +51,7 @@ plot_country_comp <- function(mfi, countries, indicator, font_style) {
     plotly::config(responsive = TRUE)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build an indicator comparison line chart
 #' @description Plots several indicators over the years for one country, one line per
@@ -83,7 +84,8 @@ plot_indicator_comp <- function(mfi, country, indicators, font_style) {
     color = ~ temp$`Indicator Name`,
     mode = "lines+markers",
     type = "scatter",
-    showlegend = TRUE) %>%
+    showlegend = TRUE
+  ) %>%
     plotly::layout(
       autosize = TRUE,
       margin = list(l = 50, r = 50, b = 0, t = 100, pad = 0),
@@ -97,7 +99,7 @@ plot_indicator_comp <- function(mfi, country, indicators, font_style) {
     plotly::config(responsive = TRUE)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build an animated population pyramid
 #' @description Plots, for one country, the share of each five-year age group in the male
@@ -158,7 +160,7 @@ plot_pyramid <- function(mfi_population, country, font_style) {
     keep_legend_clicks()
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build an animated ranked bar chart
 #' @description Plots the `top_n` countries with the largest value of one indicator as
@@ -183,8 +185,10 @@ plot_pyramid <- function(mfi_population, country, font_style) {
 #'   positive values.
 #' @export
 #' @examples
-#' plot_bar(mfi = mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
-#'          country = "Greece", top_n = 50)
+#' plot_bar(
+#'   mfi = mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
+#'   country = "Greece", top_n = 50
+#' )
 plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
   temp <- mfi[mfi$`Indicator Name` %in% indicator, ]
   temp <- temp[complete.cases(temp), ]
@@ -199,8 +203,10 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
     y <- as.numeric(as.character(d$Year))
     span <- years[years >= min(y) & years <= max(y)]
     v <- if (length(y) < 2) d$value else stats::approx(y, d$value, xout = span)$y
-    data.frame(`Country Name` = d$`Country Name`[1], `Indicator Name` = d$`Indicator Name`[1],
-               Year = factor(span, levels = levels(temp$Year)), value = v, check.names = FALSE)
+    data.frame(
+      `Country Name` = d$`Country Name`[1], `Indicator Name` = d$`Indicator Name`[1],
+      Year = factor(span, levels = levels(temp$Year)), value = v, check.names = FALSE
+    )
   }))
   # rank within each year (1 = largest), keep the top_n
   temp <- temp[order(temp$Year, -temp$value), ]
@@ -214,14 +220,14 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
     x = ~value,
     y = ~rank,
     frame = ~Year,
-    ids = ~ `Country Name`,
+    ids = ~`Country Name`,
     type = "bar",
     orientation = "h",
     marker = list(color = ~color),
     text = ~label,
     textposition = "auto",
     cliponaxis = FALSE,
-    hovertext = ~ paste0("Rank=", rank,"\nCountry=", `Country Name`,"\nValue=", format_value(value)),
+    hovertext = ~ paste0("Rank=", rank, "\nCountry=", `Country Name`, "\nValue=", format_value(value)),
     hoverinfo = "text"
   ) %>%
     plotly::layout(
@@ -241,8 +247,10 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
   p <- jump_slider(p)
   # the frame's year, big and gray in the bottom right corner (the shortest bars)
   year_label <- function(year) {
-    list(list(text = year, xref = "paper", yref = "paper", x = 1, y = 0, xanchor = "right", yanchor = "bottom",
-              showarrow = FALSE, font = list(size = 480, color = "rgba(128,128,128,0.35)")))
+    list(list(
+      text = year, xref = "paper", yref = "paper", x = 1, y = 0, xanchor = "right", yanchor = "bottom",
+      showarrow = FALSE, font = list(size = 480, color = "rgba(128,128,128,0.35)")
+    ))
   }
   p$x$layout$annotations <- year_label(p$x$frames[[1]]$name)
   for (k in seq_along(p$x$frames)) {
@@ -256,7 +264,7 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
   }")
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build an animated choropleth map
 #' @description Colors every country of a world map by the value of one indicator, from
@@ -292,7 +300,8 @@ plot_map <- function(mfi, indicator, font_style) {
     zmin = z_min,
     zmax = z_max,
     zmid = z_mid,
-    colors = grDevices::colorRampPalette(c("#B2182B","#FFFFFF","#08306b"))(1000)) %>%
+    colors = grDevices::colorRampPalette(c("#B2182B", "#FFFFFF", "#08306b"))(1000)
+  ) %>%
     plotly::layout(
       autosize = TRUE,
       showlegend = TRUE,
@@ -310,7 +319,7 @@ plot_map <- function(mfi, indicator, font_style) {
     jump_slider()
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build an animated correlation bubble scatter plot
 #' @description Plots every country as a bubble, at its value of `indicator1` (x) and of
@@ -388,7 +397,7 @@ plot_cor <- function(mfi, country_code, indicator1, indicator2, font_style) {
     keep_legend_clicks()
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Build the indicator index DataTable
 #' @description Lists every indicator of `mfi`, in the order it first appears there, with
@@ -407,9 +416,14 @@ render_index_table <- function(mfi, indicator_info) {
   info <- indicator_info[match(indicator, indicator_info$`Indicator Name`), ]
   data <- data.frame(Indicator = indicator, Topic = info$Topic, Definition = info$Definition)
   result <- DT::datatable(data,
-                          options = list(paging = FALSE, autoWidth = FALSE,
-                                         columnDefs = list(list(width = "20%", targets = 1),
-                                                           list(width = "10%", targets = 2))))
+    options = list(
+      paging = FALSE, autoWidth = FALSE,
+      columnDefs = list(
+        list(width = "20%", targets = 1),
+        list(width = "10%", targets = 2)
+      )
+    )
+  )
   # DT::formatStyle(result, "Topic", fontSize = "80%", lineHeight = "1")
   # DT::formatStyle(result, "Definition", fontSize = "80%", lineHeight = "1")
   result

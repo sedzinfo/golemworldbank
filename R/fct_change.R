@@ -46,7 +46,7 @@
 indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
                              include_sign_change = FALSE) {
   temp <- mfi[mfi$`Country Name` %in% country &
-                as.character(mfi$Year) %in% as.character(c(year1, year2)), ]
+    as.character(mfi$Year) %in% as.character(c(year1, year2)), ]
   if (nrow(temp) == 0) stop("No data for ", country, " in ", year1, " or ", year2, call. = FALSE)
   v1 <- temp[as.character(temp$Year) == as.character(year1), c("Indicator Name", "value")]
   v2 <- temp[as.character(temp$Year) == as.character(year2), c("Indicator Name", "value")]
@@ -69,7 +69,8 @@ indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
 
   as_table <- function(x) {
     out <- data.frame(x$`Indicator Name`, x$value_1, x$value_2, x$change, round(x$pct, 2),
-                      check.names = FALSE, stringsAsFactors = FALSE)
+      check.names = FALSE, stringsAsFactors = FALSE
+    )
     names(out) <- c("Indicator", as.character(year1), as.character(year2), "Change", "Change %")
     row.names(out) <- NULL
     out
@@ -84,7 +85,7 @@ indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Render one table of [indicator_change()] as a DataTable
 #' @description The values of the two years and the change are shown to 3 significant
@@ -110,7 +111,7 @@ render_change_table <- function(tab) {
   result <- DT::datatable(tab,
     rownames = FALSE,
     options = list(
-      paging = FALSE,   # one long page, like the Index table (no inner scroll box)
+      paging = FALSE, # one long page, like the Index table (no inner scroll box)
       columnDefs = list(list(targets = 1:3, render = compact, className = "dt-right"))
     )
   )

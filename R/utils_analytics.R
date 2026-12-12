@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Address of the cookie banner shared by the sites of sedzinfo.github.io
 #' @noRd
@@ -47,7 +47,7 @@ shared_layout <- function() {
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Google Analytics for the public deployment
 #' @description Loads the cookie banner shared with the sites of sedzinfo.github.io, which
@@ -67,7 +67,7 @@ analytics_resources <- function() {
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Footer with the links of the cookie banner
 #' @description "Cookie settings" opens the banner again, so that visitors can change their

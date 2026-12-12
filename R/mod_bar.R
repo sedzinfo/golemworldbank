@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Barplot tab - UI
 #' @description A picker for the indicator, one for the number of countries (top 30, 50
@@ -15,30 +15,32 @@
 mod_bar_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    fluidRow(column(5, selectizeInput(ns("indicator_bar"),
-      label = NULL,
-      choices = "GDP (current US$)",
-      selected = "GDP (current US$)",
-      width = "100%"
-    )),
-    column(2, selectInput(ns("top_n_bar"),
-      label = NULL,
-      choices = c("Top 30" = 30, "Top 50" = 50, "Top 100" = 100),
-      selected = 30,
-      width = "100%"
-    )),
-    # the country whose bar is drawn red
-    column(3, selectizeInput(ns("country_bar"),
-      label = NULL,
-      choices = sort(unique(as.character(mfi_table()$`Country Name`))),
-      selected = "Greece",
-      width = "100%"
-    ))),
+    fluidRow(
+      column(5, selectizeInput(ns("indicator_bar"),
+        label = NULL,
+        choices = "GDP (current US$)",
+        selected = "GDP (current US$)",
+        width = "100%"
+      )),
+      column(2, selectInput(ns("top_n_bar"),
+        label = NULL,
+        choices = c("Top 30" = 30, "Top 50" = 50, "Top 100" = 100),
+        selected = 30,
+        width = "100%"
+      )),
+      # the country whose bar is drawn red
+      column(3, selectizeInput(ns("country_bar"),
+        label = NULL,
+        choices = sort(unique(as.character(mfi_table()$`Country Name`))),
+        selected = "Greece",
+        width = "100%"
+      ))
+    ),
     plotly::plotlyOutput(ns("plot_bar"), width = "100%", height = "100%")
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Barplot tab - server
 #' @description Fills the indicator picker with every indicator of `mfi` (on the server,
@@ -68,8 +70,10 @@ mod_bar_server <- function(id, mfi) {
     )
     output$plot_bar <- plotly::renderPlotly({
       req(input$indicator_bar, input$top_n_bar, cancelOutput = TRUE)
-      plot_bar(mfi, input$indicator_bar, font_style, top_n = as.integer(input$top_n_bar),
-               country = input$country_bar)
+      plot_bar(mfi, input$indicator_bar, font_style,
+        top_n = as.integer(input$top_n_bar),
+        country = input$country_bar
+      )
     })
   })
 }

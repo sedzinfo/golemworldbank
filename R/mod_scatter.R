@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Scatterplot tab - UI
 #' @description Pickers for the indicator of the x axis and of the y axis, and the
@@ -38,7 +38,7 @@ mod_scatter_ui <- function(id) {
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Scatterplot tab - server
 #' @description Fills both indicator pickers with every indicator of `mfi` (on the

@@ -20,7 +20,8 @@ This article shows the data and the line charts of the Country Comparison and In
 
 ```{r install, eval = FALSE}
 install.packages("golemworldbank",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org"))
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
 ```{r library}
@@ -39,7 +40,7 @@ The data comes with the package: the World Development Indicators of [World Bank
 
 ```{r mfi}
 greece <- subset(mfi_table(), `Country Name` == "Greece" &
-                   `Indicator Name` == "Population, total")
+  `Indicator Name` == "Population, total")
 tail(greece)
 ```
 

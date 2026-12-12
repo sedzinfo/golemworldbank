@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Change (%) tab - UI
 #' @description A country picker, the two years to compare, the two checkboxes of
@@ -26,13 +26,15 @@ mod_change_ui <- function(id) {
       )),
       column(2, selectInput(ns("year1_change"), label = "From", choices = years, selected = "2024", width = "100%")),
       column(2, selectInput(ns("year2_change"), label = "To", choices = years, selected = "2025", width = "100%")),
-      column(4,
+      column(
+        4,
         checkboxInput(ns("rates_change"), "Include growth rates (annual %, % change)", value = FALSE),
         checkboxInput(ns("sign_change"), "Include indicators that changed sign", value = FALSE)
       )
     ),
     # these tables are a mechanical comparison of two years, not an analysis
-    tags$p(class = "text-muted small", style = "margin-bottom:6px;",
+    tags$p(
+      class = "text-muted small", style = "margin-bottom:6px;",
       tags$b("Note:"),
       "these tables are produced automatically by comparing the two selected years,",
       "and need interpretation. Change % is (To - From) / |From| x 100, the change",
@@ -52,7 +54,7 @@ mod_change_ui <- function(id) {
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Change (%) tab - server
 #' @description Runs [indicator_change()] for the chosen country, years and checkboxes,
@@ -88,9 +90,11 @@ mod_change_server <- function(id, mfi) {
 
     output$summary_change <- renderText({
       r <- res()
-      paste0(nrow(r$increased), " indicators increased and ", nrow(r$decreased),
-             " decreased from ", input$year1_change, " to ", input$year2_change,
-             " (only indicators with a value in both years).")
+      paste0(
+        nrow(r$increased), " indicators increased and ", nrow(r$decreased),
+        " decreased from ", input$year1_change, " to ", input$year2_change,
+        " (only indicators with a value in both years)."
+      )
     })
     output$increased_change <- DT::renderDataTable(render_change_table(res()$increased))
     output$decreased_change <- DT::renderDataTable(render_change_table(res()$decreased))
