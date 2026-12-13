@@ -73,7 +73,7 @@ plot_cor(
   plotly::layout(legend = list(orientation = "h", y = 1.02, yanchor = "bottom"))
 ```
 
-A country is in a year's frame only when it has both values and its population in that year. Its region is found by matching its name to the `Short Name` of `country_code`, so a country whose name differs there is left out. A click on a region in the legend hides or shows its bubbles, and they stay hidden while the years play.
+A country is in a year's frame only when it has both values and its population in that year. Its region is found by its `Country Code` in `country_code`, so a country named differently there, such as North Korea, still has one. A click on a region in the legend hides or shows its bubbles, and they stay hidden while the years play.
 
 ## Map
 

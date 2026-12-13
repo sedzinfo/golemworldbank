@@ -40,8 +40,9 @@ indicators that changed between two years, and an index of the indicators
 with their definitions. The app has a dark mode, switched by the button at
 the right of the navbar.
 
-It also sets \code{options(scipen = 999)}, so that R does not print numbers in
-scientific notation; the option stays set after the app stops.
+While the app runs, it sets \code{options(scipen = 999)}, so that R does not
+print numbers in scientific notation; the old value comes back when the app
+stops.
 }
 \examples{
 \dontrun{

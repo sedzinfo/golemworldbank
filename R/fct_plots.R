@@ -351,14 +351,15 @@ plot_map <- function(mfi, indicator, font_style) {
 #' @description Plots every country as a bubble, at its value of `indicator1` (x) and of
 #' `indicator2` (y), sized by its population and colored by its region,
 #' animated over `Year`, for the Scatterplot tab. The region comes from
-#' `country_code`, by matching its `Short Name` to the `Country Name` of `mfi`;
-#' a country whose names differ there has no region and is left out, as is a
-#' country-year without both values and the population.
+#' `country_code`, by the `Country Code`, so a country named differently there
+#' still has one; a country without a region, such as an aggregate, is left
+#' out, as is a country-year without both values and the population.
 #' @param mfi Data frame of World Bank indicator values (long format, with
-#'   `Country Name`, `Indicator Name`, `Year`, `value` columns). Must also
-#'   contain a `"Population, total"` indicator, used for bubble sizing.
+#'   `Country Code`, `Country Name`, `Indicator Name`, `Year`, `value`
+#'   columns). Must also contain a `"Population, total"` indicator, used for
+#'   bubble sizing.
 #' @param country_code Data frame mapping countries to region, with columns
-#'   `Country Code`, `Short Name`, `Region`.
+#'   `Country Code` and `Region`.
 #' @param indicator1 Character. Indicator name plotted on the x-axis.
 #' @param indicator2 Character. Indicator name plotted on the y-axis.
 #' @param font_style A `plotly` font list for the layout of the chart; the app
@@ -375,17 +376,23 @@ plot_map <- function(mfi, indicator, font_style) {
 #' )
 plot_cor <- function(mfi, country_code, indicator1, indicator2, font_style) {
   mfi_temp <- mfi[mfi$`Indicator Name` %in% c(indicator1, indicator2, "Population, total"), ]
-  mfi_cor <- reshape(mfi_temp[, c("Country Name", "Indicator Name", "Year", "value")],
+  columns <- c("Country Code", "Country Name", "Indicator Name", "Year", "value")
+  mfi_cor <- reshape(mfi_temp[, columns],
     timevar = "Indicator Name",
-    idvar = c("Country Name", "Year"),
+    idvar = c("Country Code", "Country Name", "Year"),
     direction = "wide"
   )
   names(mfi_cor) <- gsub("value.", "", names(mfi_cor), fixed = TRUE)
   row.names(mfi_cor) <- NULL
 
-  mfi_cor <- merge(country_code[, c("Country Code", "Short Name", "Region")], mfi_cor, by.x = c("Short Name"), by.y = c("Country Name"), all.y = TRUE)
+  # the region of each country, by its code: a few names differ between the
+  # two tables, such as North Korea's
+  mfi_cor <- merge(country_code[, c("Country Code", "Region")], mfi_cor,
+    by = "Country Code",
+    all.y = TRUE
+  )
 
-  factorlist <- c("Year", "Short Name", "Region", "Population, total")
+  factorlist <- c("Year", "Country Name", "Region", "Population, total")
   temp <- mfi_cor[, c(indicator1, indicator2, factorlist)]
   temp <- temp[complete.cases(temp), ]
   temp$Region[temp$Region == ""] <- NA
@@ -397,10 +404,10 @@ plot_cor <- function(mfi, country_code, indicator1, indicator2, font_style) {
     color = ~ temp$Region,
     size = ~ temp$`Population, total`,
     frame = ~Year,
-    ids = ~ temp$`Short Name`,
+    ids = ~ temp$`Country Name`,
     text = ~ paste(
       "\nRegion=", temp$Region,
-      "\nCountry=", temp$`Short Name`
+      "\nCountry=", temp$`Country Name`
     ),
     type = "scatter",
     mode = "markers",

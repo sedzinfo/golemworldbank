@@ -52,8 +52,8 @@ small_mfi <- rbind(
   make_rows(north_korea, infant_mortality, years, c(11.2, 10.9, 10.6))
 )
 
-# the World Bank names North Korea differently in country_code, so it has no
-# region in the Scatterplot; the region of an aggregate is empty
+# the World Bank names North Korea differently in country_code, but the
+# Scatterplot finds its region by the code; the region of an aggregate is empty
 small_country_code <- data.frame(
   `Country Code` = c("GRC", "BGR", "CYP", "PRK", "EMU"),
   `Short Name` = c(

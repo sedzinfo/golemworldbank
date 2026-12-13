@@ -32,7 +32,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_indicator_comp_server("indicator_comp", mfi)
+  mod_indicator_comp_server(id = "indicator_comp", mfi = mfi)
 }
 } # }
 ```

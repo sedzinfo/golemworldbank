@@ -82,9 +82,18 @@ test_that("the age groups of a country, year and sex add up to 100%", {
   expect_true(all(abs(total - 100) < 0.1))
 })
 
-test_that("the Scatterplot finds the region of nearly every country", {
-  # by the name of the country: one named differently in country_code, such
-  # as North Korea, has no region there
-  with_region <- country_code$`Short Name`[country_code$Region != ""]
-  expect_gt(mean(levels(mfi$`Country Name`) %in% with_region), 0.95)
+test_that("the Scatterplot shows North Korea", {
+  # country_code names it differently, so the region is found by the code
+  korea <- as.character(unique(mfi$`Country Name`[mfi$`Country Code` == "PRK"]))
+  built <- plotly::plotly_build(plot_cor(
+    mfi = mfi_table(),
+    country_code = country_code,
+    indicator1 = "Mortality rate, adult, male (per 1,000 male adults)",
+    indicator2 = "Mortality rate, infant (per 1,000 live births)",
+    font_style = font_style
+  ))$x
+  countries <- unlist(lapply(built$frames, function(frame) {
+    return(lapply(frame$data, `[[`, "ids"))
+  }))
+  expect_true(korea %in% countries)
 })

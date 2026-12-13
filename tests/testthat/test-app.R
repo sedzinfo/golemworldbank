@@ -128,11 +128,29 @@ test_that("the page loads the shared files, and the files it names exist", {
 })
 
 test_that("run_app() returns a shiny app with the golem options", {
-  # run_app() turns off scientific notation, for the whole session
-  withr::local_options(scipen = getOption("scipen"))
+  scipen <- getOption("scipen")
   app <- run_app(greeting = "hello")
   expect_s3_class(app, "shiny.appobj")
   expect_equal(app$appOptions$golem_options$greeting, "hello")
+  # building the app leaves the options of the session alone
+  expect_equal(getOption("scipen"), scipen)
+})
+
+test_that("the app writes numbers in full while it runs, and only then", {
+  withr::local_options(scipen = 0)
+  stops <- list()
+  local_mocked_bindings(onStop = function(fun, session = NULL) {
+    stops[[length(stops) + 1]] <<- fun
+  })
+  started <- FALSE
+  app <- run_app(onStart = function() started <<- TRUE)
+  # what shiny does when the app starts
+  app$onStart()
+  expect_equal(getOption("scipen"), 999)
+  expect_true(started)
+  # and when it stops
+  for (callback in stops) callback()
+  expect_equal(getOption("scipen"), 0)
 })
 
 test_that("the server starts every module", {

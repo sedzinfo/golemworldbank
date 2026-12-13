@@ -11,10 +11,11 @@ mod_scatter_server(id, mfi, country_code)
 \code{\link[=mod_scatter_ui]{mod_scatter_ui()}}.}
 
 \item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Indicator Name}, \verb{Country Name}, \code{Year}, \code{value} columns).}
+\verb{Indicator Name}, \verb{Country Code}, \verb{Country Name}, \code{Year}, \code{value}
+columns).}
 
 \item{country_code}{Data frame mapping countries to region, with columns
-\verb{Country Code}, \verb{Short Name}, \code{Region}, see \link{country_code}.}
+\verb{Country Code} and \code{Region}, see \link{country_code}.}
 }
 \value{
 None. Called for its side effect of registering the module server.

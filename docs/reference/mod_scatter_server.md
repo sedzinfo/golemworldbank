@@ -21,12 +21,13 @@ mod_scatter_server(id, mfi, country_code)
 - mfi:
 
   Data frame of World Bank indicator values (long format, with
-  `Indicator Name`, `Country Name`, `Year`, `value` columns).
+  `Indicator Name`, `Country Code`, `Country Name`, `Year`, `value`
+  columns).
 
 - country_code:
 
-  Data frame mapping countries to region, with columns `Country Code`,
-  `Short Name`, `Region`, see
+  Data frame mapping countries to region, with columns `Country Code`
+  and `Region`, see
   [country_code](https://sedzinfo.github.io/golemworldbank/reference/country_code.md).
 
 ## Value
@@ -39,7 +40,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_scatter_server("scatter", mfi, country_code)
+  mod_scatter_server(id = "scatter", mfi = mfi, country_code = country_code)
 }
 } # }
 ```

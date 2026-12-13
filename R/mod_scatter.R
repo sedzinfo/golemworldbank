@@ -46,9 +46,10 @@ mod_scatter_ui <- function(id) {
 #' @param id Character. Module namespace id, must match the id used in
 #'   [mod_scatter_ui()].
 #' @param mfi Data frame of World Bank indicator values (long format, with
-#'   `Indicator Name`, `Country Name`, `Year`, `value` columns).
+#'   `Indicator Name`, `Country Code`, `Country Name`, `Year`, `value`
+#'   columns).
 #' @param country_code Data frame mapping countries to region, with columns
-#'   `Country Code`, `Short Name`, `Region`, see [country_code].
+#'   `Country Code` and `Region`, see [country_code].
 #' @return None. Called for its side effect of registering the module server.
 #' @keywords internal
 #' @examples

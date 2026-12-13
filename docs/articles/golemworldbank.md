@@ -18,7 +18,7 @@ shows the tables of the Change (%) and Index tabs.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemworldbank"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)``)`
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemworldbank"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [`library`](https://rdrr.io/r/base/library.html)`(`[`golemworldbank`](https://sedzinfo.github.io/golemworldbank/)`)`
 
@@ -66,7 +66,7 @@ in the data. To list them:
 
 `indicator_info` gives the topic and definition of an indicator:
 
-`info`` ``<-`` ``indicator_info``[``indicator_info``$``` `Indicator Name` ``` ``==`` ``"Population, total"``, ``]`` ``info``$``Topic`` ``#> [1] "Health: Population: Structure"`` `[`writeLines`](https://rdrr.io/r/base/writeLines.html)`(`[`strwrap`](https://rdrr.io/r/base/strwrap.html)`(``info``$``Definition``, ``70``)``)`` ``#> NA`
+`info`` ``<-`` ``indicator_info``[``indicator_info``$``` `Indicator Name` ``` ``==`` ``"Population, total"``, ``]`` ``info``$``Topic`` ``#> [1] "Health: Population: Structure"`` `[`writeLines`](https://rdrr.io/r/base/writeLines.html)`(`[`strwrap`](https://rdrr.io/r/base/strwrap.html)`(``info``$``Definition``, ``70``)``)`` ``#> Total population is based on the de facto definition of population,`` ``#> which counts all residents regardless of legal status or citizenship.`` ``#> The values shown are midyear estimates.`
 
 [Changes and the indicator
 index](https://sedzinfo.github.io/golemworldbank/articles/tables.md)
@@ -79,7 +79,7 @@ draws one indicator over the years, with a line per country, as the
 Country Comparison tab does. Hover over a point for its country,
 indicator, year and value:
 
-[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``)``,`` `` indicator ``=`` ``"Population, total"``,`` `` font_style ``=`` ``font_style`` ``)`
+[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``)``,`` `` indicator ``=`` ``"Population, total"``,`` `` font_style ``=`` ``font_style`` ``)`
 
 A click on a country in the legend hides or shows its line.
 
@@ -91,7 +91,7 @@ the Indicator Comparison tab does. The indicators share one y axis, so
 they compare well only when they have the same unit and a similar scale,
 such as the female and the male population:
 
-[`plot_indicator_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_indicator_comp.md)`(`` `` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` country ``=`` ``"Greece"``,`` `` indicators ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Population, female"``, ``"Population, male"``)``,`` `` font_style ``=`` ``font_style`` ``)`
+[`plot_indicator_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_indicator_comp.md)`(`` `` mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` country ``=`` ``"Greece"``,`` `` indicators ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Population, female"``, ``"Population, male"``)``,`` `` font_style ``=`` ``font_style`` ``)`
 
 ## The font
 
@@ -100,7 +100,7 @@ Every chart takes a `font_style`: the font of its text, which goes to
 is the font of the app: 20 px, bold and dark gray. For another font,
 pass a list of your own, such as a smaller size:
 
-[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``, ``"Romania"``)``,`` `` indicator ``=`` ``"GDP per capita (current US$)"``,`` `` font_style ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``size ``=`` ``12``)`` ``)`
+[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``, ``"Romania"``)``,`` `` indicator ``=`` ``"GDP per capita (current US$)"``,`` `` font_style ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``size ``=`` ``12``)`` ``)`
 
 ## Save or change a chart
 
@@ -108,7 +108,7 @@ The charts are plotly objects, so the functions of the plotly and
 htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
-`chart`` ``<-`` `[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``)``,`` `` indicator ``=`` ``"Population, total"``,`` `` font_style ``=`` ``font_style`` ``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"population.html"``)`
+`chart`` ``<-`` `[`plot_country_comp`](https://sedzinfo.github.io/golemworldbank/reference/plot_country_comp.md)`(`` `` mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``,`` `` countries ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Greece"``, ``"Bulgaria"``)``,`` `` indicator ``=`` ``"Population, total"``,`` `` font_style ``=`` ``font_style`` ``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"population.html"``)`
 
 To change the layout, for example the title:
 

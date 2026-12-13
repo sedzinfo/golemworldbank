@@ -21,7 +21,7 @@ compares every indicator that a country has a value for in both years.
 The percent change is `(value2 - value1) / |value1| * 100`, the change
 relative to the value of the first year:
 
-`res`` ``<-`` `[`indicator_change`](https://sedzinfo.github.io/golemworldbank/reference/indicator_change.md)`(`[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, country ``=`` ``"Greece"``, year1 ``=`` ``2000``, year2 ``=`` ``2020``)`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``res``$``increased``)`` ``#> [1] 388`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``res``$``decreased``)`` ``#> [1] 368`
+`res`` ``<-`` `[`indicator_change`](https://sedzinfo.github.io/golemworldbank/reference/indicator_change.md)`(``mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, country ``=`` ``"Greece"``, year1 ``=`` ``2000``, year2 ``=`` ``2020``)`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``res``$``increased``)`` ``#> [1] 388`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``res``$``decreased``)`` ``#> [1] 368`
 
 `res$increased` and `res$decreased` have a row per indicator, with its
 values in the two years, the change and the percent change, the largest
@@ -60,12 +60,12 @@ numbers. The percent change is in bold, green for an increase and red
 for a decrease. The tables are long, so here they show only their first
 10 rows, the largest changes:
 
-[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``res``$``increased``, ``10``)``)`
+[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(``tab ``=`` `[`head`](https://rdrr.io/r/utils/head.html)`(``res``$``increased``, ``10``)``)`
 
-[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``res``$``decreased``, ``10``)``)`
+[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(``tab ``=`` `[`head`](https://rdrr.io/r/utils/head.html)`(``res``$``decreased``, ``10``)``)`
 
-`render_change_table(res$increased)` shows the whole table on one long
-page, as the app does.
+`render_change_table(tab = res$increased)` shows the whole table on one
+long page, as the app does.
 
 ## The indicator index
 
@@ -76,16 +76,16 @@ appear there, with their World Bank topic and definition from
 [`mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md),
 which lists all 1,497 indicators on one long page:
 
-[`render_index_table`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)`(`[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, ``indicator_info``)`
+[`render_index_table`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)`(``mfi ``=`` `[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, indicator_info ``=`` ``indicator_info``)`
 
 Here it gets only the rows of the indicators whose names start with “GDP
 per capita”:
 
-`per_capita`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(`[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, `[`startsWith`](https://rdrr.io/r/base/startsWith.html)`(``` `Indicator Name` ```, ``"GDP per capita"``)``)`` `[`render_index_table`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)`(``per_capita``, ``indicator_info``)`
+`per_capita`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(`[`mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)`(``)``, `[`startsWith`](https://rdrr.io/r/base/startsWith.html)`(``` `Indicator Name` ```, ``"GDP per capita"``)``)`` `[`render_index_table`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)`(``mfi ``=`` ``per_capita``, indicator_info ``=`` ``indicator_info``)`
 
 ## Save a table
 
 [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)
 saves any of the tables as a web page:
 
-`htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(``res``$``increased``)``, ``"increased.html"``)`
+`htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`[`render_change_table`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)`(``tab ``=`` ``res``$``increased``)``, ``"increased.html"``)`

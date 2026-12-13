@@ -8,8 +8,9 @@
 #' with their definitions. The app has a dark mode, switched by the button at
 #' the right of the navbar.
 #'
-#' It also sets `options(scipen = 999)`, so that R does not print numbers in
-#' scientific notation; the option stays set after the app stops.
+#' While the app runs, it sets `options(scipen = 999)`, so that R does not
+#' print numbers in scientific notation; the old value comes back when the app
+#' stops.
 #' @param analytics `TRUE` to add Google Analytics, through the cookie banner
 #'   shared with the sites of sedzinfo.github.io, which loads it only after the
 #'   visitor accepts. Meant for the public deployment (see `app.R`); off by
@@ -22,7 +23,7 @@
 #'   [golem::get_golem_options()]; see [golem::with_golem_options()].
 #' @return A Shiny app object. Printing it, as the console does, starts the app.
 #' @export
-#' @importFrom shiny shinyApp
+#' @importFrom shiny shinyApp onStop
 #' @importFrom golem with_golem_options
 #' @examples
 #' \dontrun{
@@ -39,13 +40,17 @@ run_app <- function(
   uiPattern = "/",
   ...
 ) {
-  options(scipen = 999)
   with_golem_options(
     app = shinyApp(
       # shiny calls the ui function with the request only, so analytics is passed in here
       ui = function(request) app_ui(request, analytics),
       server = app_server,
-      onStart = onStart,
+      onStart = function() {
+        # numbers in full while the app runs, and the old setting after it
+        old <- base::options(scipen = 999)
+        onStop(function() base::options(old))
+        if (!is.null(onStart)) onStart()
+      },
       options = options,
       enableBookmarking = enableBookmarking,
       uiPattern = uiPattern

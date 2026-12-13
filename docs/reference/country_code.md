@@ -1,11 +1,10 @@
 # Country and region reference table
 
 The World Bank metadata of each country and aggregate: its names,
-region, income group and statistical practices. The app uses
-`Short Name`, matched to `Country Name` of
-[mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md), and
-`Region` (empty for the aggregates), to color the bubbles of the
-Scatterplot tab by region.
+region, income group and statistical practices. The app uses `Region`
+(empty for the aggregates), matched to
+[mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md) by
+`Country Code`, to color the bubbles of the Scatterplot tab by region.
 
 ## Usage
 

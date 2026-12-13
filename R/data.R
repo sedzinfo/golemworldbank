@@ -54,9 +54,9 @@
 ##########################################################################################
 #' @title Country and region reference table
 #' @description The World Bank metadata of each country and aggregate: its names, region,
-#' income group and statistical practices. The app uses `Short Name`, matched
-#' to `Country Name` of [mfi], and `Region` (empty for the aggregates), to
-#' color the bubbles of the Scatterplot tab by region.
+#' income group and statistical practices. The app uses `Region` (empty for the
+#' aggregates), matched to [mfi] by `Country Code`, to color the bubbles of the
+#' Scatterplot tab by region.
 #' @format A data frame with 265 rows and 31 columns, including
 #' `Country Code`, `Short Name`, `Table Name`, `Long Name`, `Region`, and
 #' `Income Group`.

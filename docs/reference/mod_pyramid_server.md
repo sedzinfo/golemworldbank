@@ -33,7 +33,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_pyramid_server("pyramid", mfi_population)
+  mod_pyramid_server(id = "pyramid", mfi_population = mfi_population)
 }
 } # }
 ```

@@ -17,9 +17,9 @@ country_code
 }
 \description{
 The World Bank metadata of each country and aggregate: its names, region,
-income group and statistical practices. The app uses \verb{Short Name}, matched
-to \verb{Country Name} of \link{mfi}, and \code{Region} (empty for the aggregates), to
-color the bubbles of the Scatterplot tab by region.
+income group and statistical practices. The app uses \code{Region} (empty for the
+aggregates), matched to \link{mfi} by \verb{Country Code}, to color the bubbles of the
+Scatterplot tab by region.
 }
 \examples{
 \donttest{

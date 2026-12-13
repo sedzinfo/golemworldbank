@@ -190,21 +190,25 @@ test_that("the ticks of a log scale are round values", {
   expect_equal(compute_log_ticks(low = 7, high = 7), 7)
 })
 
-test_that("the scatterplot leaves out the countries without a region", {
-  # North Korea is named differently in country_code, and the region of the
-  # euro area, an aggregate, is empty
+test_that("the scatterplot finds regions by the code and drops aggregates", {
+  # North Korea is named differently in country_code, but its code matches;
+  # the region of the euro area, an aggregate, is empty
   euro_area <- rbind(
     make_rows("Euro area", "Population, total", years, 3.5e8),
     make_rows("Euro area", adult_mortality, years, 80),
     make_rows("Euro area", infant_mortality, years, 3)
   )
   built <- build(scatter(mfi = rbind(small_mfi, euro_area)))
-  expect_equal(trace_names(built), "Europe & Central Asia")
+  expect_equal(
+    trace_names(built),
+    c("East Asia & Pacific", "Europe & Central Asia")
+  )
   expect_equal(frame_names(built), c("2020", "2021", "2022"))
   countries <- unlist(lapply(built$frames, function(frame) {
-    return(frame$data[[1]]$ids)
+    return(lapply(frame$data, `[[`, "ids"))
   }))
-  expect_setequal(countries, c("Bulgaria", "Cyprus", "Greece"))
+  # by their names in mfi
+  expect_setequal(countries, c("Bulgaria", "Cyprus", "Greece", north_korea))
   expect_equal(built$layout$xaxis$title$text, adult_mortality)
   expect_equal(built$layout$yaxis$title, infant_mortality)
 })

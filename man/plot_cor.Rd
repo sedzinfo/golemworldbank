@@ -8,11 +8,12 @@ plot_cor(mfi, country_code, indicator1, indicator2, font_style)
 }
 \arguments{
 \item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value} columns). Must also
-contain a \code{"Population, total"} indicator, used for bubble sizing.}
+\verb{Country Code}, \verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value}
+columns). Must also contain a \code{"Population, total"} indicator, used for
+bubble sizing.}
 
 \item{country_code}{Data frame mapping countries to region, with columns
-\verb{Country Code}, \verb{Short Name}, \code{Region}.}
+\verb{Country Code} and \code{Region}.}
 
 \item{indicator1}{Character. Indicator name plotted on the x-axis.}
 
@@ -28,9 +29,9 @@ A \code{plotly} htmlwidget.
 Plots every country as a bubble, at its value of \code{indicator1} (x) and of
 \code{indicator2} (y), sized by its population and colored by its region,
 animated over \code{Year}, for the Scatterplot tab. The region comes from
-\code{country_code}, by matching its \verb{Short Name} to the \verb{Country Name} of \code{mfi};
-a country whose names differ there has no region and is left out, as is a
-country-year without both values and the population.
+\code{country_code}, by the \verb{Country Code}, so a country named differently there
+still has one; a country without a region, such as an aggregate, is left
+out, as is a country-year without both values and the population.
 }
 \examples{
 plot_cor(

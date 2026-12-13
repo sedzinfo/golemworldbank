@@ -3,7 +3,9 @@
 Fills the indicator picker with every indicator of `mfi` (on the server,
 as the list is long) and draws
 [`plot_bar()`](https://sedzinfo.github.io/golemworldbank/reference/plot_bar.md)
-for the chosen indicator, number of countries and country to follow.
+for the chosen indicator, number of countries and country to follow. An
+indicator with fewer than two positive values gets a message instead of
+an empty chart.
 
 ## Usage
 
@@ -33,7 +35,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_bar_server("bar", mfi)
+  mod_bar_server(id = "bar", mfi = mfi)
 }
 } # }
 ```

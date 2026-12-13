@@ -32,7 +32,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_country_comp_server("country_comp", mfi)
+  mod_country_comp_server(id = "country_comp", mfi = mfi)
 }
 } # }
 ```

@@ -24,6 +24,6 @@ Shiny UI element.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_index_table_ui("index_table"))
+shiny::fluidPage(mod_index_table_ui(id = "index_table"))
 } # }
 ```

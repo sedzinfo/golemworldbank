@@ -1,7 +1,7 @@
 # Population by age group and sex
 
 The share of each five-year age group in the male and in the female
-population, per country and year: the 32 indicators of
+population, per country and year: the 34 indicators of
 [mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md) such
 as "Population ages 40-44, male (% of male population)", with their age
 group and sex in columns of their own. This is the data of the Pyramid
@@ -15,7 +15,7 @@ mfi_population
 
 ## Format
 
-A data frame with 458,304 rows and 7 columns:
+A data frame with 486,948 rows and 7 columns:
 
 - Country Name:
 
