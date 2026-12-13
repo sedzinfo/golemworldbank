@@ -14,14 +14,12 @@
 
 ## Release
 
-- **The live app**: rerun the `rsconnect::writeManifest()` line kept commented in
-  `generate_package.R`, since the checksums of `manifest.json` are older than the R
-  files. Then redeploy the app to shinyapps.io, so it gets the fixes of 2026-12-12:
+- **The live app**: `manifest.json` is current (2026-12-12 23:45), but the last deploy
+  to shinyapps.io was on 2026-11-18. Redeploy, so the app gets the fixes of 2026-12-12:
   the 55-59 age group, the definitions, the log scale of the map, the Barplot message,
   North Korea in the Scatterplot and `scipen`.
 - **README screenshot**: `man/figures/worldbank6.png` shows the map before the log
   scale.
-- **Help pages**: the site in `docs/` was built before the changes of 2026-12-12.
 
 ## Dark mode
 
