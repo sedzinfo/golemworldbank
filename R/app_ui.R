@@ -2,11 +2,11 @@
 #
 ##########################################################################################
 #' @title The application User-Interface
-#' @description A navbar page with one tab per module. The navbar is compact,
-#' and each tab fills the window under it: the charts stretch to the bottom of
-#' the window, and a tab that is longer than the window scrolls by itself, under
-#' a navbar that stays in place. That layout is shared with golemeurostat
-#' (`shared_layout()`).
+#' @description A navbar page with one tab per module, on Bootstrap 5 as the
+#' other apps. Each tab fills the window under the navbar: the charts stretch to
+#' the bottom of the window, and a tab that is longer than the window scrolls by
+#' itself, under a navbar that stays in place. That layout is shared with
+#' golemeurostat (`shared_layout()`).
 #' @param request Internal parameter for `{shiny}`. DO NOT REMOVE.
 #' @param analytics `TRUE` to add Google Analytics, with its cookie banner
 #'   (see `analytics_resources()`) and a footer with the links of the banner
@@ -27,6 +27,9 @@ app_ui <- function(request, analytics = FALSE) {
       title = "Data: World Bank",
       collapsible = TRUE,
       fluid = TRUE,
+      # Bootstrap 5, as the other apps: the cookie banner of consent.js is styled with its classes,
+      # and dark_mode.js switches on its dark color mode
+      theme = bslib::bs_theme(version = 5),
       windowTitle = "Worldbank",
       footer = if (analytics) analytics_footer(),
       tabPanel(title = "Country Comparison", mod_country_comp_ui("country_comp")),

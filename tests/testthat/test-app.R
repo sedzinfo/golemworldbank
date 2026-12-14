@@ -24,6 +24,13 @@ test_that("the page has the nine tabs, in their order", {
   )
 })
 
+test_that("the page is on Bootstrap 5, as the other apps", {
+  deps <- htmltools::resolveDependencies(page()$dependencies)
+  bootstrap <- Filter(function(d) d$name == "bootstrap", deps)
+  expect_length(bootstrap, 1)
+  expect_match(bootstrap[[1]]$version, "^5\\.")
+})
+
 test_that("the tabs open with countries, indicators and years of the data", {
   table <- mfi_table()
   # what the page picks when it opens, and what the servers then pick
@@ -66,6 +73,8 @@ test_that("Google Analytics and its cookie banner are there only if asked", {
     with$head, "https://sedzinfo.github.io/shiny/analytics.js",
     fixed = TRUE
   )
+  # analytics.css styles the cookie banner on Bootstrap 3 only: Bootstrap 5 has the classes it uses
+  expect_no_match(with$head, "analytics.css", fixed = TRUE)
   expect_match(with$html, "#cookie-settings", fixed = TRUE)
   without <- page()
   expect_no_match(without$head, "consent.js", fixed = TRUE)

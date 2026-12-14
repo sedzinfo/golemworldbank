@@ -10,7 +10,7 @@ consent_script <- "https://sedzinfo.github.io/consent.js"
 #' Address of the files shared by the Shiny apps, on sedzinfo.github.io
 #'
 #' The scripts and stylesheets that several apps use (the Google Analytics events, the
-#' style of the cookie banner on Bootstrap 3, the dark mode, the layout) are kept once,
+#' stylesheet of the apps, the dark mode, the layout) are kept once,
 #' in the shiny folder of the sedzinfo.github.io repository, and each app loads
 #' them from there: a fix reaches every app without deploying it again.
 #'
@@ -34,8 +34,8 @@ shared_css <- function() {
 ##########################################################################################
 #' The layout shared with golemeurostat
 #'
-#' \code{layout.css}: a compact navbar, and tabs that fill the window, with charts that stretch
-#' to its bottom; on phones, a page that scrolls, with entries big enough for a finger.
+#' \code{layout.css}: tabs that fill the window, with charts that stretch to its bottom; on
+#' phones, a page that scrolls, with entries big enough for a finger.
 #' \code{layout.js}: the charts laid out for a phone. Both from sedzinfo.github.io
 #' (\code{shared_url}), for the head of the page, after \code{shared_css()}.
 #'
@@ -51,10 +51,9 @@ shared_layout <- function() {
 ##########################################################################################
 #' @title Google Analytics for the public deployment
 #' @description Loads the cookie banner shared with the sites of sedzinfo.github.io, which
-#' loads Google Analytics only after the visitor accepts, and two files shared
-#' by the apps: the style of the banner on Bootstrap 3, which lacks most of the
-#' Bootstrap 5 classes of the banner (`analytics.css`), and the script that
-#' reports the tabs as pages (`analytics.js`).
+#' loads Google Analytics only after the visitor accepts, and the script shared
+#' by the apps that reports the tabs as pages (`analytics.js`). The banner is
+#' styled with the classes of Bootstrap 5, the Bootstrap of the page.
 #' @return A `tagList` for the head of the page.
 #' @keywords internal
 #' @examples
@@ -62,7 +61,6 @@ shared_layout <- function() {
 analytics_resources <- function() {
   tagList(
     tags$script(src = consent_script, defer = NA),
-    tags$link(rel = "stylesheet", href = paste0(shared_url, "analytics.css")),
     tags$script(src = paste0(shared_url, "analytics.js"))
   )
 }
@@ -72,7 +70,8 @@ analytics_resources <- function() {
 #' @title Footer with the links of the cookie banner
 #' @description "Cookie settings" opens the banner again, so that visitors can change their
 #' choice at any time, as the privacy note promises; "Privacy" opens that
-#' note.
+#' note. The links are centered in small text by the layout shared with
+#' golemeurostat (`shared_layout()`).
 #' @return A `div` for the bottom of the page.
 #' @keywords internal
 #' @examples
