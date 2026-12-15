@@ -11,6 +11,15 @@
   `rstudioapi::getActiveDocumentContext()`, so the script runs only from the editor,
   not with `Rscript`. Scripts that make the data of a package usually go in
   `data-raw/`.
+- **License of the shipped indicators** (checked 2026-12-15 against `WDISeries.csv` in
+  `data-raw/WDI_CSV.zip`): of the 1,497 indicators in `indicator_info`, 1,387 are
+  CC BY 4.0 and 3 (Women, Business and the Law) CC BY 3.0 IGO, which allow shipping them
+  with credit. 6 come from SIPRI under "SIPRI terms and conditions" (arms imports, arms
+  exports and 4 of military expenditure): read those terms before shipping them. 101 were
+  not found in `WDISeries.csv` by name (45 differ only in punctuation), so their license
+  was not checked.
+- **Credit for the data**: the README has no `## Acknowledgments` section naming the World
+  Development Indicators and their licenses.
 
 ## Release
 

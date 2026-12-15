@@ -101,6 +101,23 @@ animation_buttons <- function(first_frame) {
 #' @param p A `plotly` object with frames.
 #' @return The built `plotly` object.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p <- plotly::plot_ly(
+#'   data = data.frame(x = rep(1:3, 2), y = c(1, 2, 3, 2, 3, 4), year = rep(1:2, each = 3)),
+#'   x = ~x,
+#'   y = ~y,
+#'   frame = ~year,
+#'   type = "scatter",
+#'   mode = "markers"
+#' )
+#' # the steps of the slider go straight to their year
+#' p <- jump_slider(p = p)
+#' p$x$layout$sliders[[1]]$steps[[1]]$args[[2]]$mode
+#'
+#' # a chart without frames comes back unchanged
+#' jump_slider(p = plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "markers"))$x$layout$sliders
+#' }
 jump_slider <- function(p) {
   p <- plotly::plotly_build(p)
   if (length(p$x$layout$sliders) == 0) {

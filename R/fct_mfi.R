@@ -4,6 +4,13 @@
 #' @title What the package keeps in memory
 #' @description The table of [mfi_table()], once built.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # empty until mfi_table() is called for the first time
+#' ls(memory)
+#' mfi_table()
+#' exists("mfi", envir = memory)
+#' }
 memory <- new.env(parent = emptyenv())
 ##########################################################################################
 #

@@ -53,6 +53,11 @@ app_ui <- function(request, analytics = FALSE) {
 #' sites show for a link to the app. `title` is the window title that `app_ui()`
 #' gives the page, and `image` the first screenshot of the README.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_meta$url
+#' app_meta$title
+#' }
 app_meta <- list(
   url = "https://sedzinfo.shinyapps.io/golemworldbank/",
   title = "Worldbank",
