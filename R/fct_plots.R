@@ -15,7 +15,7 @@
 #' @export
 #' @examples
 #' plot_country_comp(
-#'   mfi = mfi_table(),
+#'   mfi = get_mfi_table(),
 #'   countries = c("Greece", "Bulgaria"),
 #'   indicator = "Population, total",
 #'   font_style = font_style
@@ -69,7 +69,7 @@ plot_country_comp <- function(mfi, countries, indicator, font_style) {
 #' @export
 #' @examples
 #' plot_indicator_comp(
-#'   mfi = mfi_table(),
+#'   mfi = get_mfi_table(),
 #'   country = "Greece",
 #'   indicators = c("Population, female", "Population, male"),
 #'   font_style = font_style
@@ -154,7 +154,7 @@ plot_pyramid <- function(mfi_population, country, font_style) {
       font = font_style
     ) %>%
     plotly::animation_opts(frame = 100, transition = 100, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(temp$Year)[1])) %>%
+    plotly::layout(updatemenus = generate_animation_buttons(levels(temp$Year)[1])) %>%
     plotly::config(responsive = TRUE) %>%
     jump_slider() %>%
     keep_legend_clicks()
@@ -186,7 +186,7 @@ plot_pyramid <- function(mfi_population, country, font_style) {
 #' @export
 #' @examples
 #' plot_bar(
-#'   mfi = mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
+#'   mfi = get_mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
 #'   country = "Greece", top_n = 50
 #' )
 plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
@@ -241,7 +241,7 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
       showlegend = FALSE
     ) %>%
     plotly::animation_opts(frame = 1000, transition = 0, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(temp$Year)[1])) %>%
+    plotly::layout(updatemenus = generate_animation_buttons(levels(temp$Year)[1])) %>%
     plotly::config(responsive = TRUE)
 
   p <- jump_slider(p)
@@ -285,7 +285,7 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
 #' @return A `plotly` htmlwidget.
 #' @export
 #' @examples
-#' plot_map(mfi = mfi_table(), indicator = "Population, total", font_style = font_style)
+#' plot_map(mfi = get_mfi_table(), indicator = "Population, total", font_style = font_style)
 plot_map <- function(mfi, indicator, font_style) {
   g <- list(showframe = FALSE, showcoastlines = TRUE, projection = list(type = "Mercator"))
   temp <- mfi[mfi$`Indicator Name` %in% indicator, ]
@@ -340,7 +340,7 @@ plot_map <- function(mfi, indicator, font_style) {
       font = font_style
     ) %>%
     plotly::animation_opts(frame = 100, transition = 100, easing = "linear", redraw = TRUE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(temp$Year)[1])) %>%
+    plotly::layout(updatemenus = generate_animation_buttons(levels(temp$Year)[1])) %>%
     plotly::config(responsive = TRUE) %>%
     jump_slider()
 }
@@ -368,7 +368,7 @@ plot_map <- function(mfi, indicator, font_style) {
 #' @export
 #' @examples
 #' plot_cor(
-#'   mfi = mfi_table(),
+#'   mfi = get_mfi_table(),
 #'   country_code = country_code,
 #'   indicator1 = "Mortality rate, adult, male (per 1,000 male adults)",
 #'   indicator2 = "Mortality rate, infant (per 1,000 live births)",
@@ -424,7 +424,7 @@ plot_cor <- function(mfi, country_code, indicator1, indicator2, font_style) {
       font = font_style
     ) %>%
     plotly::animation_opts(frame = 500, easing = "linear", redraw = FALSE, mode = "afterall") %>%
-    plotly::layout(updatemenus = animation_buttons(levels(temp$Year)[1])) %>%
+    plotly::layout(updatemenus = generate_animation_buttons(levels(temp$Year)[1])) %>%
     plotly::config(responsive = TRUE) %>%
     jump_slider() %>%
     keep_legend_clicks()
@@ -443,7 +443,7 @@ plot_cor <- function(mfi, country_code, indicator1, indicator2, font_style) {
 #' @return A `DT::datatable` htmlwidget.
 #' @export
 #' @examples
-#' render_index_table(mfi = mfi_table(), indicator_info = indicator_info)
+#' render_index_table(mfi = get_mfi_table(), indicator_info = indicator_info)
 render_index_table <- function(mfi, indicator_info) {
   indicator <- unique(mfi$`Indicator Name`)
   info <- indicator_info[match(indicator, indicator_info$`Indicator Name`), ]

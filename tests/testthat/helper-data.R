@@ -9,7 +9,7 @@ country_codes <- c(
   `Euro area` = "EMU"
 )
 
-# rows of mfi_table(): the years are a factor with a level that no row uses,
+# rows of get_mfi_table(): the years are a factor with a level that no row uses,
 # as in mfi
 make_rows <- function(country, indicator, years, values,
                       year_levels = c("2019", "2020", "2021", "2022")) {

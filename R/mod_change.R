@@ -3,7 +3,7 @@
 ##########################################################################################
 #' @title Change (%) tab - UI
 #' @description A country picker, the two years to compare, the two checkboxes of
-#' [indicator_change()] (growth rates, changes of sign), a note that the
+#' [compute_indicator_change()] (growth rates, changes of sign), a note that the
 #' comparison is automatic and needs interpretation, a one-line summary, and
 #' the indicators that increased and decreased, in two tabs.
 #' @param id Character. Module namespace id.
@@ -15,12 +15,12 @@
 #' }
 mod_change_ui <- function(id) {
   ns <- NS(id)
-  years <- sort(unique(as.character(mfi_table()$Year)), decreasing = TRUE)
+  years <- sort(unique(as.character(get_mfi_table()$Year)), decreasing = TRUE)
   tagList(
     fluidRow(
       column(4, selectizeInput(ns("country_change"),
         label = "Country",
-        choices = sort(unique(as.character(mfi_table()$`Country Name`))),
+        choices = sort(unique(as.character(get_mfi_table()$`Country Name`))),
         selected = "Greece",
         width = "100%"
       )),
@@ -57,10 +57,10 @@ mod_change_ui <- function(id) {
 #
 ##########################################################################################
 #' @title Change (%) tab - server
-#' @description Runs [indicator_change()] for the chosen country, years and checkboxes,
+#' @description Runs [compute_indicator_change()] for the chosen country, years and checkboxes,
 #' and shows how many indicators increased and decreased, and its two tables
 #' with [render_change_table()]. Asks for two different years, and shows the
-#' error of [indicator_change()] (no data in either year) in place of the
+#' error of [compute_indicator_change()] (no data in either year) in place of the
 #' tables.
 #' @param id Character. Module namespace id, must match the id used in
 #'   [mod_change_ui()].
@@ -81,7 +81,7 @@ mod_change_server <- function(id, mfi) {
       req(input$country_change, input$year1_change, input$year2_change)
       validate(need(input$year1_change != input$year2_change, "Choose two different years."))
       tryCatch(
-        indicator_change(mfi, input$country_change, input$year1_change, input$year2_change,
+        compute_indicator_change(mfi, input$country_change, input$year1_change, input$year2_change,
           include_rates = input$rates_change, include_sign_change = input$sign_change
         ),
         error = function(e) validate(need(FALSE, conditionMessage(e)))

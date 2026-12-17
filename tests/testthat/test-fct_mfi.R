@@ -1,5 +1,5 @@
-test_that("mfi_table() gives the names as text and keeps the table", {
-  table <- mfi_table()
+test_that("get_mfi_table() gives the names as text and keeps the table", {
+  table <- get_mfi_table()
   expect_named(
     table,
     c("Country Code", "Country Name", "Indicator Name", "Year", "value")
@@ -11,7 +11,7 @@ test_that("mfi_table() gives the names as text and keeps the table", {
   expect_s3_class(table$Year, "factor")
   expect_equal(table$value, mfi$value)
   # the next calls give the table kept in memory
-  expect_identical(mfi_table(), table)
+  expect_identical(get_mfi_table(), table)
   expect_identical(memory$mfi, table)
 })
 
@@ -86,7 +86,7 @@ test_that("the Scatterplot shows North Korea", {
   # country_code names it differently, so the region is found by the code
   korea <- as.character(unique(mfi$`Country Name`[mfi$`Country Code` == "PRK"]))
   built <- plotly::plotly_build(plot_cor(
-    mfi = mfi_table(),
+    mfi = get_mfi_table(),
     country_code = country_code,
     indicator1 = "Mortality rate, adult, male (per 1,000 male adults)",
     indicator2 = "Mortality rate, infant (per 1,000 live births)",

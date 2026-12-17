@@ -14,7 +14,7 @@ A \code{tagList} of Shiny UI elements.
 }
 \description{
 A country picker, the two years to compare, the two checkboxes of
-\code{\link[=indicator_change]{indicator_change()}} (growth rates, changes of sign), a note that the
+\code{\link[=compute_indicator_change]{compute_indicator_change()}} (growth rates, changes of sign), a note that the
 comparison is automatic and needs interpretation, a one-line summary, and
 the indicators that increased and decreased, in two tabs.
 }

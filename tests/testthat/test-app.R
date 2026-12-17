@@ -32,7 +32,7 @@ test_that("the page is on Bootstrap 5, as the other apps", {
 })
 
 test_that("the tabs open with countries, indicators and years of the data", {
-  table <- mfi_table()
+  table <- get_mfi_table()
   # what the page picks when it opens, and what the servers then pick
   values <- picked(page()$html)
   local_mocked_bindings(
@@ -58,8 +58,8 @@ test_that("the tabs open with countries, indicators and years of the data", {
 
 test_that("the Change (%) tab opens with two tables to show", {
   values <- picked(as.character(mod_change_ui("change")))
-  res <- indicator_change(
-    mfi = mfi_table(), country = values[1], year1 = values[2],
+  res <- compute_indicator_change(
+    mfi = get_mfi_table(), country = values[1], year1 = values[2],
     year2 = values[3]
   )
   expect_gt(nrow(res$increased), 0)

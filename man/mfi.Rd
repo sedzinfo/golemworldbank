@@ -29,7 +29,7 @@ Pyramid.
 
 The names of the countries and indicators are stored as codes (factors),
 which keeps the file small enough for GitHub without Git LFS and quick to
-load; \code{\link[=mfi_table]{mfi_table()}} gives the table with them as text, as the app uses it.
+load; \code{\link[=get_mfi_table]{get_mfi_table()}} gives the table with them as text, as the app uses it.
 }
 \examples{
 \donttest{

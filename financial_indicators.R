@@ -153,7 +153,7 @@ row.names(mfi) <- NULL
 
 # The names of the countries and indicators as codes (factors): the file is about 60 MB
 # instead of 109 MB, small enough for GitHub without Git LFS, and loads faster.
-# mfi_table() turns them back into text for the app.
+# get_mfi_table() turns them back into text for the app.
 for (col in c("Country Code", "Country Name", "Indicator Name")) {
   mfi[[col]] <- factor(mfi[[col]], levels = unique(mfi[[col]]))
 }

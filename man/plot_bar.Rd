@@ -38,7 +38,7 @@ are used.
 }
 \examples{
 plot_bar(
-  mfi = mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
+  mfi = get_mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
   country = "Greece", top_n = 50
 )
 }

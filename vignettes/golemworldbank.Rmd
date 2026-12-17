@@ -36,15 +36,15 @@ run_app()
 
 ## The data
 
-The data comes with the package: the World Development Indicators of [World Bank Open Data](https://data.worldbank.org). `mfi_table()` gives the values of the indicators, a row per country, indicator and year: 217 countries, 1,497 indicators and the years 1960 to 2025. Missing values are not in it, and neither are regions and income groups such as "World". For example, the last years of the population of Greece:
+The data comes with the package: the World Development Indicators of [World Bank Open Data](https://data.worldbank.org). `get_mfi_table()` gives the values of the indicators, a row per country, indicator and year: 217 countries, 1,497 indicators and the years 1960 to 2025. Missing values are not in it, and neither are regions and income groups such as "World". For example, the last years of the population of Greece:
 
 ```{r mfi}
-greece <- subset(mfi_table(), `Country Name` == "Greece" &
+greece <- subset(get_mfi_table(), `Country Name` == "Greece" &
   `Indicator Name` == "Population, total")
 tail(greece)
 ```
 
-The package stores this table as the dataset `mfi`, with the names of the countries and indicators as codes, which keeps its file small. `mfi_table()` turns them back into text the first time it is called and keeps the table in memory for the next calls, so the examples below call it in every chart.
+The package stores this table as the dataset `mfi`, with the names of the countries and indicators as codes, which keeps its file small. `get_mfi_table()` turns them back into text the first time it is called and keeps the table in memory for the next calls, so the examples below call it in every chart.
 
 Three more datasets come with the package:
 
@@ -57,9 +57,9 @@ Three more datasets come with the package:
 The functions take the names of the countries and indicators as they are in the data. To list them:
 
 ```{r names}
-countries <- sort(unique(mfi_table()$`Country Name`))
+countries <- sort(unique(get_mfi_table()$`Country Name`))
 writeLines(head(countries))
-indicators <- unique(mfi_table()$`Indicator Name`)
+indicators <- unique(get_mfi_table()$`Indicator Name`)
 writeLines(grep("^GDP per capita", indicators, value = TRUE))
 ```
 
@@ -79,7 +79,7 @@ writeLines(strwrap(info$Definition, 70))
 
 ```{r country-comp}
 plot_country_comp(
-  mfi = mfi_table(),
+  mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria"),
   indicator = "Population, total",
   font_style = font_style
@@ -94,7 +94,7 @@ A click on a country in the legend hides or shows its line.
 
 ```{r indicator-comp}
 plot_indicator_comp(
-  mfi = mfi_table(),
+  mfi = get_mfi_table(),
   country = "Greece",
   indicators = c("Population, female", "Population, male"),
   font_style = font_style
@@ -107,7 +107,7 @@ Every chart takes a `font_style`: the font of its text, which goes to `plotly::l
 
 ```{r font}
 plot_country_comp(
-  mfi = mfi_table(),
+  mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria", "Romania"),
   indicator = "GDP per capita (current US$)",
   font_style = list(size = 12)
@@ -120,7 +120,7 @@ The charts are plotly objects, so the functions of the plotly and htmlwidgets pa
 
 ```{r save, eval = FALSE}
 chart <- plot_country_comp(
-  mfi = mfi_table(),
+  mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria"),
   indicator = "Population, total",
   font_style = font_style

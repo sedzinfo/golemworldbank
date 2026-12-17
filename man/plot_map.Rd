@@ -31,5 +31,5 @@ values the scale is linear. Countries are placed by their \verb{Country Code}.
 Rows with a missing value are left out.
 }
 \examples{
-plot_map(mfi = mfi_table(), indicator = "Population, total", font_style = font_style)
+plot_map(mfi = get_mfi_table(), indicator = "Population, total", font_style = font_style)
 }

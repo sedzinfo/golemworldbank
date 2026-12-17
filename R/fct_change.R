@@ -1,7 +1,7 @@
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Indicators that rose or fell between two years for one country
+#' @title Compute indicators that rose or fell between two years for one country
 #' @description Compares every indicator a country has a value for in both years, for the
 #' Change (%) tab, and splits them into two tables: the ones that increased
 #' from `year1` to `year2` and the ones that decreased, each sorted by percent
@@ -40,10 +40,10 @@
 #'   the country has no data in either year.
 #' @export
 #' @examples
-#' res <- indicator_change(mfi = mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+#' res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 #' head(res$increased)
 #' head(res$decreased)
-indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
+compute_indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
                              include_sign_change = FALSE) {
   temp <- mfi[mfi$`Country Name` %in% country &
     as.character(mfi$Year) %in% as.character(c(year1, year2)), ]
@@ -87,18 +87,18 @@ indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Render one table of [indicator_change()] as a DataTable
+#' @title Render one table of [compute_indicator_change()] as a DataTable
 #' @description The values of the two years and the change are shown to 3 significant
 #' digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers.
 #' The percent change has one decimal, in bold green for an increase and red
 #' for a decrease. The table is one long page with compact rows, like the
 #' Index table.
-#' @param tab One of the data frames returned by [indicator_change()]
+#' @param tab One of the data frames returned by [compute_indicator_change()]
 #'   (`increased` or `decreased`).
 #' @return A `DT::datatable` htmlwidget.
 #' @export
 #' @examples
-#' res <- indicator_change(mfi = mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+#' res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 #' render_change_table(tab = res$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric

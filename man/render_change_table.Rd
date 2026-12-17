@@ -2,12 +2,12 @@
 % Please edit documentation in R/fct_change.R
 \name{render_change_table}
 \alias{render_change_table}
-\title{Render one table of \code{\link[=indicator_change]{indicator_change()}} as a DataTable}
+\title{Render one table of \code{\link[=compute_indicator_change]{compute_indicator_change()}} as a DataTable}
 \usage{
 render_change_table(tab)
 }
 \arguments{
-\item{tab}{One of the data frames returned by \code{\link[=indicator_change]{indicator_change()}}
+\item{tab}{One of the data frames returned by \code{\link[=compute_indicator_change]{compute_indicator_change()}}
 (\code{increased} or \code{decreased}).}
 }
 \value{
@@ -21,6 +21,6 @@ for a decrease. The table is one long page with compact rows, like the
 Index table.
 }
 \examples{
-res <- indicator_change(mfi = mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 render_change_table(tab = res$increased)
 }

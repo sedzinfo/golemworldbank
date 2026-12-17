@@ -17,10 +17,10 @@ mod_change_server(id, mfi)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Runs \code{\link[=indicator_change]{indicator_change()}} for the chosen country, years and checkboxes,
+Runs \code{\link[=compute_indicator_change]{compute_indicator_change()}} for the chosen country, years and checkboxes,
 and shows how many indicators increased and decreased, and its two tables
 with \code{\link[=render_change_table]{render_change_table()}}. Asks for two different years, and shows the
-error of \code{\link[=indicator_change]{indicator_change()}} (no data in either year) in place of the
+error of \code{\link[=compute_indicator_change]{compute_indicator_change()}} (no data in either year) in place of the
 tables.
 }
 \examples{

@@ -113,12 +113,12 @@ The data updates almost yearly so there is no need for frequent updates
 
 The package ships four lazy-loaded datasets, sourced from [World Bank Open Data](https://data.worldbank.org):
 
-- `mfi` — long-format indicator values, one row per country/indicator/year (`Country Code`, `Country Name`, `Indicator Name`, `Year`, `value`), with the names of the countries and indicators stored as codes to keep the file small; `mfi_table()` gives it with the names as text, as the app uses it.
+- `mfi` — long-format indicator values, one row per country/indicator/year (`Country Code`, `Country Name`, `Indicator Name`, `Year`, `value`), with the names of the countries and indicators stored as codes to keep the file small; `get_mfi_table()` gives it with the names as text, as the app uses it.
 - `mfi_population` — long-format population counts by five-year age group and sex, used by the Pyramid tab.
 - `country_code` — country/region reference metadata (region, income group, and other World Bank classifications), used to join region info in the Scatterplot tab.
 - `indicator_info` — the World Bank topic and definition of every indicator in `mfi`, shown in the Index tab.
 
-Full column-level documentation is available via `?mfi`, `?mfi_table`, `?mfi_population`, `?country_code`, and `?indicator_info`.
+Full column-level documentation is available via `?mfi`, `?get_mfi_table`, `?mfi_population`, `?country_code`, and `?indicator_info`.
 
 ---
 

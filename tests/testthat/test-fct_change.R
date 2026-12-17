@@ -1,5 +1,5 @@
 greece_change <- function(...) {
-  result <- indicator_change(
+  result <- compute_indicator_change(
     mfi = change_mfi, country = "Greece", year1 = 2000, year2 = 2020, ...
   )
   return(result)
@@ -13,7 +13,7 @@ rates <- c(
   "Inflation, consumer prices (annual %)", "Population growth (annual %)", co2
 )
 
-test_that("indicator_change() ranks the rises and the falls, largest first", {
+test_that("compute_indicator_change() ranks the rises and the falls, largest first", {
   res <- greece_change()
   expect_named(res, c("increased", "decreased", "zero_base", "sign_change"))
   expect_named(
@@ -32,7 +32,7 @@ test_that("indicator_change() ranks the rises and the falls, largest first", {
   expect_false(any(left_out %in% in_tables(res)))
 })
 
-test_that("indicator_change() leaves out the rates of change unless asked", {
+test_that("compute_indicator_change() leaves out the rates of change unless asked", {
   res <- greece_change()
   expect_false(any(rates %in% in_tables(res)))
   with_rates <- greece_change(include_rates = TRUE)
@@ -40,7 +40,7 @@ test_that("indicator_change() leaves out the rates of change unless asked", {
   expect_equal(intersect(with_rates$decreased$Indicator, rates), rates[2])
 })
 
-test_that("indicator_change() lists the changes of sign and the zero bases", {
+test_that("compute_indicator_change() lists the changes of sign and the zero bases", {
   res <- greece_change()
   expect_equal(res$sign_change, "Net migration")
   expect_false("Net migration" %in% res$increased$Indicator)
@@ -53,22 +53,22 @@ test_that("indicator_change() lists the changes of sign and the zero bases", {
   expect_false(zero %in% with_sign$increased$Indicator)
 })
 
-test_that("indicator_change() takes the years as numbers or as text", {
-  as_text <- indicator_change(
+test_that("compute_indicator_change() takes the years as numbers or as text", {
+  as_text <- compute_indicator_change(
     mfi = change_mfi, country = "Greece", year1 = "2000", year2 = "2020"
   )
   expect_identical(as_text, greece_change())
 })
 
-test_that("indicator_change() says when the country has no values", {
+test_that("compute_indicator_change() says when the country has no values", {
   expect_error(
-    indicator_change(
+    compute_indicator_change(
       mfi = change_mfi, country = "Cyprus", year1 = 2000, year2 = 2020
     ),
     "No data for Cyprus in 2000 or 2020"
   )
   # without values in one of the years, the tables are empty
-  res <- indicator_change(
+  res <- compute_indicator_change(
     mfi = change_mfi, country = "Greece", year1 = 2000, year2 = 2010
   )
   expect_equal(nrow(res$increased), 0)

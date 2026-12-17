@@ -10,7 +10,7 @@
 #'
 #' The names of the countries and indicators are stored as codes (factors),
 #' which keeps the file small enough for GitHub without Git LFS and quick to
-#' load; [mfi_table()] gives the table with them as text, as the app uses it.
+#' load; [get_mfi_table()] gives the table with them as text, as the app uses it.
 #' @format A data frame with 7,510,137 rows and 5 columns:
 #' \describe{
 #'   \item{Country Code}{Three-letter World Bank code of the country, e.g. "GRC" (factor).}

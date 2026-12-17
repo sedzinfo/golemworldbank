@@ -227,7 +227,7 @@ test_that("the sliders of the animations jump to the year", {
 })
 
 test_that("the animations have Pause and Stop next to Play", {
-  buttons <- animation_buttons(first_frame = "1960")[[1]]$buttons
+  buttons <- generate_animation_buttons(first_frame = "1960")[[1]]$buttons
   expect_equal(vapply(buttons, `[[`, "", "label"), c("Pause", "Stop"))
   # Stop goes back to the first year; both stop at once
   expect_equal(buttons[[2]]$args[[1]], list("1960"))

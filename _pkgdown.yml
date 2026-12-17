@@ -49,11 +49,11 @@ reference:
   - title: "Datasets"
     contents:
       - country_code
-      - indicator_change
+      - compute_indicator_change
       - indicator_info
       - mfi
       - mfi_population
-      - mfi_table
+      - get_mfi_table
 
   - title: "UI"
     desc: "Internal functions not meant to run independently"
@@ -95,7 +95,7 @@ reference:
 
   - title: "Helpers"
     contents:
-      - animation_buttons
+      - generate_animation_buttons
       - format_value
       - keep_legend_clicks
   

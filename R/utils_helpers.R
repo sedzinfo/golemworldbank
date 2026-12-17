@@ -60,8 +60,8 @@ format_value <- function(n) {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Pause and Stop buttons for an animated plotly chart
-#' @description Builds the `updatemenus` entry shown next to plotly's own Play button,
+#' @title Generate Pause and Stop buttons for an animated plotly chart
+#' @description Generates the `updatemenus` entry shown next to plotly's own Play button,
 #' used by every animated chart of the app. Pause halts the animation on the
 #' current frame; Stop halts it and jumps back to the first frame.
 #' @param first_frame Character. Name of the first animation frame (for these
@@ -72,8 +72,8 @@ format_value <- function(n) {
 #' # an animated chart with one frame per year
 #' d <- data.frame(x = 1:3, y = c(2, 4, 3), year = c("1960", "1961", "1962"))
 #' p <- plotly::plot_ly(d, x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers")
-#' plotly::layout(p, updatemenus = animation_buttons(first_frame = "1960"))
-animation_buttons <- function(first_frame) {
+#' plotly::layout(p, updatemenus = generate_animation_buttons(first_frame = "1960"))
+generate_animation_buttons <- function(first_frame) {
   # duration 0 makes plotly drop the queued frames instead of finishing them
   halt <- list(mode = "immediate", frame = list(duration = 0, redraw = TRUE), transition = list(duration = 0))
   list(

@@ -78,3 +78,11 @@
 - **TODO on the site**: pkgdown 2.2.1 renders every `.md` file at the root, so
   `docs/TODO.html`, an older copy of this file, is published and listed in
   `docs/sitemap.xml` and `docs/search.json`.
+
+## Site
+
+- **Old names on the site**: `docs/` (the pkgdown site) shows `animation_buttons`,
+  `indicator_change` and `mfi_table` until its next build, which leaves the old
+  reference pages behind: `docs/reference/animation_buttons.html`,
+  `docs/reference/indicator_change.html` and `docs/reference/mfi_table.html` (and their
+  `.md` files). Decide whether to delete them.
