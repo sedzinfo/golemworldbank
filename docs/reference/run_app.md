@@ -66,10 +66,10 @@ A Shiny app object. Printing it, as the console does, starts the app.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive()
 run_app()
 
 # override any shiny::shinyApp() option, e.g. to pick a fixed port:
 run_app(options = list(port = 8080))
-} # }
+}
 ```

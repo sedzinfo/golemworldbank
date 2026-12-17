@@ -9,7 +9,7 @@ except the Pyramid.
 The names of the countries and indicators are stored as codes (factors),
 which keeps the file small enough for GitHub without Git LFS and quick
 to load;
-[`mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)
+[`get_mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md)
 gives the table with them as text, as the app uses it.
 
 ## Usage

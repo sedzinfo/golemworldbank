@@ -55,7 +55,13 @@ installs the packages golemworldbank needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemworldbank"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemworldbank",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemworldbank) builds
 golemworldbank from this repository after every change, ready to install
@@ -63,7 +69,11 @@ on Windows, macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemworldbank"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemworldbank")
+```
 
 #### From the release tarball
 
@@ -72,7 +82,11 @@ release](https://github.com/sedzinfo/golemworldbank/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -86,7 +100,11 @@ git clone https://github.com/sedzinfo/golemworldbank.git
 
 **3. Install the package from the clone:**
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemworldbank"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemworldbank")
+```
 
 To update it later, run `git pull` in the clone, and install again.
 
@@ -125,7 +143,7 @@ Open Data](https://data.worldbank.org):
   country/indicator/year (`Country Code`, `Country Name`,
   `Indicator Name`, `Year`, `value`), with the names of the countries
   and indicators stored as codes to keep the file small;
-  [`mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)
+  [`get_mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md)
   gives it with the names as text, as the app uses it.
 - `mfi_population` — long-format population counts by five-year age
   group and sex, used by the Pyramid tab.
@@ -137,7 +155,7 @@ Open Data](https://data.worldbank.org):
 
 Full column-level documentation is available via
 [`?mfi`](https://sedzinfo.github.io/golemworldbank/reference/mfi.md),
-[`?mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md),
+[`?get_mfi_table`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md),
 [`?mfi_population`](https://sedzinfo.github.io/golemworldbank/reference/mfi_population.md),
 [`?country_code`](https://sedzinfo.github.io/golemworldbank/reference/country_code.md),
 and

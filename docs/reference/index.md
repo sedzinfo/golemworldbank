@@ -4,16 +4,17 @@
 
 - [`country_code`](https://sedzinfo.github.io/golemworldbank/reference/country_code.md)
   : Country and region reference table
-- [`indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/indicator_change.md)
-  : Indicators that rose or fell between two years for one country
+- [`compute_indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.md)
+  : Compute indicators that rose or fell between two years for one
+  country
 - [`indicator_info`](https://sedzinfo.github.io/golemworldbank/reference/indicator_info.md)
   : Indicator topics and definitions
 - [`mfi`](https://sedzinfo.github.io/golemworldbank/reference/mfi.md) :
   World Bank indicator values
 - [`mfi_population`](https://sedzinfo.github.io/golemworldbank/reference/mfi_population.md)
   : Population by age group and sex
-- [`mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/mfi_table.md)
-  : World Bank indicator values, with the names as text
+- [`get_mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md)
+  : Get World Bank indicator values with the names as text
 
 ## UI
 
@@ -78,7 +79,7 @@ Internal functions not meant to run independently
   :
 
   Render one table of
-  [`indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/indicator_change.md)
+  [`compute_indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.md)
   as a DataTable
 
 - [`render_index_table()`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)
@@ -89,8 +90,8 @@ Internal functions not meant to run independently
 
 ## Helpers
 
-- [`animation_buttons()`](https://sedzinfo.github.io/golemworldbank/reference/animation_buttons.md)
-  : Pause and Stop buttons for an animated plotly chart
+- [`generate_animation_buttons()`](https://sedzinfo.github.io/golemworldbank/reference/generate_animation_buttons.md)
+  : Generate Pause and Stop buttons for an animated plotly chart
 - [`format_value()`](https://sedzinfo.github.io/golemworldbank/reference/format_value.md)
   : Format numbers compactly to 3 significant digits
 - [`keep_legend_clicks()`](https://sedzinfo.github.io/golemworldbank/reference/keep_legend_clicks.md)

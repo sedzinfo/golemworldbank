@@ -1,7 +1,7 @@
-# World Bank indicator values, with the names as text
+# Get World Bank indicator values with the names as text
 
-The values of the World Development Indicators in long format, one row
-per country, indicator and year:
+Gets the values of the World Development Indicators in long format, one
+row per country, indicator and year:
 [mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md) with
 the names of its countries and indicators as text. The package stores
 [mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md) with
@@ -13,7 +13,7 @@ calls. This is the data of every tab of the app except the Pyramid.
 ## Usage
 
 ``` r
-mfi_table()
+get_mfi_table()
 ```
 
 ## Value
@@ -24,7 +24,7 @@ A data frame with 5 columns: `Country Code`, `Country Name` and
 ## Examples
 
 ``` r
-head(mfi_table())
+head(get_mfi_table())
 #>   Country Code Country Name                                         Indicator Name Year        value
 #> 1          ABW        Aruba                          Population ages 15-64, female 1960 15424.000000
 #> 2          ABW        Aruba Population ages 15-64, female (% of female population) 1960    55.230695

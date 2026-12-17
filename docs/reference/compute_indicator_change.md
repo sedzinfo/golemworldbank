@@ -1,4 +1,4 @@
-# Indicators that rose or fell between two years for one country
+# Compute indicators that rose or fell between two years for one country
 
 Compares every indicator a country has a value for in both years, for
 the Change (%) tab, and splits them into two tables: the ones that
@@ -23,7 +23,7 @@ gives the plain difference.
 ## Usage
 
 ``` r
-indicator_change(
+compute_indicator_change(
   mfi,
   country,
   year1,
@@ -72,7 +72,7 @@ error when the country has no data in either year.
 ## Examples
 
 ``` r
-res <- indicator_change(mfi = mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 head(res$increased)
 #>                                                                             Indicator         2000         2020       Change Change %
 #> 1     International tourism, expenditures for passenger transport items (current US$) 6.000000e+06 6.020000e+08 5.960000e+08  9933.33

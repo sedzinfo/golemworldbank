@@ -45,21 +45,51 @@
 <strong>North Korea’s long name</strong>: in <code>financial_indicators.R</code> (line 58), the key “Korea, Dem. People’s Rep.” has a curly apostrophe, but WDICSV.csv has a straight one. The rename to “Korea, Democratic People’s Republic of” never happens, and the app shows “Korea, Dem. People’s Rep.”. Fix the key and rebuild the data, which makes a new 50 MB <code>mfi.rda</code>.</li>
 <li>
 <strong>Running <code>financial_indicators.R</code></strong>: line 7 finds the folder with <code><a href="https://rstudio.github.io/rstudioapi/reference/rstudio-editors.html" class="external-link">rstudioapi::getActiveDocumentContext()</a></code>, so the script runs only from the editor, not with <code>Rscript</code>. Scripts that make the data of a package usually go in <code>data-raw/</code>.</li>
+<li>
+<strong>License of the shipped indicators</strong> (checked 2026-12-15 against <code>WDISeries.csv</code> in <code>data-raw/WDI_CSV.zip</code>): of the 1,497 indicators in <code>indicator_info</code>, 1,387 are CC BY 4.0 and 3 (Women, Business and the Law) CC BY 3.0 IGO, which allow shipping them with credit. 6 come from SIPRI under “SIPRI terms and conditions” (arms imports, arms exports and 4 of military expenditure): read those terms before shipping them. 101 were not found in <code>WDISeries.csv</code> by name (45 differ only in punctuation), so their license was not checked.</li>
+<li>
+<strong>Credit for the data</strong>: the README has no <code>## Acknowledgments</code> section naming the World Development Indicators and their licenses.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="release">Release<a class="anchor" aria-label="anchor" href="#release"></a></h2>
 <ul><li>
-<strong>The live app</strong>: rerun the <code><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html" class="external-link">rsconnect::writeManifest()</a></code> line kept commented in <code>generate_package.R</code>, since the checksums of <code>manifest.json</code> are older than the R files. Then redeploy the app to shinyapps.io, so it gets the fixes of 2026-12-12: the 55-59 age group, the definitions, the log scale of the map, the Barplot message, North Korea in the Scatterplot and <code>scipen</code>.</li>
+<strong>The live app</strong>: <code>manifest.json</code> is current (2026-12-12 23:45), but the last deploy to shinyapps.io was on 2026-11-18. Redeploy, so the app gets the fixes of 2026-12-12: the 55-59 age group, the definitions, the log scale of the map, the Barplot message, North Korea in the Scatterplot and <code>scipen</code>.</li>
 <li>
 <strong>README screenshot</strong>: <code>man/figures/worldbank6.png</code> shows the map before the log scale.</li>
-<li>
-<strong>Help pages</strong>: the site in <code>docs/</code> was built before the changes of 2026-12-12.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="dark-mode">Dark mode<a class="anchor" aria-label="anchor" href="#dark-mode"></a></h2>
 <ul><li>
 <strong>Colors of Change (%)</strong> (<a href="R/fct_change.R">R/fct_change.R</a>, line 120): DT writes the green (<code>#1E7B34</code>) and the red (<code>#B3261E</code>) into each cell. On the dark table (<code>#1e1e1e</code>) their contrast is only 3.1 and 2.6, where text needs 4.5. Use colors that read on both backgrounds, or a CSS class that <code>apps.css</code> can recolor.</li>
 </ul></div>
+<div class="section level2">
+<h2 id="articles">Articles<a class="anchor" aria-label="anchor" href="#articles"></a></h2>
+<ul><li>
+<strong>Map text</strong> (<code>animated.Rmd</code>, line 90): it doesn’t say that <code><a href="reference/plot_map.html">plot_map()</a></code> has used a log color scale since 2026-12-12 (1ae8d78) when no value is negative, though the map on the page has a colorbar titled “log scale”. Say when the scale is log and when it is linear.</li>
+<li>
+<strong>Year of the bar chart race</strong> (<code>animated.Rmd</code>, lines 39-49): the year label, 480 px in <code><a href="reference/plot_bar.html">plot_bar()</a></code> (<code>R/fct_plots.R</code>, line 252), is wider than the 7-in chart. It is cut off at the left, stands in the middle rather than in the bottom right corner that line 39 describes, and covers bars 25 to 45. On a phone only a “0” shows, over the bars.</li>
+<li>
+<strong>Legends over the lines</strong> (<code>golemworldbank.Rmd</code>, lines 81-101): the legend of <code><a href="reference/plot_country_comp.html">plot_country_comp()</a></code> and <code><a href="reference/plot_indicator_comp.html">plot_indicator_comp()</a></code> (<code>y = 1</code> with no <code>yanchor</code>, <code>R/fct_plots.R</code>, lines 44 and 92) sits inside the plot and hides the top of the lines: Greece’s population from about 1999 to 2007, and its female population from about 2004 to 2017. On a phone the 20 px title of the first is cut off as well.</li>
+<li>
+<strong>Animated charts on a phone</strong> (<code>animated.Rmd</code>): at 390 px the labels of the pyramid are cut off and its 21 axis ticks overlap, the x-axis title of the bubble chart is cut off and covered by Pause and Stop, and the map is about 140 px wide.</li>
+<li>
+<strong>Change tables</strong> (<code>tables.Rmd</code>, lines 52-60): <code><a href="reference/render_change_table.html">render_change_table()</a></code> sets the line height to 80% (<code>R/fct_change.R</code>, line 124), so indicator names that wrap onto two lines overlap, on a laptop as on a phone.</li>
+<li>
+<strong>Bubble colors</strong> (<code>golemworldbank.Rmd</code>, line 52): “its region and income group, which give the bubble chart its colors”, but only the region colors the bubbles.</li>
+<li>
+<strong>Sort order</strong> (<code>tables.Rmd</code>, lines 31 and 48): “the largest change first” and “the largest changes”, but the tables are sorted by <code>Change %</code>, not by <code>Change</code>: in the first table on the page, row 1 changed by 596M and row 5 by 13.8B.</li>
+<li>
+<strong>Captions</strong>: no chart or table has a caption or alt text (3 in <code>golemworldbank.Rmd</code>, 4 in <code>animated.Rmd</code>, 3 in <code>tables.Rmd</code>). The widgets ignore <code>fig.alt</code>, but knitr puts a <code>fig.cap</code> under them.</li>
+<li>
+<strong>Code style</strong>: lines over 80 characters (<code>animated.Rmd</code>, lines 32 and 109; <code>tables.Rmd</code>, lines 26, 77 and 87) and calls without one argument per line (<code>golemworldbank.Rmd</code>, lines 22-24 and 42-43; <code>animated.Rmd</code>, lines 98-101).</li>
+<li>
+<strong>README against the articles</strong>: its “Features” and DESCRIPTION leave out the Change (%) tab, which <code>tables.Rmd</code> shows; the Barplot is not “ranked by value in the most recent year”, as <code><a href="reference/plot_bar.html">plot_bar()</a></code> ranks the countries again in every year (<code>animated.Rmd</code>, line 39); and <code>mfi_population</code> holds the share of each age group in percent, not “population counts” (<code>golemworldbank.Rmd</code>, line 51).</li>
+<li>
+<strong>TODO on the site</strong>: pkgdown 2.2.1 renders every <code>.md</code> file at the root, so <code>docs/TODO.html</code>, a copy of this file at the last build, is published and listed in <code>docs/sitemap.xml</code> and <code>docs/search.json</code>.</li>
+</ul></div>
+<div class="section level2">
+<h2 id="site">Site<a class="anchor" aria-label="anchor" href="#site"></a></h2>
+</div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
