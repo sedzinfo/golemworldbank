@@ -2501,7 +2501,7 @@
       "checksum": "a54f84a3946523e7eae354fbfdd3767e"
     },
     "DESCRIPTION": {
-      "checksum": "06510a5536e7c8b4e75e665f61858802"
+      "checksum": "18a8d2eaadb5a2e420882a4c7219de53"
     },
     "inst/app/www/favicon.ico": {
       "checksum": "a71f34baf41fe161313fb9ae5b4175fe"
@@ -2525,7 +2525,7 @@
       "checksum": "9c5779b83584d1a7f7edcb705c3dca5a"
     },
     "R/app_ui.R": {
-      "checksum": "f1248457441ffb9a9265416a2eb90b2e"
+      "checksum": "9ee74ae753f674fc0f4e5edc2a9f960b"
     },
     "R/data.R": {
       "checksum": "9523dc5178a9c14fcbed3e18e12078d4"
@@ -2534,7 +2534,7 @@
       "checksum": "579cb86da01b919f0db3c466eebe5cbc"
     },
     "R/fct_mfi.R": {
-      "checksum": "d384e9120e24f6d219da0843515336cb"
+      "checksum": "4b0e1082131c6f4b6de34d249cfe2469"
     },
     "R/fct_plots.R": {
       "checksum": "9f89a93ee0a76329ad999265dabe08f9"
@@ -2570,10 +2570,10 @@
       "checksum": "a74c25e9aefd3a4b4d9b656efaf35d89"
     },
     "R/utils_analytics.R": {
-      "checksum": "69a5aed6b082ef9aa5374aa4c86a6f7d"
+      "checksum": "34a4bc531d55390068718066ce64290b"
     },
     "R/utils_helpers.R": {
-      "checksum": "78f489096210723ebc91deed95de87a9"
+      "checksum": "5599e4c20551a7eb75e36cdf9fe4004f"
     }
   },
   "users": null
