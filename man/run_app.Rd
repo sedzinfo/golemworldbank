@@ -45,10 +45,10 @@ print numbers in scientific notation; the old value comes back when the app
 stops.
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 run_app()
 
 # override any shiny::shinyApp() option, e.g. to pick a fixed port:
 run_app(options = list(port = 8080))
-}
+\dontshow{\}) # examplesIf}
 }

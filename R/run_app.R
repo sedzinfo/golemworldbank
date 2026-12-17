@@ -25,13 +25,11 @@
 #' @export
 #' @importFrom shiny shinyApp onStop
 #' @importFrom golem with_golem_options
-#' @examples
-#' \dontrun{
+#' @examplesIf interactive()
 #' run_app()
 #'
 #' # override any shiny::shinyApp() option, e.g. to pick a fixed port:
 #' run_app(options = list(port = 8080))
-#' }
 run_app <- function(
   analytics = FALSE,
   onStart = NULL,
