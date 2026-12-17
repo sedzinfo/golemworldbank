@@ -2513,7 +2513,7 @@
       "checksum": "d1b96b5e17fe908f15f4d2471b5bc381"
     },
     "NAMESPACE": {
-      "checksum": "5d165b2dfad92350941d3d4ccd712e1a"
+      "checksum": "302716d4b9b375a226710aef86e989ba"
     },
     "R/_disable_autoload.R": {
       "checksum": "1178c335d6c11555fd1c4ec6098dfee6"
@@ -2522,58 +2522,58 @@
       "checksum": "a19a96313390312f269037cee765fbc6"
     },
     "R/app_server.R": {
-      "checksum": "9c5779b83584d1a7f7edcb705c3dca5a"
+      "checksum": "ad969ad65df20c6158adbbdef767ffcd"
     },
     "R/app_ui.R": {
       "checksum": "9ee74ae753f674fc0f4e5edc2a9f960b"
     },
     "R/data.R": {
-      "checksum": "9523dc5178a9c14fcbed3e18e12078d4"
+      "checksum": "f36b61028e4dd06610aaf2f9a92c2b6c"
     },
     "R/fct_change.R": {
-      "checksum": "579cb86da01b919f0db3c466eebe5cbc"
+      "checksum": "07e5949ed6f5d08039584c28e1bff4d6"
     },
     "R/fct_mfi.R": {
-      "checksum": "4b0e1082131c6f4b6de34d249cfe2469"
+      "checksum": "f9d5334190181225eb2a7ee5085d90d3"
     },
     "R/fct_plots.R": {
-      "checksum": "9f89a93ee0a76329ad999265dabe08f9"
+      "checksum": "f33f891c16be39487a319f45a4c21529"
     },
     "R/mod_about.R": {
       "checksum": "885044b0a80e66e3fd4a91d272771a87"
     },
     "R/mod_bar.R": {
-      "checksum": "09f67d71d4b96c75423beb4a003ef4ba"
+      "checksum": "914a453939e2e61b9cced0ce732b52df"
     },
     "R/mod_change.R": {
-      "checksum": "051e268a58d33de9139b15f9b4cc8392"
+      "checksum": "7bef7d263688c79a280bc5e870527999"
     },
     "R/mod_country_comp.R": {
-      "checksum": "541409c04baff9b2e90cc3772043e8a9"
+      "checksum": "5721ae8b76d6457f4c6500f191b64b25"
     },
     "R/mod_index_table.R": {
       "checksum": "e0ddf216b871c97fff6dc8db5b7aad71"
     },
     "R/mod_indicator_comp.R": {
-      "checksum": "1240bd9b9b2b9086c216945bc8d18357"
+      "checksum": "9102e6c803206bb383f05522fbd071fa"
     },
     "R/mod_map.R": {
       "checksum": "c6c14cbc35bc5e8be4eb9e00aa45165f"
     },
     "R/mod_pyramid.R": {
-      "checksum": "e0c9b1c0652e9805b8d07f81dc59b0ad"
+      "checksum": "c6738c819bee7505bdbe20352fc74b17"
     },
     "R/mod_scatter.R": {
       "checksum": "9048b89ce47b47d147e63535b1b5f673"
     },
     "R/run_app.R": {
-      "checksum": "a74c25e9aefd3a4b4d9b656efaf35d89"
+      "checksum": "21a537acd6f32628f8d97fd2358c8f9f"
     },
     "R/utils_analytics.R": {
       "checksum": "34a4bc531d55390068718066ce64290b"
     },
     "R/utils_helpers.R": {
-      "checksum": "5599e4c20551a7eb75e36cdf9fe4004f"
+      "checksum": "a7f43ffbade408d24dccaf9010bd3161"
     }
   },
   "users": null
