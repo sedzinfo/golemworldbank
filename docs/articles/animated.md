@@ -17,7 +17,6 @@ px font. This page is narrower, so its charts are drawn with a 12 px
 font, `font_style = list(size = 12)`.
 
 ``` r
-
 library(golemworldbank)
 ```
 
@@ -36,7 +35,6 @@ male population, to the left, and in the female population, to the
 right. Its data is `mfi_population`:
 
 ``` r
-
 plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = list(size = 12))
 ```
 
@@ -56,7 +54,6 @@ in the bottom right corner. The bar of `country` is red, so you can
 follow it through the race:
 
 ``` r
-
 plot_bar(
   mfi = get_mfi_table(),
   indicator = "GDP (current US$)",
@@ -79,7 +76,6 @@ which you can use for labels of your own. It abbreviates numbers to 3
 significant digits with k, M, B and T:
 
 ``` r
-
 format_value(n = c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
 #> [1] "0.0752" "950"    "1.52k"  "6.02M"  "-5.72B" "29.2T"
 ```
@@ -100,7 +96,6 @@ it above the chart. In a wide window,
 alone is enough.
 
 ``` r
-
 plot_cor(
   mfi = get_mfi_table(),
   country_code = country_code,
@@ -124,7 +119,6 @@ colors every country of a world map by the value of one indicator. The
 countries are placed by their three-letter `Country Code`:
 
 ``` r
-
 plot_map(
   mfi = get_mfi_table(),
   indicator = "Population, total",
@@ -146,7 +140,6 @@ Both work on any animated plotly chart. Give
 the name of the first frame, which Stop goes back to:
 
 ``` r
-
 d <- data.frame(x = 1:3, y = c(2, 4, 3), year = c("1960", "1961", "1962"))
 p <- plotly::plot_ly(d,
   x = ~x, y = ~y, frame = ~year,
@@ -161,7 +154,6 @@ Like the line charts, the animated charts are plotly objects, so
 saves any of them as a web page:
 
 ``` r
-
 map <- plot_map(mfi = get_mfi_table(), indicator = "Population, total", font_style = font_style)
 htmlwidgets::saveWidget(map, "map.html")
 ```

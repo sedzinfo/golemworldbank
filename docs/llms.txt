@@ -56,7 +56,6 @@ installs the packages golemworldbank needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemworldbank",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -70,7 +69,6 @@ on Windows, macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemworldbank")
 ```
@@ -83,7 +81,6 @@ has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemworldbank/releases/download/latest/golemworldbank_0.0.1.tar.gz")
 ```
@@ -101,7 +98,6 @@ git clone https://github.com/sedzinfo/golemworldbank.git
 **3. Install the package from the clone:**
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemworldbank")
 ```

@@ -13,7 +13,6 @@ shows the index. The tables are [DT](https://rstudio.github.io/DT/)
 tables, which can be searched and sorted.
 
 ``` r
-
 library(golemworldbank)
 ```
 
@@ -25,7 +24,6 @@ The percent change is `(value2 - value1) / |value1| * 100`, the change
 relative to the value of the first year:
 
 ``` r
-
 res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
 nrow(res$increased)
 #> [1] 388
@@ -55,7 +53,6 @@ little:
   change is not defined. `res$zero_base` lists them.
 
 ``` r
-
 writeLines(res$sign_change)
 #> Discrepancy in expenditure estimate of GDP (current LCU)
 #> Foreign direct investment, net (BoP, current US$)
@@ -85,12 +82,10 @@ for a decrease. The tables are long, so here they show only their first
 10 rows, the largest changes:
 
 ``` r
-
 render_change_table(tab = head(res$increased, 10))
 ```
 
 ``` r
-
 render_change_table(tab = head(res$decreased, 10))
 ```
 
@@ -107,7 +102,6 @@ appear there, with their World Bank topic and definition from
 which lists all 1,497 indicators on one long page:
 
 ``` r
-
 render_index_table(mfi = get_mfi_table(), indicator_info = indicator_info)
 ```
 
@@ -115,7 +109,6 @@ Here it gets only the rows of the indicators whose names start with “GDP
 per capita”:
 
 ``` r
-
 per_capita <- subset(get_mfi_table(), startsWith(`Indicator Name`, "GDP per capita"))
 render_index_table(mfi = per_capita, indicator_info = indicator_info)
 ```
@@ -126,6 +119,5 @@ render_index_table(mfi = per_capita, indicator_info = indicator_info)
 saves any of the tables as a web page:
 
 ``` r
-
 htmlwidgets::saveWidget(render_change_table(tab = res$increased), "increased.html")
 ```

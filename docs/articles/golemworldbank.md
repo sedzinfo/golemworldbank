@@ -19,14 +19,12 @@ shows the tables of the Change (%) and Index tabs.
 ## Install and load the package
 
 ``` r
-
 install.packages("golemworldbank",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
 
 ``` r
-
 library(golemworldbank)
 ```
 
@@ -34,7 +32,6 @@ library(golemworldbank)
 starts the app itself on your computer:
 
 ``` r
-
 run_app()
 ```
 
@@ -50,7 +47,6 @@ such as “World”. For example, the last years of the population of
 Greece:
 
 ``` r
-
 greece <- subset(get_mfi_table(), `Country Name` == "Greece" &
   `Indicator Name` == "Population, total")
 tail(greece)
@@ -86,7 +82,6 @@ The functions take the names of the countries and indicators as they are
 in the data. To list them:
 
 ``` r
-
 countries <- sort(unique(get_mfi_table()$`Country Name`))
 writeLines(head(countries))
 #> Afghanistan
@@ -109,7 +104,6 @@ writeLines(grep("^GDP per capita", indicators, value = TRUE))
 `indicator_info` gives the topic and definition of an indicator:
 
 ``` r
-
 info <- indicator_info[indicator_info$`Indicator Name` == "Population, total", ]
 info$Topic
 #> [1] "Health: Population: Structure"
@@ -131,7 +125,6 @@ Country Comparison tab does. Hover over a point for its country,
 indicator, year and value:
 
 ``` r
-
 plot_country_comp(
   mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria"),
@@ -151,7 +144,6 @@ they compare well only when they have the same unit and a similar scale,
 such as the female and the male population:
 
 ``` r
-
 plot_indicator_comp(
   mfi = get_mfi_table(),
   country = "Greece",
@@ -168,7 +160,6 @@ is the font of the app: 20 px, bold and dark gray. For another font,
 pass a list of your own, such as a smaller size:
 
 ``` r
-
 plot_country_comp(
   mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria", "Romania"),
@@ -184,7 +175,6 @@ htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
 ``` r
-
 chart <- plot_country_comp(
   mfi = get_mfi_table(),
   countries = c("Greece", "Bulgaria"),
@@ -197,14 +187,12 @@ htmlwidgets::saveWidget(chart, "population.html")
 To change the layout, for example the title:
 
 ``` r
-
 plotly::layout(chart, title = "Population of Greece and Bulgaria")
 ```
 
 The package exports the pipe `%>%`, so the changes can also be chained:
 
 ``` r
-
 chart %>%
   plotly::layout(title = "Population of Greece and Bulgaria") %>%
   htmlwidgets::saveWidget("population.html")
