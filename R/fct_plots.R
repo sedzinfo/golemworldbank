@@ -116,7 +116,11 @@ plot_indicator_comp <- function(mfi, country, indicators, font_style) {
 #' @return A `plotly` htmlwidget.
 #' @export
 #' @examples
-#' plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = font_style)
+#' plot_pyramid(
+#'   mfi_population = mfi_population,
+#'   country = "Greece",
+#'   font_style = font_style
+#' )
 plot_pyramid <- function(mfi_population, country, font_style) {
   temp <- mfi_population[mfi_population$`Country Name` %in% country, ]
   temp <- temp[complete.cases(temp), ]
@@ -186,8 +190,11 @@ plot_pyramid <- function(mfi_population, country, font_style) {
 #' @export
 #' @examples
 #' plot_bar(
-#'   mfi = get_mfi_table(), indicator = "GDP (current US$)", font_style = font_style,
-#'   country = "Greece", top_n = 50
+#'   mfi = get_mfi_table(),
+#'   indicator = "GDP (current US$)",
+#'   font_style = font_style,
+#'   country = "Greece",
+#'   top_n = 50
 #' )
 plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
   temp <- mfi[mfi$`Indicator Name` %in% indicator, ]
@@ -285,7 +292,11 @@ plot_bar <- function(mfi, indicator, font_style, top_n = 20, country = NULL) {
 #' @return A `plotly` htmlwidget.
 #' @export
 #' @examples
-#' plot_map(mfi = get_mfi_table(), indicator = "Population, total", font_style = font_style)
+#' plot_map(
+#'   mfi = get_mfi_table(),
+#'   indicator = "Population, total",
+#'   font_style = font_style
+#' )
 plot_map <- function(mfi, indicator, font_style) {
   g <- list(showframe = FALSE, showcoastlines = TRUE, projection = list(type = "Mercator"))
   temp <- mfi[mfi$`Indicator Name` %in% indicator, ]

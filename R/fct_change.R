@@ -40,7 +40,12 @@
 #'   the country has no data in either year.
 #' @export
 #' @examples
-#' res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+#' res <- compute_indicator_change(
+#'   mfi = get_mfi_table(),
+#'   country = "Greece",
+#'   year1 = 2000,
+#'   year2 = 2020
+#' )
 #' head(res$increased)
 #' head(res$decreased)
 compute_indicator_change <- function(mfi, country, year1, year2, include_rates = FALSE,
@@ -98,7 +103,12 @@ compute_indicator_change <- function(mfi, country, year1, year2, include_rates =
 #' @return A `DT::datatable` htmlwidget.
 #' @export
 #' @examples
-#' res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+#' res <- compute_indicator_change(
+#'   mfi = get_mfi_table(),
+#'   country = "Greece",
+#'   year1 = 2000,
+#'   year2 = 2020
+#' )
 #' render_change_table(tab = res$increased)
 render_change_table <- function(tab) {
   # display-only formatting: the cells keep their numbers, so sorting is numeric

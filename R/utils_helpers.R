@@ -26,7 +26,12 @@ NULL
 #' @keywords internal
 #' @export
 #' @examples
-#' p <- plotly::plot_ly(x = 1:3, y = c(2, 4, 3), type = "scatter", mode = "lines")
+#' p <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = c(2, 4, 3),
+#'   type = "scatter",
+#'   mode = "lines"
+#' )
 #' plotly::layout(p, font = font_style)
 font_style <- list(size = 20, color = "gray25", weight = "bold")
 ##########################################################################################
@@ -71,8 +76,18 @@ format_value <- function(n) {
 #' @examples
 #' # an animated chart with one frame per year
 #' d <- data.frame(x = 1:3, y = c(2, 4, 3), year = c("1960", "1961", "1962"))
-#' p <- plotly::plot_ly(d, x = ~x, y = ~y, frame = ~year, type = "scatter", mode = "markers")
-#' plotly::layout(p, updatemenus = generate_animation_buttons(first_frame = "1960"))
+#' p <- plotly::plot_ly(
+#'   d,
+#'   x = ~x,
+#'   y = ~y,
+#'   frame = ~year,
+#'   type = "scatter",
+#'   mode = "markers"
+#' )
+#' plotly::layout(
+#'   p,
+#'   updatemenus = generate_animation_buttons(first_frame = "1960")
+#' )
 generate_animation_buttons <- function(first_frame) {
   # duration 0 makes plotly drop the queued frames instead of finishing them
   halt <- list(mode = "immediate", frame = list(duration = 0, redraw = TRUE), transition = list(duration = 0))
@@ -148,7 +163,11 @@ jump_slider <- function(p) {
 #' @return The built `plotly` object.
 #' @export
 #' @examples
-#' p <- plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = font_style)
+#' p <- plot_pyramid(
+#'   mfi_population = mfi_population,
+#'   country = "Greece",
+#'   font_style = font_style
+#' )
 #' keep_legend_clicks(p = p)
 keep_legend_clicks <- function(p) {
   p <- plotly::plotly_build(p)

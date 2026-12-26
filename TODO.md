@@ -32,7 +32,7 @@
 
 ## Dark mode
 
-- **Colors of Change (%)** ([R/fct_change.R](R/fct_change.R), line 120): DT writes the
+- **Colors of Change (%)** ([R/fct_change.R](R/fct_change.R), line 130): DT writes the
   green (`#1E7B34`) and the red (`#B3261E`) into each cell. On the dark table
   (`#1e1e1e`) their contrast is only 3.1 and 2.6, where text needs 4.5. Use colors
   that read on both backgrounds, or a CSS class that `apps.css` can recolor.
@@ -44,7 +44,7 @@
   on the page has a colorbar titled "log scale". Say when the scale is log and when it
   is linear.
 - **Year of the bar chart race** (`animated.Rmd`, lines 39-49): the year label, 480 px
-  in `plot_bar()` (`R/fct_plots.R`, line 252), is wider than the 7-in chart. It is cut
+  in `plot_bar()` (`R/fct_plots.R`, line 259), is wider than the 7-in chart. It is cut
   off at the left, stands in the middle rather than in the bottom right corner that
   line 39 describes, and covers bars 25 to 45. On a phone only a "0" shows, over the
   bars.
@@ -57,7 +57,7 @@
   are cut off and its 21 axis ticks overlap, the x-axis title of the bubble chart is
   cut off and covered by Pause and Stop, and the map is about 140 px wide.
 - **Change tables** (`tables.Rmd`, lines 52-60): `render_change_table()` sets the line
-  height to 80% (`R/fct_change.R`, line 124), so indicator names that wrap onto two
+  height to 80% (`R/fct_change.R`, line 134), so indicator names that wrap onto two
   lines overlap, on a laptop as on a phone.
 - **Bubble colors** (`golemworldbank.Rmd`, line 52): "its region and income group,
   which give the bubble chart its colors", but only the region colors the bubbles.

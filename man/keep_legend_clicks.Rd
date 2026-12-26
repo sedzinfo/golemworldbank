@@ -21,6 +21,10 @@ has no data, as a copy of its previous frame; that copy is emptied instead,
 so nothing is drawn there.
 }
 \examples{
-p <- plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = font_style)
+p <- plot_pyramid(
+  mfi_population = mfi_population,
+  country = "Greece",
+  font_style = font_style
+)
 keep_legend_clicks(p = p)
 }

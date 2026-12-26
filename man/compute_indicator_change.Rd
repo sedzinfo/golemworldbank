@@ -60,7 +60,12 @@ percentage, not a difference in percentage points; the \code{Change} column give
 the plain difference.
 }
 \examples{
-res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(
+  mfi = get_mfi_table(),
+  country = "Greece",
+  year1 = 2000,
+  year2 = 2020
+)
 head(res$increased)
 head(res$decreased)
 }

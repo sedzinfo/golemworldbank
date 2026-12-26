@@ -21,6 +21,11 @@ for a decrease. The table is one long page with compact rows, like the
 Index table.
 }
 \examples{
-res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(
+  mfi = get_mfi_table(),
+  country = "Greece",
+  year1 = 2000,
+  year2 = 2020
+)
 render_change_table(tab = res$increased)
 }

@@ -31,7 +31,11 @@ mod_index_table_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_index_table_server(id = "index_table", mfi = mfi, indicator_info = indicator_info)
+#'   mod_index_table_server(
+#'     id = "index_table",
+#'     mfi = mfi,
+#'     indicator_info = indicator_info
+#'   )
 #' }
 #' }
 mod_index_table_server <- function(id, mfi, indicator_info) {
