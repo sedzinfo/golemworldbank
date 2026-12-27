@@ -78,6 +78,3 @@
 - **TODO on the site**: pkgdown 2.2.1 renders every `.md` file at the root, so
   `docs/TODO.html`, a copy of this file at the last build, is published and listed in
   `docs/sitemap.xml` and `docs/search.json`.
-
-## Site
-
