@@ -1,11 +1,11 @@
-pandoc: 3.1.3
+pandoc: 3.1.11
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   animated: animated.html
   golemworldbank: golemworldbank.html
   tables: tables.html
-last_built: 2026-12-20T19:14Z
+last_built: 2026-12-27T15:15Z
 urls:
   reference: https://sedzinfo.github.io/golemworldbank/reference
   article: https://sedzinfo.github.io/golemworldbank/articles

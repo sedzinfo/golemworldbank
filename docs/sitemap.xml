@@ -1,13 +1,12 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://sedzinfo.github.io/golemworldbank/404.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemworldbank/LICENSE-text.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemworldbank/TODO.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/articles/animated.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/articles/golemworldbank.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/articles/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/articles/tables.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/authors.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/index.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemworldbank/LICENSE-text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/analytics_footer.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/analytics_resources.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.html</loc></url>
@@ -48,5 +47,6 @@
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/render_change_table.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/render_index_table.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemworldbank/reference/run_app.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemworldbank/TODO.html</loc></url>
 </urlset>
 
