@@ -1,3 +1,7 @@
+/* The rules of all the pkgdown sites are in https://sedzinfo.github.io/pkgdown/sites.css, kept in the
+   sedzinfo.github.io repository: change them there. Rules for this site alone go below the import */
+@import url("https://sedzinfo.github.io/pkgdown/sites.css");
+
 /* Enlarge htmlwidget plots (plotly, DT) rendered in reference examples.
    Scoped to .template-reference-topic (not #ref-examples): pkgdown puts the
    "ref-examples" id on the <h2> itself, and the widget is its sibling, not
@@ -5,77 +9,6 @@
 .template-reference-topic .html-widget {
   width: 100% !important;
   height: 1000px !important;
-}
-
-/* Horizontal scroll for wide example/code output */
-div.sourceCode pre,
-pre.sourceCode {
-  overflow-x: auto;
-  white-space: pre;
-  word-break: normal;
-  overflow-wrap: normal;
-}
-
-div.sourceCode pre code,
-pre.sourceCode code {
-  word-wrap: normal;
-  overflow-wrap: normal;
-  white-space: inherit;
-}
-
-/* Footer like https://sedzinfo.github.io/: one centered line of small gray text under a full-width rule,
-   with a link back to the home page at the right */
-footer {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  column-gap: 1rem;
-  margin-top: 3rem;
-  padding: 1rem 0;
-  font-size: .875em;
-  color: var(--bs-secondary-color);
-  border-top: 1px solid var(--bs-border-color);
-  border-image: linear-gradient(var(--bs-border-color), var(--bs-border-color)) 1 / 1px 0 0 / 0 100vmax;
-}
-
-footer .pkgdown-footer-left {
-  grid-column: 2;
-  text-align: center;
-}
-
-footer .pkgdown-footer-right {
-  grid-column: 3;
-  justify-self: end;
-}
-
-footer a {
-  color: inherit;
-}
-
-/* on phones the two parts stack, centered */
-@media (max-width: 575.98px) {
-  footer {
-    grid-template-columns: 1fr;
-    row-gap: .5rem;
-  }
-  footer .pkgdown-footer-left,
-  footer .pkgdown-footer-right {
-    grid-column: 1;
-    justify-self: center;
-  }
-}
-
-/* phones and small tablets (below Bootstrap's lg breakpoint, where the navbar collapses):
-   bigger tap targets: ~43px menu items; the footer links get vertical padding,
-   which on inline links enlarges the tap area without moving the text */
-@media (max-width: 991.98px) {
-  .navbar-collapse .nav-link {
-    padding-top: .75rem;
-    padding-bottom: .75rem;
-  }
-  footer a {
-    padding: .5rem 0;
-  }
 }
 
 /* phones in portrait: the 1000px plots above are taller than the screen and plotly

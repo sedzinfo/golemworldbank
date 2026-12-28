@@ -52,7 +52,7 @@
   `plot_country_comp()` and `plot_indicator_comp()` (`y = 1` with no `yanchor`,
   `R/fct_plots.R`, lines 44 and 92) sits inside the plot and hides the top of the
   lines: Greece's population from about 1999 to 2007, and its female population from
-  about 2004 to 2017. On a phone the 20 px title of the first is cut off as well.
+  about 2004 to 2017.
 - **Animated charts on a phone** (`animated.Rmd`): at 390 px the labels of the pyramid
   are cut off and its 21 axis ticks overlap, the x-axis title of the bubble chart is
   cut off and covered by Pause and Stop, and the map is about 140 px wide.
