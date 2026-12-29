@@ -7,34 +7,43 @@
 plot_bar(mfi, indicator, font_style, top_n = 20, country = NULL)
 }
 \arguments{
-\item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value} columns).}
+\item{mfi}{data frame of World Bank indicator values in long format, with the columns
+\verb{Country Name}, \verb{Indicator Name}, \code{Year} and \code{value}}
 
-\item{indicator}{Character. Indicator name to plot.}
+\item{indicator}{name of the indicator to plot}
 
-\item{font_style}{A \code{plotly} font list for the layout of the chart; the app
-passes \link{font_style}.}
+\item{font_style}{\code{plotly} font list for the layout of the chart; the app passes
+\link{font_style}}
 
-\item{top_n}{Integer. Number of countries shown in each year.}
+\item{top_n}{number of countries shown in each year}
 
-\item{country}{Character. Country whose bar is drawn red (\code{NULL} for none).}
+\item{country}{name of the country whose bar is drawn red (\code{NULL} for none)}
 }
 \value{
-A \code{plotly} htmlwidget, or \code{NULL} when the indicator has fewer than two
-positive values.
+\code{plotly} htmlwidget, or \code{NULL} when the indicator has fewer than two positive
+values
 }
 \description{
 Plots the \code{top_n} countries with the largest value of one indicator as
-horizontal bars, animated over \code{Year} (a "bar chart race"), for the Barplot
-tab: in every frame the bars are ranked again, so a country that overtakes
-another moves up. A country's missing years between two observed ones are
-filled by linear interpolation, so that it does not drop out of the race
-for a year and come back; nothing is filled before its first or after its
-last observed year. Each bar carries the country name and its value, to 3
-significant digits (1.52k, 6.02M); the bar of \code{country} is red, so that it
-can be followed through the race, and the year of the frame is printed
-large and gray in the bottom right corner. Only rows with a positive value
-are used.
+horizontal bars, animated over \code{Year} (a "bar chart race"), for the Barplot tab.
+}
+\details{
+In every frame the bars are ranked again, so a country that overtakes another
+moves up. A country's missing years between two observed ones are filled by linear
+interpolation, so that it does not drop out of the race for a year and come back: for a
+year \eqn{t} between the observed years \eqn{t_0} and \eqn{t_1} with the values
+\eqn{v_0} and \eqn{v_1},
+\deqn{v_t = v_0 + \frac{t - t_0}{t_1 - t_0} (v_1 - v_0)}
+Nothing is filled before its first or after its last observed year. Only rows with a
+positive value are used.
+
+The bars start at 0, so their lengths are in proportion to the values. Each bar carries
+the country name and its value, to 3 significant digits (1.52k, 6.02M), and its rank is
+on the axis. Where the bars are too close to each other for that, only every second,
+third, ... bar has its rank and name; the hover text has them for every bar. The bar of
+\code{country} is red and always has its name, so that it can be followed through the race.
+The year of the frame is printed large and gray in the bottom right corner. The names,
+the ranks and the year get a size that fits the plot.
 }
 \examples{
 plot_bar(

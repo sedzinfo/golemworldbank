@@ -28,7 +28,9 @@ A data frame with 7,510,137 rows and 5 columns:
 
 - Country Name:
 
-  Country name, e.g. "Greece" (factor).
+  Country name, e.g. "Greece", the `Short Name` of
+  [country_code](https://sedzinfo.github.io/golemworldbank/reference/country_code.md)
+  (factor).
 
 - Indicator Name:
 
@@ -44,19 +46,25 @@ A data frame with 7,510,137 rows and 5 columns:
 
 ## Source
 
-World Bank Open Data (<https://data.worldbank.org>).
+World Development Indicators of the World Bank
+(<https://data.worldbank.org>), under the CC BY 4.0 license
+(<https://creativecommons.org/licenses/by/4.0/>). The arms imports, the
+arms exports and the four indicators of military expenditure come from
+the Stockholm International Peace Research Institute (SIPRI,
+<https://www.sipri.org/databases>), whose terms and conditions apply to
+them (<https://www.sipri.org/about/terms-and-conditions>).
 
 ## Examples
 
 ``` r
 # \donttest{
 head(mfi)
-#>   Country Code Country Name                                         Indicator Name Year        value
-#> 1          ABW        Aruba                          Population ages 15-64, female 1960 15424.000000
-#> 2          ABW        Aruba Population ages 15-64, female (% of female population) 1960    55.230695
-#> 3          ABW        Aruba     Population ages 25-29, male (% of male population) 1960     6.602952
-#> 4          ABW        Aruba Population ages 30-34, female (% of female population) 1960     6.142911
-#> 5          ABW        Aruba     Population ages 30-34, male (% of male population) 1960     5.699098
-#> 6          ABW        Aruba Population ages 35-39, female (% of female population) 1960     5.072243
+#>   Country Code Country Name                                                Indicator Name Year     value
+#> 1          ABW        Aruba Adolescent fertility rate (births per 1,000 women ages 15-19) 1960 44.732000
+#> 2          ABW        Aruba            Age dependency ratio (% of working-age population) 1960 83.046159
+#> 3          ABW        Aruba       Age dependency ratio, old (% of working-age population) 1960  5.229128
+#> 4          ABW        Aruba     Age dependency ratio, young (% of working-age population) 1960 77.817030
+#> 5          ABW        Aruba                          Aquaculture production (metric tons) 1960  0.000000
+#> 6          ABW        Aruba                          Birth rate, crude (per 1,000 people) 1960 32.043000
 # }
 ```

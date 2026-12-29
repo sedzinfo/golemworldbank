@@ -24,7 +24,12 @@ The percent change is `(value2 - value1) / |value1| * 100`, the change
 relative to the value of the first year:
 
 ``` r
-res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(
+  mfi = get_mfi_table(),
+  country = "Greece",
+  year1 = 2000,
+  year2 = 2020
+)
 nrow(res$increased)
 #> [1] 388
 nrow(res$decreased)
@@ -33,8 +38,8 @@ nrow(res$decreased)
 
 `res$increased` and `res$decreased` have a row per indicator, with its
 values in the two years, the change and the percent change, the largest
-change first. Indicators that did not change are in neither. When the
-country has no data in either year,
+percent change first. Indicators that did not change are in neither.
+When the country has no data in either year,
 [`compute_indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.md)
 stops with an error.
 
@@ -79,15 +84,21 @@ shows one of the two tables. The values and the change are shown to 3
 significant digits, such as 6.02M, while sorting still uses the full
 numbers. The percent change is in bold, green for an increase and red
 for a decrease. The tables are long, so here they show only their first
-10 rows, the largest changes:
+10 rows, the largest percent changes:
 
 ``` r
 render_change_table(tab = head(res$increased, 10))
 ```
 
+The 10 indicators of Greece that rose the most from 2000 to 2020, by
+percent change.
+
 ``` r
 render_change_table(tab = head(res$decreased, 10))
 ```
+
+The 10 indicators of Greece that fell the most from 2000 to 2020, by
+percent change.
 
 `render_change_table(tab = res$increased)` shows the whole table on one
 long page, as the app does.
@@ -95,9 +106,9 @@ long page, as the app does.
 ## The indicator index
 
 [`render_index_table()`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)
-lists the indicators of the data you give it, in the order they first
-appear there, with their World Bank topic and definition from
-`indicator_info`. The Index tab gives it the whole of
+lists the indicators of the data you give it, in alphabetical order,
+with their World Bank topic and definition from `indicator_info`. The
+Index tab gives it the whole of
 [`get_mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md),
 which lists all 1,497 indicators on one long page:
 
@@ -109,9 +120,15 @@ Here it gets only the rows of the indicators whose names start with “GDP
 per capita”:
 
 ``` r
-per_capita <- subset(get_mfi_table(), startsWith(`Indicator Name`, "GDP per capita"))
+per_capita <- subset(
+  get_mfi_table(),
+  startsWith(`Indicator Name`, "GDP per capita")
+)
 render_index_table(mfi = per_capita, indicator_info = indicator_info)
 ```
+
+The seven indicators of GDP per capita, with their topics and
+definitions.
 
 ## Save a table
 
@@ -119,5 +136,6 @@ render_index_table(mfi = per_capita, indicator_info = indicator_info)
 saves any of the tables as a web page:
 
 ``` r
-htmlwidgets::saveWidget(render_change_table(tab = res$increased), "increased.html")
+table <- render_change_table(tab = res$increased)
+htmlwidgets::saveWidget(table, "increased.html")
 ```

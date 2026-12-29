@@ -23,12 +23,17 @@ library(golemworldbank)
 `compute_indicator_change()` compares every indicator that a country has a value for in both years. The percent change is `(value2 - value1) / |value1| * 100`, the change relative to the value of the first year:
 
 ```{r change}
-res <- compute_indicator_change(mfi = get_mfi_table(), country = "Greece", year1 = 2000, year2 = 2020)
+res <- compute_indicator_change(
+  mfi = get_mfi_table(),
+  country = "Greece",
+  year1 = 2000,
+  year2 = 2020
+)
 nrow(res$increased)
 nrow(res$decreased)
 ```
 
-`res$increased` and `res$decreased` have a row per indicator, with its values in the two years, the change and the percent change, the largest change first. Indicators that did not change are in neither. When the country has no data in either year, `compute_indicator_change()` stops with an error.
+`res$increased` and `res$decreased` have a row per indicator, with its values in the two years, the change and the percent change, the largest percent change first. Indicators that did not change are in neither. When the country has no data in either year, `compute_indicator_change()` stops with an error.
 
 Some indicators are left out of both, because their percent change says little:
 
@@ -45,17 +50,17 @@ For an indicator that is itself a percentage, such as "Urban population (% of to
 
 ## Change tables
 
-`render_change_table()` shows one of the two tables. The values and the change are shown to 3 significant digits, such as 6.02M, while sorting still uses the full numbers. The percent change is in bold, green for an increase and red for a decrease. The tables are long, so here they show only their first 10 rows, the largest changes:
+`render_change_table()` shows one of the two tables. The values and the change are shown to 3 significant digits, such as 6.02M, while sorting still uses the full numbers. The percent change is in bold, green for an increase and red for a decrease. The tables are long, so here they show only their first 10 rows, the largest percent changes:
 
 <!-- the tables scroll sideways on a narrow screen instead of running over the side bar -->
 ::: {style="overflow-x: auto;"}
-```{r increased}
+```{r increased, fig.cap = "The 10 indicators of Greece that rose the most from 2000 to 2020, by percent change."}
 render_change_table(tab = head(res$increased, 10))
 ```
 :::
 
 ::: {style="overflow-x: auto;"}
-```{r decreased}
+```{r decreased, fig.cap = "The 10 indicators of Greece that fell the most from 2000 to 2020, by percent change."}
 render_change_table(tab = head(res$decreased, 10))
 ```
 :::
@@ -64,7 +69,7 @@ render_change_table(tab = head(res$decreased, 10))
 
 ## The indicator index
 
-`render_index_table()` lists the indicators of the data you give it, in the order they first appear there, with their World Bank topic and definition from `indicator_info`. The Index tab gives it the whole of `get_mfi_table()`, which lists all 1,497 indicators on one long page:
+`render_index_table()` lists the indicators of the data you give it, in alphabetical order, with their World Bank topic and definition from `indicator_info`. The Index tab gives it the whole of `get_mfi_table()`, which lists all 1,497 indicators on one long page:
 
 ```{r index-all, eval = FALSE}
 render_index_table(mfi = get_mfi_table(), indicator_info = indicator_info)
@@ -73,8 +78,11 @@ render_index_table(mfi = get_mfi_table(), indicator_info = indicator_info)
 Here it gets only the rows of the indicators whose names start with "GDP per capita":
 
 ::: {style="overflow-x: auto;"}
-```{r index}
-per_capita <- subset(get_mfi_table(), startsWith(`Indicator Name`, "GDP per capita"))
+```{r index, fig.cap = "The seven indicators of GDP per capita, with their topics and definitions."}
+per_capita <- subset(
+  get_mfi_table(),
+  startsWith(`Indicator Name`, "GDP per capita")
+)
 render_index_table(mfi = per_capita, indicator_info = indicator_info)
 ```
 :::
@@ -84,5 +92,6 @@ render_index_table(mfi = per_capita, indicator_info = indicator_info)
 `htmlwidgets::saveWidget()` saves any of the tables as a web page:
 
 ```{r save, eval = FALSE}
-htmlwidgets::saveWidget(render_change_table(tab = res$increased), "increased.html")
+table <- render_change_table(tab = res$increased)
+htmlwidgets::saveWidget(table, "increased.html")
 ```

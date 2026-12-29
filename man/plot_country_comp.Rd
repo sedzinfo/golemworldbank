@@ -7,23 +7,26 @@
 plot_country_comp(mfi, countries, indicator, font_style)
 }
 \arguments{
-\item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value} columns).}
+\item{mfi}{data frame of World Bank indicator values in long format, with the columns
+\verb{Country Name}, \verb{Indicator Name}, \code{Year} and \code{value}}
 
-\item{countries}{Character vector of country names to plot.}
+\item{countries}{names of the countries to plot}
 
-\item{indicator}{Character. Indicator name to plot.}
+\item{indicator}{name of the indicator to plot}
 
-\item{font_style}{A \code{plotly} font list for the layout of the chart; the app
-passes \link{font_style}.}
+\item{font_style}{\code{plotly} font list for the layout of the chart; the app passes
+\link{font_style}}
 }
 \value{
-A \code{plotly} htmlwidget.
+\code{plotly} htmlwidget
 }
 \description{
 Plots one indicator over the years, one line per country, for the Country
-Comparison tab. The hover text gives the country, indicator, year and value.
-Rows with a missing value are left out.
+Comparison tab.
+}
+\details{
+The hover text gives the country, indicator, year and value. The legend is under
+the chart, where it covers no line. Rows with a missing value are left out.
 }
 \examples{
 plot_country_comp(

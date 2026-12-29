@@ -11,15 +11,15 @@ sent_to <- function(env = parent.frame()) {
   return(sent)
 }
 
-test_that("the Country Comparison tab offers the indicators of its countries", {
+test_that("the Country Comparison tab sorts the indicators of its countries", {
   sent <- sent_to()
   testServer(mod_country_comp_server, args = list(mfi = small_mfi), {
     session$setInputs(
       multiple_country_comp = "Cyprus", indicator_country_comp = gdp
     )
-    expect_setequal(
+    expect_equal(
       sent$indicator_country_comp$choices,
-      c("Population, total", gdp, adult_mortality, infant_mortality)
+      sort(c("Population, total", gdp, adult_mortality, infant_mortality))
     )
     expect_match(output$plot_country_comp, "Cyprus", fixed = TRUE)
     session$setInputs(multiple_country_comp = c("Greece", "Cyprus"))
@@ -31,16 +31,16 @@ test_that("the Country Comparison tab offers the indicators of its countries", {
   })
 })
 
-test_that("the Indicator Comparison tab offers the indicators of its country", {
+test_that("the Indicator Comparison tab sorts the indicators of its country", {
   sent <- sent_to()
   picked <- c("Population, female", "Population, male")
   testServer(mod_indicator_comp_server, args = list(mfi = small_mfi), {
     session$setInputs(
       country_indicator_comp = "Greece", multiple_indicator_comp = picked
     )
-    expect_setequal(
+    expect_equal(
       sent$multiple_indicator_comp$choices,
-      unique(small_mfi$`Indicator Name`)
+      sort(unique(small_mfi$`Indicator Name`))
     )
     expect_equal(sent$multiple_indicator_comp$selected, picked)
     expect_match(output$plot_indicator_comp, "Country: Greece", fixed = TRUE)
@@ -161,6 +161,12 @@ test_that("the About tab credits the data and the packages", {
   about <- as.character(mod_about_ui("about"))
   expect_match(about, "World Bank Open Data", fixed = TRUE)
   expect_match(about, "Creative Commons Attribution 4.0", fixed = TRUE)
+  # the indicators of SIPRI are under its own terms
+  expect_match(
+    about, "https://www.sipri.org/about/terms-and-conditions",
+    fixed = TRUE
+  )
+  expect_match(about, "Military Expenditure Database", fixed = TRUE)
   expect_match(about, ">Acknowledgments<", fixed = TRUE)
   expect_match(about, "GNU General Public License v3", fixed = TRUE)
 })

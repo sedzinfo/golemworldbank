@@ -8,14 +8,20 @@
 A data frame with 7,510,137 rows and 5 columns:
 \describe{
 \item{Country Code}{Three-letter World Bank code of the country, e.g. "GRC" (factor).}
-\item{Country Name}{Country name, e.g. "Greece" (factor).}
+\item{Country Name}{Country name, e.g. "Greece", the \verb{Short Name} of \link{country_code}
+(factor).}
 \item{Indicator Name}{Indicator name, e.g. "Population, total" (factor).}
 \item{Year}{Year of observation (factor).}
 \item{value}{Value of the indicator for that country and year.}
 }
 }
 \source{
-World Bank Open Data (\url{https://data.worldbank.org}).
+World Development Indicators of the World Bank
+(\url{https://data.worldbank.org}), under the CC BY 4.0 license
+(\url{https://creativecommons.org/licenses/by/4.0/}). The arms imports, the arms exports
+and the four indicators of military expenditure come from the Stockholm International
+Peace Research Institute (SIPRI, \url{https://www.sipri.org/databases}), whose terms and
+conditions apply to them (\url{https://www.sipri.org/about/terms-and-conditions}).
 }
 \usage{
 mfi

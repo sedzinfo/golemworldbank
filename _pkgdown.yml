@@ -5,8 +5,9 @@ template:
   bootswatch: flatly
   math-rendering: katex   # renders the \eqn and \deqn math of the help pages
   includes:
-    # cookie banner and Google Analytics, shared by every site under sedzinfo.github.io (consent.js in that repository)
-    after_body: '<script src="/consent.js" defer></script>'
+    # shared by the sites under sedzinfo.github.io, and kept in that repository: consent.js, the cookie banner and Google
+    # Analytics, and shiny/layout.js, which lays the charts out for a phone, as in the app
+    after_body: '<script src="/consent.js" defer></script><script src="/shiny/layout.js" defer></script>'
   # end of the meta description of the pages pkgdown leaves without one (reference, article and
   # news indexes, authors, license, 404): "<page title> – <package>: <tagline>", written by
   # pkgdown/templates/in-header.html; the other pages keep their own description
@@ -23,6 +24,11 @@ code:
   width: 200
 
 destination: docs
+
+# pkgdown makes a page of every Markdown file at the root, except the README, NEWS and LICENSE: this turns the page
+# of TODO.md into a link to the home page, and keeps it out of the sitemap and the search
+redirects:
+  - ["TODO.html", "index.html"]
 
 navbar:
   structure:

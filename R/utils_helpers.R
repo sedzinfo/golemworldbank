@@ -40,8 +40,9 @@ font_style <- list(size = 20, color = "gray25", weight = "bold")
 #' @importFrom stats complete.cases reshape
 #' @importFrom utils globalVariables
 NULL
-# the packaged datasets and the data frame columns that the code refers to by name
-globalVariables(c("mfi", "mfi_population", "country_code", "indicator_info", "Year", "value"))
+# the data frame columns that the code refers to by name. The packaged datasets are not among
+# them: the code gets them with get_dataset(), as mfi alone needs library(golemworldbank)
+globalVariables(c("Year", "value"))
 ##########################################################################################
 #
 ##########################################################################################
@@ -106,20 +107,28 @@ generate_animation_buttons <- function(first_frame) {
   )
 }
 ##########################################################################################
-#
+# MAKE THE YEAR SLIDER OF AN ANIMATED CHART JUMP TO THE YEAR
 ##########################################################################################
 #' @title Make the year slider of an animated chart jump to the year
-#' @description plotly gives the steps of the slider the options of Play (frames
-#' of up to a second, played one after the other), so a drag across 30 years
-#' queued 30 frames and the chart lagged until they had all played. The steps
-#' now go straight to their year; Play keeps its own speed.
-#' @param p A `plotly` object with frames.
-#' @return The built `plotly` object.
+#' @description Makes each step of the slider go straight to its year, and takes the Pause
+#' and Stop buttons off a chart of one year, which has nothing to play.
+#' @details plotly gives the steps of the slider the options of Play (frames of up to a
+#' second, played one after the other), so a drag across 30 years queued 30 frames and the
+#' chart lagged until they had all played. Play keeps its own speed. plotly makes no slider
+#' for a chart of one year.
+#' @param p `plotly` object with one frame per year
+#' @return `plotly` object, built
+#' @importFrom plotly plotly_build
 #' @noRd
 #' @examples
 #' \dontrun{
+#' data <- data.frame(
+#'   x = rep(1:3, 2),
+#'   y = c(1, 2, 3, 2, 3, 4),
+#'   year = rep(1:2, each = 3)
+#' )
 #' p <- plotly::plot_ly(
-#'   data = data.frame(x = rep(1:3, 2), y = c(1, 2, 3, 2, 3, 4), year = rep(1:2, each = 3)),
+#'   data = data,
 #'   x = ~x,
 #'   y = ~y,
 #'   frame = ~year,
@@ -129,13 +138,11 @@ generate_animation_buttons <- function(first_frame) {
 #' # the steps of the slider go straight to their year
 #' p <- jump_slider(p = p)
 #' p$x$layout$sliders[[1]]$steps[[1]]$args[[2]]$mode
-#'
-#' # a chart without frames comes back unchanged
-#' jump_slider(p = plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "markers"))$x$layout$sliders
 #' }
 jump_slider <- function(p) {
   p <- plotly::plotly_build(p)
   if (length(p$x$layout$sliders) == 0) {
+    p$x$layout$updatemenus <- NULL
     return(p)
   }
   p$x$layout$sliders[[1]]$steps <- lapply(p$x$layout$sliders[[1]]$steps, function(step) {
@@ -145,9 +152,9 @@ jump_slider <- function(p) {
       frame = list(duration = 0, redraw = if (is.null(redraw)) TRUE else redraw),
       transition = list(duration = 0)
     )
-    step
+    return(step)
   })
-  p
+  return(p)
 }
 ##########################################################################################
 #

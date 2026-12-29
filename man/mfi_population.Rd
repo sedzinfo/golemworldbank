@@ -17,7 +17,9 @@ A data frame with 486,948 rows and 7 columns:
 }
 }
 \source{
-World Bank Open Data (\url{https://data.worldbank.org}).
+World Development Indicators of the World Bank
+(\url{https://data.worldbank.org}), under the CC BY 4.0 license
+(\url{https://creativecommons.org/licenses/by/4.0/}).
 }
 \usage{
 mfi_population

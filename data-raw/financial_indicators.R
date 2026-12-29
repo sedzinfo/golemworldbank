@@ -4,7 +4,13 @@
 rm(list = ls())
 cat("\014")
 graphics.off()
-directory <- paste0(dirname(rstudioapi::getActiveDocumentContext()$path), "/")
+# the folder of the package: Rscript passes the path of this script as --file=, and RStudio and
+# Positron know it as the open document
+script <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE))
+if (length(script) == 0) {
+  script <- rstudioapi::getActiveDocumentContext()$path
+}
+directory <- paste0(dirname(dirname(normalizePath(script, winslash = "/"))), "/")
 # download.file("https://databank.worldbank.org/data/download/WDI_CSV.zip",
 #               paste0(directory,"data-raw/WDI_CSV.zip"),
 #               method="libcurl",quiet=FALSE,mode="w",
@@ -12,7 +18,7 @@ directory <- paste0(dirname(rstudioapi::getActiveDocumentContext()$path), "/")
 unzip(
   zipfile = paste0(directory, "data-raw/WDI_CSV.zip"),
   exdir = paste0(directory, "data-raw/"),
-  files = c("WDICSV.csv"), list = FALSE, overwrite = TRUE, junkpaths = FALSE,
+  files = c("WDICSV.csv", "WDICountry.csv"), list = FALSE, overwrite = TRUE, junkpaths = FALSE,
   unzip = "internal", setTimes = FALSE
 )
 df_wdi <- read.csv(paste0(directory, "data-raw/WDICSV.csv"),
@@ -43,29 +49,9 @@ mfi <- merge(country_code[, c("Country Code", "Region")],
 )
 mfi <- mfi[complete.cases(mfi), ]
 mfi <- mfi[order(mfi$Year), ]
-# names in mfi = names in country_code (so the Scatterplot finds their region)
-rename <- c(
-  "Bolivia" = "Bolivia, Plurinational State of",
-  "Cote d'Ivoire" = "Côte d'Ivoire",
-  "Congo, Dem. Rep." = "Congo, Democratic Republic of",
-  "Congo, Rep." = "Congo, Republic of",
-  "Curacao" = "Curaçao",
-  "Egypt, Arab Rep." = "Egypt, Arab Republic of",
-  "Micronesia, Fed. Sts." = "Micronesia, Federated States of",
-  "Iran, Islamic Rep." = "Iran, Islamic Republic of",
-  "Korea, Rep." = "Korea",
-  "Naoero" = "Nauru",
-  "Korea, Dem. People’s Rep." = "Korea, Democratic People’s Republic of",
-  "Somalia, Fed. Rep." = "Somalia",
-  "Sao Tome and Principe" = "São Tomé and Principe",
-  "Turkiye" = "Türkiye",
-  "Venezuela, RB" = "Venezuela, República Bolivariana de",
-  "Virgin Islands (U.S.)" = "Virgin Islands (US)",
-  "Yemen, Rep." = "Yemen, Republic of"
-)
-for (old in names(rename)) {
-  mfi$`Country Name`[mfi$`Country Name` == old] <- rename[[old]]
-}
+# the names of the countries as in country_code, by their code: WDICSV.csv writes some of them
+# differently, such as "Korea, Rep." for "Korea"
+mfi$`Country Name` <- country_code$`Short Name`[match(mfi$`Country Code`, country_code$`Country Code`)]
 ##########################################################################################
 # PYRAMID
 ##########################################################################################
@@ -126,6 +112,11 @@ series <- read.csv(unz(paste0(directory, "data-raw/WDI_CSV.zip"), "WDISeries.csv
   na.strings = ""
 )
 indicator_info <- indicator_code[indicator_code$`Indicator Name` %in% mfi$`Indicator Name`, ]
+# the README and the About tab credit the source of the indicators that are not under CC BY 4.0:
+# after an update, check that they name all of these
+licenses <- series$`License Type`[match(indicator_info$`Indicator Code`, series$`Series Code`)]
+others <- !grepl("^CC BY[- ]4[.]0", licenses)
+cat(paste0(indicator_info$`Indicator Name`[others], ": ", licenses[others]), sep = "\n")
 indicator_info <- merge(indicator_info,
   series[, c("Series Code", "Topic", "Short definition", "Long definition")],
   by.x = "Indicator Code",

@@ -7,17 +7,19 @@
 get_mfi_table()
 }
 \value{
-A data frame with 5 columns: \verb{Country Code}, \verb{Country Name} and
-\verb{Indicator Name} (character), \code{Year} (factor) and \code{value}.
+data frame with 5 columns: \verb{Country Code}, \verb{Country Name} and \verb{Indicator Name}
+(character), \code{Year} (factor) and \code{value}
 }
 \description{
 Gets the values of the World Development Indicators in long format, one row
-per country, indicator and year: \link{mfi} with the names of its countries and
-indicators as text. The package stores \link{mfi} with these names as codes
-(factors), which keeps its file small enough for GitHub without Git LFS and
-quick to load; this turns them back into text the first time it is called, and
-keeps the table in memory for the next calls. This is the data of every tab
-of the app except the Pyramid.
+per country, indicator and year: \link{mfi} with the names of its countries and indicators as
+text.
+}
+\details{
+The package stores \link{mfi} with these names as codes (factors), which keeps its
+file small enough for GitHub without Git LFS and quick to load. The first call turns them
+back into text, and the table stays in memory for the next calls. This is the data of
+every tab of the app except the Pyramid.
 }
 \examples{
 head(get_mfi_table())

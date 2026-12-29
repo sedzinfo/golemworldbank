@@ -19,7 +19,8 @@ shows the tables of the Change (%) and Index tabs.
 ## Install and load the package
 
 ``` r
-install.packages("golemworldbank",
+install.packages(
+  "golemworldbank",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
@@ -47,8 +48,10 @@ such as “World”. For example, the last years of the population of
 Greece:
 
 ``` r
-greece <- subset(get_mfi_table(), `Country Name` == "Greece" &
-  `Indicator Name` == "Population, total")
+greece <- subset(
+  get_mfi_table(),
+  `Country Name` == "Greece" & `Indicator Name` == "Population, total"
+)
 tail(greece)
 #>         Country Code Country Name    Indicator Name Year    value
 #> 6675779          GRC       Greece Population, total 2020 10698599
@@ -72,7 +75,7 @@ Three more datasets come with the package:
   and in the female population, per country and year, for the population
   pyramid;
 - `country_code`, the World Bank’s metadata of each country, such as its
-  region and income group, which give the bubble chart its colors;
+  income group and its region, which gives the bubble chart its colors;
 - `indicator_info`, the World Bank’s topic and definition of every
   indicator.
 
@@ -93,9 +96,9 @@ writeLines(head(countries))
 indicators <- unique(get_mfi_table()$`Indicator Name`)
 writeLines(grep("^GDP per capita", indicators, value = TRUE))
 #> GDP per capita (constant LCU)
+#> GDP per capita (constant 2015 US$)
 #> GDP per capita (current LCU)
 #> GDP per capita (current US$)
-#> GDP per capita (constant 2015 US$)
 #> GDP per capita growth (annual %)
 #> GDP per capita, PPP (constant 2021 international $)
 #> GDP per capita, PPP (current international $)
@@ -133,6 +136,9 @@ plot_country_comp(
 )
 ```
 
+The population of Bulgaria and Greece, 1960 to 2025. That of Bulgaria
+peaked in 1988, and is now smaller than it was in 1960.
+
 A click on a country in the legend hides or shows its line.
 
 ## Compare indicators
@@ -152,6 +158,9 @@ plot_indicator_comp(
 )
 ```
 
+The female and the male population of Greece, 1960 to 2025. Women
+outnumber men in every year.
+
 ## The font
 
 Every chart takes a `font_style`: the font of its text, which goes to
@@ -167,6 +176,9 @@ plot_country_comp(
   font_style = list(size = 12)
 )
 ```
+
+The GDP per capita of Bulgaria, Greece and Romania, in a 12 px font. The
+data of Bulgaria starts in 1980 and that of Romania in 1987.
 
 ## Save or change a chart
 

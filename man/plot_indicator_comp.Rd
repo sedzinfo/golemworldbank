@@ -7,25 +7,27 @@
 plot_indicator_comp(mfi, country, indicators, font_style)
 }
 \arguments{
-\item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value} columns).}
+\item{mfi}{data frame of World Bank indicator values in long format, with the columns
+\verb{Country Name}, \verb{Indicator Name}, \code{Year} and \code{value}}
 
-\item{country}{Character. Country name to plot.}
+\item{country}{name of the country to plot}
 
-\item{indicators}{Character vector of indicator names to plot.}
+\item{indicators}{names of the indicators to plot}
 
-\item{font_style}{A \code{plotly} font list for the layout of the chart; the app
-passes \link{font_style}.}
+\item{font_style}{\code{plotly} font list for the layout of the chart; the app passes
+\link{font_style}}
 }
 \value{
-A \code{plotly} htmlwidget.
+\code{plotly} htmlwidget
 }
 \description{
 Plots several indicators over the years for one country, one line per
-indicator, for the Indicator Comparison tab. The indicators share one y
-axis, so they compare well only when they have the same unit and a similar
-scale (e.g. the female and the male population). Rows with a missing value
-are left out.
+indicator, for the Indicator Comparison tab.
+}
+\details{
+The indicators share one y axis, so they compare well only when they have the
+same unit and a similar scale, such as the female and the male population. The legend is
+under the chart, where it covers no line. Rows with a missing value are left out.
 }
 \examples{
 plot_indicator_comp(

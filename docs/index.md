@@ -9,7 +9,8 @@ A Shiny application, built as a
 [golem](https://thinkr-open.github.io/golem/) package, for exploring
 World Bank development indicators through interactive country
 comparison, indicator comparison, population pyramid, ranked bar chart,
-correlation scatter, and choropleth map views.
+correlation scatter and choropleth map views, and tables of the
+indicators that rose and fell between two years.
 
 ## Features
 
@@ -21,12 +22,14 @@ Each feature below is a Shiny module rendered as its own tab in the app:
   for a single country
 - 👥 **Pyramid**: animated population pyramid by age group and sex, for
   a selected country, over time
-- 📉 **Barplot**: animated ranked bar chart of one indicator per
-  country, ranked by value in the most recent year
+- 📉 **Barplot**: animated bar chart race of one indicator: the
+  countries with the largest values, ranked again in every year
 - 🔍 **Scatterplot**: animated bubble scatter correlating two
   indicators, bubble size by population, colored by region
 - 🗺️ **Choropleth**: animated choropleth map of one indicator by
   country, over time
+- 🔺 **Change (%)**: tables of the indicators that rose and fell for a
+  country between two years, by percent change
 - 📋 **Index**: searchable table listing every indicator name available
   in the data
 - ℹ️ **About**: what the app shows, the source and license of the data,
@@ -125,8 +128,12 @@ tab](reference/figures/worldbank8.png)
 In order to update the data: 1. download
 [WDI_CSV.zip](https://databank.worldbank.org/data/download/WDI_CSV.zip)
 (about 280 MB) into `data-raw/`: the raw World Bank files are kept out
-of the repository (they are over GitHub’s 100 MB file limit) 2. run the
-financial_indicators.R script 3. run the generate_package.R script
+of the repository (they are over GitHub’s 100 MB file limit) 2. run
+`data-raw/financial_indicators.R`, with
+`Rscript data-raw/financial_indicators.R` or from RStudio or Positron.
+It takes about 5 minutes and prints the indicators that are not under CC
+BY 4.0: check that the [Acknowledgments](#acknowledgments) and the About
+tab credit their source 3. run the generate_package.R script
 
 The data updates almost yearly so there is no need for frequent updates
 
@@ -141,8 +148,9 @@ Open Data](https://data.worldbank.org):
   and indicators stored as codes to keep the file small;
   [`get_mfi_table()`](https://sedzinfo.github.io/golemworldbank/reference/get_mfi_table.md)
   gives it with the names as text, as the app uses it.
-- `mfi_population` — long-format population counts by five-year age
-  group and sex, used by the Pyramid tab.
+- `mfi_population` — the share of each five-year age group in the male
+  and in the female population, in percent, in long format, used by the
+  Pyramid tab.
 - `country_code` — country/region reference metadata (region, income
   group, and other World Bank classifications), used to join region info
   in the Scatterplot tab.
@@ -156,6 +164,27 @@ Full column-level documentation is available via
 [`?country_code`](https://sedzinfo.github.io/golemworldbank/reference/country_code.md),
 and
 [`?indicator_info`](https://sedzinfo.github.io/golemworldbank/reference/indicator_info.md).
+
+## Acknowledgments
+
+The data comes from the [World Development
+Indicators](https://datatopics.worldbank.org/world-development-indicators/)
+of the World Bank, published under the [Creative Commons Attribution
+4.0](https://creativecommons.org/licenses/by/4.0/) license.
+golemworldbank puts it in long format, uses the short names of the
+countries, and leaves out the missing values and the regions and income
+groups, such as “World”.
+
+Six indicators are not under that license: the arms imports, the arms
+exports and the four of military expenditure. They are information from
+the Stockholm International Peace Research Institute (SIPRI) [Arms
+Transfers Database](https://doi.org/10.55163/SAFC1241) and [Military
+Expenditure Database](https://doi.org/10.55163/CQGC9685). SIPRI’s [terms
+and conditions](https://www.sipri.org/about/terms-and-conditions) apply
+to them, and commercial use needs a license from SIPRI.
+
+Thanks to the World Bank and SIPRI for the data, and to the authors of
+Shiny, golem, plotly, DT and dplyr.
 
 ------------------------------------------------------------------------
 

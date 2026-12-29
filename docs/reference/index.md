@@ -46,11 +46,11 @@ Internal functions not meant to run independently
 - [`mod_change_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_change_server.md)
   : Change (%) tab - server
 - [`mod_country_comp_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_country_comp_server.md)
-  : Country Comparison tab - server
+  : Run the Country Comparison tab server
 - [`mod_index_table_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_index_table_server.md)
   : Index tab - server
 - [`mod_indicator_comp_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_indicator_comp_server.md)
-  : Indicator Comparison tab - server
+  : Run the Indicator Comparison tab server
 - [`mod_map_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_map_server.md)
   : Choropleth tab - server
 - [`mod_pyramid_server()`](https://sedzinfo.github.io/golemworldbank/reference/mod_pyramid_server.md)
@@ -76,15 +76,9 @@ Internal functions not meant to run independently
 ## Render
 
 - [`render_change_table()`](https://sedzinfo.github.io/golemworldbank/reference/render_change_table.md)
-  :
-
-  Render one table of
-  [`compute_indicator_change()`](https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.md)
-  as a DataTable
-
+  : Render a table of the indicators that changed
 - [`render_index_table()`](https://sedzinfo.github.io/golemworldbank/reference/render_index_table.md)
-  : Build the indicator index DataTable
-
+  : Render the index of the indicators
 - [`run_app()`](https://sedzinfo.github.io/golemworldbank/reference/run_app.md)
   : Run the World Bank Indicators Explorer
 

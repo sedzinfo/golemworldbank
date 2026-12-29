@@ -7,7 +7,8 @@ Maintainer: Dimitrios Zacharatos <dzacharatos@hotmail.com>
 Description: A Shiny application, built as a golem package, for exploring
     World Bank development indicators through interactive country
     comparison, indicator comparison, population pyramid, ranked bar chart,
-    correlation scatter, and choropleth map views.
+    correlation scatter and choropleth map views, and tables of the indicators
+    that rose and fell between two years.
 License: GPL-3
 URL: https://sedzinfo.github.io/golemworldbank/, https://github.com/sedzinfo/golemworldbank, https://sedzinfo.shinyapps.io/golemworldbank/
 BugReports: https://github.com/sedzinfo/golemworldbank/issues

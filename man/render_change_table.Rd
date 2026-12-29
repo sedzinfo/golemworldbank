@@ -2,23 +2,25 @@
 % Please edit documentation in R/fct_change.R
 \name{render_change_table}
 \alias{render_change_table}
-\title{Render one table of \code{\link[=compute_indicator_change]{compute_indicator_change()}} as a DataTable}
+\title{Render a table of the indicators that changed}
 \usage{
 render_change_table(tab)
 }
 \arguments{
-\item{tab}{One of the data frames returned by \code{\link[=compute_indicator_change]{compute_indicator_change()}}
-(\code{increased} or \code{decreased}).}
+\item{tab}{one of the data frames returned by \code{\link[=compute_indicator_change]{compute_indicator_change()}} (\code{increased} or
+\code{decreased})}
 }
 \value{
-A \code{DT::datatable} htmlwidget.
+\code{DT::datatable} htmlwidget
 }
 \description{
-The values of the two years and the change are shown to 3 significant
-digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers.
-The percent change has one decimal, in bold green for an increase and red
-for a decrease. The table is one long page with compact rows, like the
-Index table.
+Renders one table of \code{\link[=compute_indicator_change]{compute_indicator_change()}} as a DataTable.
+}
+\details{
+The values of the two years and the change are shown to 3 significant digits
+(6.02M, 1.42B, 0.0752), while sorting still uses the full numbers. The percent change has
+one decimal, in bold green for an increase and red for a decrease. The table is one long
+page with compact rows.
 }
 \examples{
 res <- compute_indicator_change(

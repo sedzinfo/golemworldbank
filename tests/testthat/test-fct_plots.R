@@ -14,9 +14,9 @@ bar_race <- function(...) {
   )
   return(result)
 }
-pyramid <- function() {
+pyramid <- function(mfi_population = small_population) {
   result <- plot_pyramid(
-    mfi_population = small_population, country = "Greece",
+    mfi_population = mfi_population, country = "Greece",
     font_style = font_style
   )
   return(result)
@@ -53,6 +53,13 @@ test_that("the line charts draw a line per country or per indicator", {
     c("Population, female", "Population, male")
   )
   expect_equal(indicators$layout$title, "Country: Greece")
+  # the legend is under the chart, where it covers no line
+  for (chart in list(countries, indicators)) {
+    legend <- chart$layout$legend
+    expect_equal(legend$yref, "container")
+    expect_equal(legend$y, 0)
+    expect_equal(legend$yanchor, "bottom")
+  }
 })
 
 test_that("the bar race ranks the countries of each year, the picked one red", {
@@ -62,7 +69,7 @@ test_that("the bar race ranks the countries of each year, the picked one red", {
   expect_equal(as.vector(bars$y), c(1, 2, 3))
   expect_equal(
     as.vector(bars$text),
-    c("Greece  219B", "Bulgaria  90B", "Cyprus  29B")
+    c(" Greece  219B", " Bulgaria  90B", " Cyprus  29B")
   )
   expect_equal(
     as.vector(bars$marker$color),
@@ -85,8 +92,40 @@ test_that("the bar race shows the top_n countries of each year", {
   expect_equal(bars, c(2, 2, 2))
   expect_equal(
     as.vector(built$frames[[2]]$data[[1]]$text),
-    c("Greece  204B", "Bulgaria  84B")
+    c(" Greece  204B", " Bulgaria  84B")
   )
+})
+
+test_that("the bar race has room for the bars of every year, from 0", {
+  # the first year has 2 countries, the later ones 3
+  built <- build(bar_race())
+  expect_equal(built$layout$yaxis$range, c(3.9, 0.5))
+  expect_null(built$layout$yaxis$autorange)
+  expect_equal(
+    build(bar_race(top_n = 2))$layout$yaxis$range,
+    c(2.9, 0.5)
+  )
+  # the bars start at 0 also when the values are close to each other
+  similar <- small_mfi
+  similar$value <- similar$value + 1e13
+  built <- build(
+    plot_bar(mfi = similar, indicator = gdp, font_style = font_style)
+  )
+  expect_equal(built$layout$xaxis$range, c(0, 1.05 * (1e13 + 219e9)))
+})
+
+test_that("the page fits the names and ranks of the bar race to its bars", {
+  race <- bar_race()
+  built <- build(race)
+  # plotly would shrink the names in thin bars until nobody can read them
+  for (trace in c(built$data, lapply(built$frames, function(f) f$data[[1]]))) {
+    expect_equal(trace$constraintext, "none")
+  }
+  hook <- race$jsHooks$render[[3]]
+  expect_match(hook$code, "'textfont.size'", fixed = TRUE)
+  expect_match(hook$code, "'yaxis.tickfont.size'", fixed = TRUE)
+  # the bar of the picked country has its name also when others have none
+  expect_equal(hook$data, "Greece")
 })
 
 test_that("the bar race uses the positive values, and needs two of them", {
@@ -109,9 +148,14 @@ test_that("the bar race prints the year of each frame large", {
     built$frames, function(frame) frame$layout$annotations[[1]]$text, ""
   )
   expect_equal(years, c("2020", "2021", "2022"))
-  # and the page changes it while the race plays
-  hook <- bar_race()$jsHooks$render[[1]]$code
-  expect_match(hook, "plotly_animatingframe", fixed = TRUE)
+  # a frame changes the text only: the year keeps the size that fits the plot
+  for (frame in built$frames) {
+    expect_named(frame$layout$annotations[[1]], "text")
+  }
+  # the page changes the year while the race plays, and sizes it by the plot
+  hooks <- vapply(bar_race()$jsHooks$render, `[[`, "", "code")
+  expect_match(hooks[1], "plotly_animatingframe", fixed = TRUE)
+  expect_match(hooks[2], "annotations[0].font.size", fixed = TRUE)
 })
 
 test_that("the pyramid puts the men left and the women right", {
@@ -125,6 +169,23 @@ test_that("the pyramid puts the men left and the women right", {
   expect_equal(axis$ticktext[axis$tickvals %in% c(-5, 5)], c("5%", "5%"))
   expect_equal(frame_names(built), c("2021", "2022"))
   expect_equal(built$layout$title, "Country: Greece")
+})
+
+test_that("the axis of the pyramid has room for the labels of its bars", {
+  # the longest bar is that of the boys of 10 to 14, with 5.3%
+  axis <- build(pyramid())$layout$xaxis
+  expect_equal(as.vector(axis$range), c(-1.2, 1.2) * 5.3)
+  expect_equal(as.vector(axis$tickvals), -5:5)
+  # longer bars have ticks further apart, at most six a side
+  larger <- small_population
+  larger$value <- larger$value * 4
+  axis <- build(pyramid(mfi_population = larger))$layout$xaxis
+  expect_equal(as.vector(axis$range), c(-1.2, 1.2) * 21.2)
+  expect_equal(as.vector(axis$tickvals), seq(-20, 20, by = 5))
+  expect_equal(
+    as.vector(axis$ticktext)[1:5],
+    c("20%", "15%", "10%", "5%", "0%")
+  )
 })
 
 test_that("the map colors every year on one scale, by the country code", {
@@ -243,6 +304,16 @@ test_that("the animations have Pause and Stop next to Play", {
   }
 })
 
+test_that("a chart of one year shows the year, and nothing to play it with", {
+  one_year <- small_mfi[small_mfi$Year == "2022", ]
+  race <- plot_bar(mfi = one_year, indicator = gdp, font_style = font_style)
+  expect_equal(build(race)$layout$annotations[[1]]$text, "2022")
+  for (chart in list(race, world_map(mfi = one_year), scatter(one_year))) {
+    expect_null(build(chart)$layout$sliders)
+    expect_null(build(chart)$layout$updatemenus)
+  }
+})
+
 test_that("a click on the legend lasts while the animation plays", {
   for (chart in list(pyramid(), scatter())) {
     built <- build(chart)
@@ -282,7 +353,13 @@ test_that("the Index table lists every indicator once, with its topic", {
     mfi = small_mfi, indicator_info = small_indicator_info
   )
   expect_s3_class(table, "datatables")
-  expect_equal(table$x$data$Indicator, unique(small_mfi$`Indicator Name`))
-  expect_equal(table$x$data$Topic[2], small_indicator_info$Topic[1])
+  expect_equal(
+    table$x$data$Indicator,
+    sort(unique(small_mfi$`Indicator Name`))
+  )
+  expect_equal(
+    table$x$data$Topic[table$x$data$Indicator == gdp],
+    small_indicator_info$Topic[1]
+  )
   expect_false(table$x$options$paging)
 })

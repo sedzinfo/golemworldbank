@@ -7,31 +7,31 @@
 plot_cor(mfi, country_code, indicator1, indicator2, font_style)
 }
 \arguments{
-\item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Code}, \verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value}
-columns). Must also contain a \code{"Population, total"} indicator, used for
-bubble sizing.}
+\item{mfi}{data frame of World Bank indicator values in long format, with the columns
+\verb{Country Code}, \verb{Country Name}, \verb{Indicator Name}, \code{Year} and \code{value}; its indicator
+\code{"Population, total"} sizes the bubbles}
 
-\item{country_code}{Data frame mapping countries to region, with columns
-\verb{Country Code} and \code{Region}.}
+\item{country_code}{data frame with the region of each country, in the columns
+\verb{Country Code} and \code{Region}, see \link{country_code}}
 
-\item{indicator1}{Character. Indicator name plotted on the x-axis.}
+\item{indicator1}{name of the indicator on the x axis}
 
-\item{indicator2}{Character. Indicator name plotted on the y-axis.}
+\item{indicator2}{name of the indicator on the y axis}
 
-\item{font_style}{A \code{plotly} font list for the layout of the chart; the app
-passes \link{font_style}.}
+\item{font_style}{\code{plotly} font list for the layout of the chart; the app passes
+\link{font_style}}
 }
 \value{
-A \code{plotly} htmlwidget.
+\code{plotly} htmlwidget
 }
 \description{
 Plots every country as a bubble, at its value of \code{indicator1} (x) and of
-\code{indicator2} (y), sized by its population and colored by its region,
-animated over \code{Year}, for the Scatterplot tab. The region comes from
-\code{country_code}, by the \verb{Country Code}, so a country named differently there
-still has one; a country without a region, such as an aggregate, is left
-out, as is a country-year without both values and the population.
+\code{indicator2} (y), animated over \code{Year}, for the Scatterplot tab.
+}
+\details{
+A bubble is sized by the population of the country and colored by its region,
+which is found in \code{country_code} by the \verb{Country Code}. A country without a region, such as
+an aggregate, is left out, as is a country-year without both values and the population.
 }
 \examples{
 plot_cor(

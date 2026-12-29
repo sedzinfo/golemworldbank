@@ -84,4 +84,8 @@ test_that("render_change_table() keeps the numbers, so that they sort", {
   style <- paste(unlist(table$x$options), collapse = " ")
   expect_match(style, "#1E7B34", fixed = TRUE)
   expect_match(style, "#B3261E", fixed = TRUE)
+  # compact rows by their padding: with a small line height the lines of a
+  # long name would run into each other
+  expect_match(table$x$container, "compact", fixed = TRUE)
+  expect_no_match(style, "line-height", fixed = TRUE)
 })

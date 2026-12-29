@@ -2766,7 +2766,7 @@
   },
   "files": {
     ".Rbuildignore": {
-      "checksum": "37a3cbb07b8f9d72c8df78d3e6618e03"
+      "checksum": "8520594478625c97a64f571751bcc92c"
     },
     "app.R": {
       "checksum": "7309f19cd8192efeb531d7ec35ecc5e7"
@@ -2775,19 +2775,19 @@
       "checksum": "2cf6b28130585e04d1d950872371d2e0"
     },
     "data/country_code.rda": {
-      "checksum": "181bf8c61dd3e0808c137a1a049b0000"
+      "checksum": "34418e4e6f7be39bf01875bf35b31915"
     },
     "data/indicator_info.rda": {
       "checksum": "575be4bf010bd2c1ce4224600c551464"
     },
     "data/mfi.rda": {
-      "checksum": "a54f84a3946523e7eae354fbfdd3767e"
+      "checksum": "cc4be0ee0a1bc1f794a4628ac455e492"
     },
     "data/mfi_population.rda": {
-      "checksum": "65e5c2fdfb28cad32acdd5a89cdfd543"
+      "checksum": "51337e69d1965827eed04a50d9d4e99e"
     },
     "DESCRIPTION": {
-      "checksum": "6261457ac8c8aa5ab8dfd49c6f33fd26"
+      "checksum": "a841db5465fc88ea20a8eb9b3570ed96"
     },
     "inst/app/www/favicon.ico": {
       "checksum": "a71f34baf41fe161313fb9ae5b4175fe"
@@ -2799,7 +2799,7 @@
       "checksum": "d1b96b5e17fe908f15f4d2471b5bc381"
     },
     "NAMESPACE": {
-      "checksum": "40b93b459e22a0f99d00dde671fb04d4"
+      "checksum": "9299834134f4505850c562cdaf284792"
     },
     "R/_disable_autoload.R": {
       "checksum": "9d8f7f20e88b559c046ec1f59fe82cba"
@@ -2808,25 +2808,25 @@
       "checksum": "ae97bdc1cfebbe121f31ed976469f93c"
     },
     "R/app_server.R": {
-      "checksum": "7cb10282240ef3417a9a1edbf74432a8"
+      "checksum": "bb24a6f2f6655a8e73a178163efab665"
     },
     "R/app_ui.R": {
       "checksum": "0a896704725794bcc4e35022dd253d7d"
     },
     "R/data.R": {
-      "checksum": "f7bfc40d123dcbf99291e0939dc1464c"
+      "checksum": "a3d6ca5214119dca98877001953d22a8"
     },
     "R/fct_change.R": {
-      "checksum": "77eb1a3edaf517940498415654a47b2e"
+      "checksum": "31d0431825bae07a13c8f9b732933b2c"
     },
     "R/fct_mfi.R": {
-      "checksum": "4d12263bde70e37ddc5576d988ee40e7"
+      "checksum": "563770e3d3c4f47db70bf6af07e42b93"
     },
     "R/fct_plots.R": {
-      "checksum": "1f069a1302a621afd2cb6312fe413111"
+      "checksum": "3a20ddeac85aaaa77a88606319c944f5"
     },
     "R/mod_about.R": {
-      "checksum": "fb39491ebdc5aa3f5ed9e4a9196ff441"
+      "checksum": "e89a15efe0c8667777aa3bc1a92929b6"
     },
     "R/mod_bar.R": {
       "checksum": "77e1970a4f593f5aaeae642463b7eede"
@@ -2835,13 +2835,13 @@
       "checksum": "27d17c56756e0ace50c5596cf24cc34e"
     },
     "R/mod_country_comp.R": {
-      "checksum": "8b0c1ac8cc7ad8a240d50ee8827b2ac3"
+      "checksum": "76c30b24ba2fb70fdb664b4f17236cdf"
     },
     "R/mod_index_table.R": {
       "checksum": "fab9c2b47dbe64efc8f45a171b91800a"
     },
     "R/mod_indicator_comp.R": {
-      "checksum": "647c17a1f17570a418f485c6aea28530"
+      "checksum": "ff0a430768c1488c24a7f9c07a20caaa"
     },
     "R/mod_map.R": {
       "checksum": "304a56babd470722fef0f3f229761f9b"
@@ -2859,7 +2859,7 @@
       "checksum": "add03e392e3e9f2c8586a7b2a7e3382b"
     },
     "R/utils_helpers.R": {
-      "checksum": "b40e3a96321b580f0333cfad851622d6"
+      "checksum": "4e33b1adb00341e53917e91c837bbbe6"
     }
   },
   "users": null

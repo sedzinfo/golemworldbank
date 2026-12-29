@@ -30,7 +30,9 @@ A data frame with 1,497 rows and 3 columns:
 
 ## Source
 
-World Bank Open Data (<https://data.worldbank.org>), WDISeries.csv.
+WDISeries.csv in the World Development Indicators of the World Bank
+(<https://data.worldbank.org>), under the licenses given in
+[mfi](https://sedzinfo.github.io/golemworldbank/reference/mfi.md).
 
 ## Examples
 

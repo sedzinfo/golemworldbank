@@ -2,24 +2,25 @@
 % Please edit documentation in R/fct_plots.R
 \name{render_index_table}
 \alias{render_index_table}
-\title{Build the indicator index DataTable}
+\title{Render the index of the indicators}
 \usage{
 render_index_table(mfi, indicator_info)
 }
 \arguments{
-\item{mfi}{Data frame of World Bank indicator values, with an
-\verb{Indicator Name} column.}
+\item{mfi}{data frame of World Bank indicator values, with the column \verb{Indicator Name}}
 
-\item{indicator_info}{Data frame with \verb{Indicator Name}, \code{Topic} and
-\code{Definition} columns (see \link{indicator_info}).}
+\item{indicator_info}{data frame with the columns \verb{Indicator Name}, \code{Topic} and
+\code{Definition}, see \link{indicator_info}}
 }
 \value{
-A \code{DT::datatable} htmlwidget.
+\code{DT::datatable} htmlwidget
 }
 \description{
-Lists every indicator of \code{mfi}, in the order it first appears there, with
-its World Bank topic and definition, for the Index tab. The table is one
-long page, which can be searched and sorted.
+Renders the indicators of \code{mfi}, in alphabetical order, with their World Bank
+topics and definitions, as a DataTable for the Index tab.
+}
+\details{
+The table is one long page, which can be searched and sorted.
 }
 \examples{
 render_index_table(mfi = get_mfi_table(), indicator_info = indicator_info)

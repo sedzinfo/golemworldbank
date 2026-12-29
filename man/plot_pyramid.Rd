@@ -7,24 +7,30 @@
 plot_pyramid(mfi_population, country, font_style)
 }
 \arguments{
-\item{mfi_population}{Data frame of population shares by age group and sex
-(long format, with \verb{Country Name}, \code{sex}, \code{age}, \code{Year}, \code{value} columns),
-see \link{mfi_population}.}
+\item{mfi_population}{data frame of population shares by age group and sex in long
+format, with the columns \verb{Country Name}, \code{sex}, \code{age}, \code{Year} and \code{value}, see
+\link{mfi_population}}
 
-\item{country}{Character. Country name to plot.}
+\item{country}{name of the country to plot}
 
-\item{font_style}{A \code{plotly} font list for the layout of the chart; the app
-passes \link{font_style}.}
+\item{font_style}{\code{plotly} font list for the layout of the chart; the app passes
+\link{font_style}}
 }
 \value{
-A \code{plotly} htmlwidget.
+\code{plotly} htmlwidget
 }
 \description{
 Plots, for one country, the share of each five-year age group in the male
-population (bars to the left) and in the female population (to the right),
-animated over \code{Year}, for the Pyramid tab. The male values are negated so
-that the two sexes stand back to back; the labels on the bars show them
-positive, and so do the axis ticks (-5 reads "5\%").
+population (bars to the left) and in the female population (to the right), animated over
+\code{Year}, for the Pyramid tab.
+}
+\details{
+The share is
+\deqn{\frac{n_{ast}}{\sum_a n_{ast}} \times 100}
+for age group \eqn{a}, sex \eqn{s} and year \eqn{t}, where \eqn{n_{ast}} is the
+population. The male values are negated so that the two sexes stand back to back; the
+labels on the bars show them positive, and so do the axis ticks (-4 reads "4\%"). The axis
+stays the same for all the years, and leaves room for the labels of the longest bars.
 }
 \examples{
 plot_pyramid(

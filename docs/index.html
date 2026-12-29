@@ -13,8 +13,8 @@
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="World Bank Indicators Explorer">
-<meta name="description" content="A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.">
-<meta property="og:description" content="A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.">
+<meta name="description" content="A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter and choropleth map views, and tables of the indicators that rose and fell between two years.">
+<meta property="og:description" content="A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter and choropleth map views, and tables of the indicators that rose and fell between two years.">
 <meta property="og:image" content="https://sedzinfo.github.io/golemworldbank/card.png">
 <meta property="og:image:alt" content="golemworldbank: World Bank Indicators Explorer, with the Country Comparison tab showing the population of Bulgaria and Greece">
 </head>
@@ -63,7 +63,7 @@
 <div class="section level2">
 <h2 id="what-it-does">What it does<a class="anchor" aria-label="anchor" href="#what-it-does"></a>
 </h2>
-<p>A Shiny application, built as a <a href="https://thinkr-open.github.io/golem/" class="external-link">golem</a> package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.</p>
+<p>A Shiny application, built as a <a href="https://thinkr-open.github.io/golem/" class="external-link">golem</a> package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter and choropleth map views, and tables of the indicators that rose and fell between two years.</p>
 </div>
 <div class="section level2">
 <h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
@@ -73,9 +73,10 @@
 <li>📊 <strong>Country Comparison</strong>: plot one indicator’s value over time as one line per selected country</li>
 <li>📈 <strong>Indicator Comparison</strong>: plot several indicators’ values over time for a single country</li>
 <li>👥 <strong>Pyramid</strong>: animated population pyramid by age group and sex, for a selected country, over time</li>
-<li>📉 <strong>Barplot</strong>: animated ranked bar chart of one indicator per country, ranked by value in the most recent year</li>
+<li>📉 <strong>Barplot</strong>: animated bar chart race of one indicator: the countries with the largest values, ranked again in every year</li>
 <li>🔍 <strong>Scatterplot</strong>: animated bubble scatter correlating two indicators, bubble size by population, colored by region</li>
 <li>🗺️ <strong>Choropleth</strong>: animated choropleth map of one indicator by country, over time</li>
+<li>🔺 <strong>Change (%)</strong>: tables of the indicators that rose and fell for a country between two years, by percent change</li>
 <li>📋 <strong>Index</strong>: searchable table listing every indicator name available in the data</li>
 <li>ℹ️ <strong>About</strong>: what the app shows, the source and license of the data, and the acknowledgments</li>
 </ul>
@@ -155,7 +156,7 @@
 <div class="section level2">
 <h2 id="update-data">Update data<a class="anchor" aria-label="anchor" href="#update-data"></a>
 </h2>
-<p>In order to update the data: 1. download <a href="https://databank.worldbank.org/data/download/WDI_CSV.zip" class="external-link">WDI_CSV.zip</a> (about 280 MB) into <code>data-raw/</code>: the raw World Bank files are kept out of the repository (they are over GitHub’s 100 MB file limit) 2. run the financial_indicators.R script 3. run the generate_package.R script</p>
+<p>In order to update the data: 1. download <a href="https://databank.worldbank.org/data/download/WDI_CSV.zip" class="external-link">WDI_CSV.zip</a> (about 280 MB) into <code>data-raw/</code>: the raw World Bank files are kept out of the repository (they are over GitHub’s 100 MB file limit) 2. run <code>data-raw/financial_indicators.R</code>, with <code>Rscript data-raw/financial_indicators.R</code> or from RStudio or Positron. It takes about 5 minutes and prints the indicators that are not under CC BY 4.0: check that the <a href="#acknowledgments">Acknowledgments</a> and the About tab credit their source 3. run the generate_package.R script</p>
 <p>The data updates almost yearly so there is no need for frequent updates</p>
 </div>
 <div class="section level2">
@@ -166,13 +167,20 @@
 <li>
 <code>mfi</code> — long-format indicator values, one row per country/indicator/year (<code>Country Code</code>, <code>Country Name</code>, <code>Indicator Name</code>, <code>Year</code>, <code>value</code>), with the names of the countries and indicators stored as codes to keep the file small; <code><a href="reference/get_mfi_table.html">get_mfi_table()</a></code> gives it with the names as text, as the app uses it.</li>
 <li>
-<code>mfi_population</code> — long-format population counts by five-year age group and sex, used by the Pyramid tab.</li>
+<code>mfi_population</code> — the share of each five-year age group in the male and in the female population, in percent, in long format, used by the Pyramid tab.</li>
 <li>
 <code>country_code</code> — country/region reference metadata (region, income group, and other World Bank classifications), used to join region info in the Scatterplot tab.</li>
 <li>
 <code>indicator_info</code> — the World Bank topic and definition of every indicator in <code>mfi</code>, shown in the Index tab.</li>
 </ul>
 <p>Full column-level documentation is available via <code><a href="reference/mfi.html">?mfi</a></code>, <code><a href="reference/get_mfi_table.html">?get_mfi_table</a></code>, <code><a href="reference/mfi_population.html">?mfi_population</a></code>, <code><a href="reference/country_code.html">?country_code</a></code>, and <code><a href="reference/indicator_info.html">?indicator_info</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>
+</h2>
+<p>The data comes from the <a href="https://datatopics.worldbank.org/world-development-indicators/" class="external-link">World Development Indicators</a> of the World Bank, published under the <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">Creative Commons Attribution 4.0</a> license. golemworldbank puts it in long format, uses the short names of the countries, and leaves out the missing values and the regions and income groups, such as “World”.</p>
+<p>Six indicators are not under that license: the arms imports, the arms exports and the four of military expenditure. They are information from the Stockholm International Peace Research Institute (SIPRI) <a href="https://doi.org/10.55163/SAFC1241" class="external-link">Arms Transfers Database</a> and <a href="https://doi.org/10.55163/CQGC9685" class="external-link">Military Expenditure Database</a>. SIPRI’s <a href="https://www.sipri.org/about/terms-and-conditions" class="external-link">terms and conditions</a> apply to them, and commercial use needs a license from SIPRI.</p>
+<p>Thanks to the World Bank and SIPRI for the data, and to the authors of Shiny, golem, plotly, DT and dplyr.</p>
 <hr>
 <p><a href="https://sedzinfo.r-universe.dev/golemworldbank" class="external-link"><img src="https://sedzinfo.r-universe.dev/golemworldbank/badges/version" alt="R-universe"></a> <img src="https://img.shields.io/github/stars/sedzinfo/golemworldbank" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/golemworldbank" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/golemworldbank" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/golemworldbank" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/golemworldbank" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/golemworldbank" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/golemworldbank" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/golemworldbank" alt="License"><img src="https://img.shields.io/github/actions/workflow/status/sedzinfo/golemworldbank/build-tarball.yml" alt="Workflow Status"><img src="https://github.com/sedzinfo/golemworldbank/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></p>
 </div>
@@ -219,7 +227,7 @@
   "@type": "WebApplication",
   "name": "golemworldbank",
   "alternateName": "World Bank Indicators Explorer",
-  "description": "A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.",
+  "description": "A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter and choropleth map views, and tables of the indicators that rose and fell between two years.",
   "url": "https://sedzinfo.shinyapps.io/golemworldbank/",
   "mainEntityOfPage": "https://sedzinfo.github.io/golemworldbank/",
   "applicationCategory": "ReferenceApplication",
@@ -255,6 +263,6 @@
 
 
 
-  <script src="/consent.js" defer></script>
+  <script src="/consent.js" defer></script><script src="/shiny/layout.js" defer></script>
 </body>
 </html>

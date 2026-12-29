@@ -14,7 +14,8 @@ the World Bank gives no short one.}
 }
 }
 \source{
-World Bank Open Data (\url{https://data.worldbank.org}), WDISeries.csv.
+WDISeries.csv in the World Development Indicators of the World Bank
+(\url{https://data.worldbank.org}), under the licenses given in \link{mfi}.
 }
 \usage{
 indicator_info

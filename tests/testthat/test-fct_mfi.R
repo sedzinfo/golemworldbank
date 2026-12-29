@@ -15,6 +15,25 @@ test_that("get_mfi_table() gives the names as text and keeps the table", {
   expect_identical(memory$mfi, table)
 })
 
+test_that("get_dataset() gives the datasets of the package", {
+  expect_identical(get_dataset(name = "mfi"), mfi)
+  expect_identical(get_dataset(name = "mfi_population"), mfi_population)
+  expect_identical(get_dataset(name = "country_code"), country_code)
+  expect_identical(get_dataset(name = "indicator_info"), indicator_info)
+})
+
+test_that("the code doesn't get its data with golemworldbank::", {
+  # renv would list the package as a dependency of itself, and
+  # rsconnect::writeManifest() and rsconnect::deployApp() would stop
+  functions <- Filter(
+    is.function,
+    as.list(asNamespace("golemworldbank"), all.names = TRUE)
+  )
+  expect_gt(length(functions), 0)
+  code <- unlist(lapply(functions, deparse))
+  expect_false(any(grepl("golemworldbank::", code, fixed = TRUE)))
+})
+
 test_that("mfi has one value per country, indicator and year", {
   expect_false(anyNA(mfi$value))
   # the three codes as one number: duplicated() on a data frame of 7.5
@@ -39,6 +58,21 @@ test_that("mfi has countries only, not regions or income groups", {
   ]
   expect_false(anyNA(region))
   expect_true(all(nzchar(region)))
+})
+
+test_that("the countries have the short names of country_code", {
+  short_name <- country_code$`Short Name`[
+    match(levels(mfi$`Country Code`), country_code$`Country Code`)
+  ]
+  expect_setequal(levels(mfi$`Country Name`), short_name)
+  # each at its own code, in every row
+  expect_equal(
+    as.integer(mfi$`Country Name`),
+    match(short_name, levels(mfi$`Country Name`))[
+      as.integer(mfi$`Country Code`)
+    ]
+  )
+  expect_true(all(mfi_population$`Country Name` %in% short_name))
 })
 
 test_that("the Index tab has the topic and definition of every indicator", {
@@ -83,7 +117,7 @@ test_that("the age groups of a country, year and sex add up to 100%", {
 })
 
 test_that("the Scatterplot shows North Korea", {
-  # country_code names it differently, so the region is found by the code
+  # its region is found by the code, not by the name
   korea <- as.character(unique(mfi$`Country Name`[mfi$`Country Code` == "PRK"]))
   built <- plotly::plotly_build(plot_cor(
     mfi = get_mfi_table(),

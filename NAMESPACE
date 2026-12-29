@@ -17,6 +17,13 @@ export(render_change_table)
 export(render_index_table)
 export(run_app)
 import(shiny)
+importFrom(DT,
+  JS,
+  datatable,
+  formatRound,
+  formatStyle,
+  styleInterval
+)
 importFrom(dplyr,"%>%")
 importFrom(golem,
   add_resource_path,
@@ -24,11 +31,22 @@ importFrom(golem,
   favicon,
   with_golem_options
 )
+importFrom(htmlwidgets,onRender)
+importFrom(plotly,
+  animation_opts,
+  config,
+  layout,
+  plot_ly,
+  plotly_build,
+  renderPlotly
+)
 importFrom(shiny,
   onStop,
   shinyApp
 )
 importFrom(stats,
+  approx,
+  ave,
   complete.cases,
   reshape
 )

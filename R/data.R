@@ -1,5 +1,5 @@
 ##########################################################################################
-#
+# WORLD BANK INDICATOR VALUES
 ##########################################################################################
 #' @title World Bank indicator values
 #' @description The values of the World Development Indicators in long format, one row
@@ -14,19 +14,25 @@
 #' @format A data frame with 7,510,137 rows and 5 columns:
 #' \describe{
 #'   \item{Country Code}{Three-letter World Bank code of the country, e.g. "GRC" (factor).}
-#'   \item{Country Name}{Country name, e.g. "Greece" (factor).}
+#'   \item{Country Name}{Country name, e.g. "Greece", the `Short Name` of [country_code]
+#'   (factor).}
 #'   \item{Indicator Name}{Indicator name, e.g. "Population, total" (factor).}
 #'   \item{Year}{Year of observation (factor).}
 #'   \item{value}{Value of the indicator for that country and year.}
 #' }
-#' @source World Bank Open Data (\url{https://data.worldbank.org}).
+#' @source World Development Indicators of the World Bank
+#' (\url{https://data.worldbank.org}), under the CC BY 4.0 license
+#' (\url{https://creativecommons.org/licenses/by/4.0/}). The arms imports, the arms exports
+#' and the four indicators of military expenditure come from the Stockholm International
+#' Peace Research Institute (SIPRI, \url{https://www.sipri.org/databases}), whose terms and
+#' conditions apply to them (\url{https://www.sipri.org/about/terms-and-conditions}).
 #' @examples
 #' \donttest{
 #' head(mfi)
 #' }
 "mfi"
 ##########################################################################################
-#
+# POPULATION BY AGE GROUP AND SEX
 ##########################################################################################
 #' @title Population by age group and sex
 #' @description The share of each five-year age group in the male and in the female
@@ -43,14 +49,16 @@
 #'   \item{unit}{Unit of `value`: always "Percent".}
 #'   \item{sex}{"Male" or "Female".}
 #' }
-#' @source World Bank Open Data (\url{https://data.worldbank.org}).
+#' @source World Development Indicators of the World Bank
+#' (\url{https://data.worldbank.org}), under the CC BY 4.0 license
+#' (\url{https://creativecommons.org/licenses/by/4.0/}).
 #' @examples
 #' \donttest{
 #' head(mfi_population)
 #' }
 "mfi_population"
 ##########################################################################################
-#
+# COUNTRY AND REGION REFERENCE TABLE
 ##########################################################################################
 #' @title Country and region reference table
 #' @description The World Bank metadata of each country and aggregate: its names, region,
@@ -60,14 +68,16 @@
 #' @format A data frame with 265 rows and 31 columns, including
 #' `Country Code`, `Short Name`, `Table Name`, `Long Name`, `Region`, and
 #' `Income Group`.
-#' @source World Bank Open Data (\url{https://data.worldbank.org}).
+#' @source World Development Indicators of the World Bank
+#' (\url{https://data.worldbank.org}), under the CC BY 4.0 license
+#' (\url{https://creativecommons.org/licenses/by/4.0/}).
 #' @examples
 #' \donttest{
 #' head(country_code)
 #' }
 "country_code"
 ##########################################################################################
-#
+# INDICATOR TOPICS AND DEFINITIONS
 ##########################################################################################
 #' @title Indicator topics and definitions
 #' @description World Bank topic and definition of every indicator in [mfi], shown in the
@@ -79,7 +89,8 @@
 #'   \item{Definition}{Short definition of the indicator, or the long one when
 #'   the World Bank gives no short one.}
 #' }
-#' @source World Bank Open Data (\url{https://data.worldbank.org}), WDISeries.csv.
+#' @source WDISeries.csv in the World Development Indicators of the World Bank
+#' (\url{https://data.worldbank.org}), under the licenses given in [mfi].
 #' @examples
 #' \donttest{
 #' head(indicator_info)

@@ -31,32 +31,38 @@ mod_country_comp_ui <- function(id) {
   )
 }
 ##########################################################################################
-#
+# RUN THE COUNTRY COMPARISON TAB SERVER
 ##########################################################################################
-#' @title Country Comparison tab - server
-#' @description Whenever the countries change, offers only the indicators that have a
-#' value for at least one of them (keeping the chosen indicator), and draws
-#' [plot_country_comp()].
-#' @param id Character. Module namespace id, must match the id used in
-#'   [mod_country_comp_ui()].
-#' @param mfi Data frame of World Bank indicator values (long format, with
-#'   `Country Name`, `Indicator Name`, `Year`, `value` columns).
-#' @return None. Called for its side effect of registering the module server.
+#' @title Run the Country Comparison tab server
+#' @description Offers the indicators that have a value for at least one of the picked
+#' countries, in alphabetical order, and draws [plot_country_comp()].
+#' @details The picked indicator stays picked when the countries change.
+#' @param id module namespace id, must match the id used in [mod_country_comp_ui()]
+#' @param mfi data frame of World Bank indicator values in long format, with the columns
+#'   `Country Name`, `Indicator Name`, `Year` and `value`
+#' @return none; called for its side effect of registering the module server
+#' @importFrom plotly renderPlotly
+#' @importFrom stats complete.cases
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   mod_country_comp_server(id = "country_comp", mfi = mfi)
+#' @examplesIf interactive()
+#' # the module on a page of its own
+#' ui <- shiny::fluidPage(
+#'   golemworldbank:::mod_country_comp_ui(id = "country_comp")
+#' )
+#' server <- function(input, output, session) {
+#'   golemworldbank:::mod_country_comp_server(
+#'     id = "country_comp",
+#'     mfi = get_mfi_table()
+#'   )
 #' }
-#' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_country_comp_server <- function(id, mfi) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     observeEvent(input$multiple_country_comp, {
       temp_choice <- mfi[mfi$`Country Name` %in% input$multiple_country_comp, ]
       updateSelectizeInput(session,
         inputId = "indicator_country_comp",
-        choices = unique(temp_choice[complete.cases(temp_choice), "Indicator Name"]),
+        choices = sort(unique(temp_choice[stats::complete.cases(temp_choice), "Indicator Name"])),
         selected = input$indicator_country_comp,
         server = TRUE
       )
@@ -64,7 +70,13 @@ mod_country_comp_server <- function(id, mfi) {
 
     output$plot_country_comp <- plotly::renderPlotly({
       req(input$multiple_country_comp, input$indicator_country_comp, cancelOutput = TRUE)
-      plot_country_comp(mfi, input$multiple_country_comp, input$indicator_country_comp, font_style)
+      plot_country_comp(
+        mfi = mfi,
+        countries = input$multiple_country_comp,
+        indicator = input$indicator_country_comp,
+        font_style = font_style
+      )
     })
   })
+  return(result)
 }

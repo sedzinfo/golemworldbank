@@ -28,8 +28,12 @@ Each chart has a frame per year of its data. Play plays the years one after the 
 
 `plot_pyramid()` draws, for one country, the share of each five-year age group in the male population, to the left, and in the female population, to the right. Its data is `mfi_population`:
 
-```{r pyramid}
-plot_pyramid(mfi_population = mfi_population, country = "Greece", font_style = list(size = 12))
+```{r pyramid, fig.cap = "The population pyramid of Greece. In 1960 its widest bars are those of people under 30, and in 2025 those of people aged 45 to 59 and of women of 80 and over."}
+plot_pyramid(
+  mfi_population = mfi_population,
+  country = "Greece",
+  font_style = list(size = 12)
+)
 ```
 
 The male bars are drawn with negative values, so that the two sexes stand back to back, but the labels on the bars and the axis show them positive. A click on Male or Female in the legend hides or shows its bars, and they stay hidden while the years play.
@@ -38,7 +42,7 @@ The male bars are drawn with negative values, so that the two sexes stand back t
 
 `plot_bar()` ranks the countries by one indicator in every year and draws the largest `top_n` of them as bars, 20 by default. As the years play, a country that overtakes another moves up. Each bar shows the country and its value, to 3 significant digits, and the year is printed large and gray in the bottom right corner. The bar of `country` is red, so you can follow it through the race:
 
-```{r bar, fig.height = 12}
+```{r bar, fig.height = 12, fig.cap = "The 50 countries with the largest GDP. Greece, in red, is number 29 in 1960 and number 51 in 2025, just outside the chart."}
 plot_bar(
   mfi = get_mfi_table(),
   indicator = "GDP (current US$)",
@@ -60,9 +64,9 @@ format_value(n = c(0.0752, 950, 1520, 6020000, -5720000000, 29200000000000))
 
 `plot_cor()` draws every country as a bubble at its values of two indicators: `indicator1` on the x axis and `indicator2` on the y axis. The size of a bubble is the population of the country and its color is the region, which comes from `country_code`. Hover over a bubble for its country and region.
 
-The legend of the regions is wide, and on a page as narrow as this one it leaves little room for the bubbles, so here `plotly::layout()` moves it above the chart. In a wide window, `plot_cor()` alone is enough.
+The legend of the regions is wide, and on a page as narrow as this one it leaves only about half of the width for the bubbles, so here `plotly::layout()` moves it above the chart. In a wide window, `plot_cor()` alone is enough.
 
-```{r cor}
+```{r cor, fig.cap = "The mortality of men against that of infants, with a bubble per country. Both fall over the years."}
 plot_cor(
   mfi = get_mfi_table(),
   country_code = country_code,
@@ -73,13 +77,13 @@ plot_cor(
   plotly::layout(legend = list(orientation = "h", y = 1.02, yanchor = "bottom"))
 ```
 
-A country is in a year's frame only when it has both values and its population in that year. Its region is found by its `Country Code` in `country_code`, so a country named differently there, such as North Korea, still has one. A click on a region in the legend hides or shows its bubbles, and they stay hidden while the years play.
+A country is in a year's frame only when it has both values and its population in that year. Its region is found by its `Country Code` in `country_code`. A click on a region in the legend hides or shows its bubbles, and they stay hidden while the years play.
 
 ## Map
 
 `plot_map()` colors every country of a world map by the value of one indicator. The countries are placed by their three-letter `Country Code`:
 
-```{r map, fig.height = 6}
+```{r map, fig.height = 6, fig.cap = "The population of every country, from dark red (the smallest) through white to dark blue (the largest), on a log scale."}
 plot_map(
   mfi = get_mfi_table(),
   indicator = "Population, total",
@@ -89,23 +93,36 @@ plot_map(
 
 All the years share one color scale, from the lowest to the highest value of any year, so the colors of two years can be compared.
 
+When an indicator has no negative values, as here, the color scale is a log scale: each step of color multiplies the value. It spreads a skewed indicator, such as population, over all the colors, where a linear scale would give almost every country the color of the lowest value. The color bar is titled "log scale" and shows the values, not their logs. A value of 0 gets the color of the smallest positive value. When an indicator has negative values, such as "Net migration", the scale is linear and the color bar has no title.
+
 ## Your own animated charts
 
 The Pause and Stop buttons come from `generate_animation_buttons()`, and the legend clicks that last while the years play from `keep_legend_clicks()`. Both work on any animated plotly chart. Give `generate_animation_buttons()` the name of the first frame, which Stop goes back to:
 
 ```{r own, eval = FALSE}
 d <- data.frame(x = 1:3, y = c(2, 4, 3), year = c("1960", "1961", "1962"))
-p <- plotly::plot_ly(d,
-  x = ~x, y = ~y, frame = ~year,
-  type = "scatter", mode = "markers"
+p <- plotly::plot_ly(
+  d,
+  x = ~x,
+  y = ~y,
+  frame = ~year,
+  type = "scatter",
+  mode = "markers"
 )
-p <- plotly::layout(p, updatemenus = generate_animation_buttons(first_frame = "1960"))
+p <- plotly::layout(
+  p,
+  updatemenus = generate_animation_buttons(first_frame = "1960")
+)
 keep_legend_clicks(p = p)
 ```
 
 Like the line charts, the animated charts are plotly objects, so `htmlwidgets::saveWidget()` saves any of them as a web page:
 
 ```{r save, eval = FALSE}
-map <- plot_map(mfi = get_mfi_table(), indicator = "Population, total", font_style = font_style)
+map <- plot_map(
+  mfi = get_mfi_table(),
+  indicator = "Population, total",
+  font_style = font_style
+)
 htmlwidgets::saveWidget(map, "map.html")
 ```

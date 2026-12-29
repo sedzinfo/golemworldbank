@@ -90,17 +90,18 @@ compute_indicator_change <- function(mfi, country, year1, year2, include_rates =
   )
 }
 ##########################################################################################
-#
+# RENDER A TABLE OF THE INDICATORS THAT CHANGED
 ##########################################################################################
-#' @title Render one table of [compute_indicator_change()] as a DataTable
-#' @description The values of the two years and the change are shown to 3 significant
-#' digits (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers.
-#' The percent change has one decimal, in bold green for an increase and red
-#' for a decrease. The table is one long page with compact rows, like the
-#' Index table.
-#' @param tab One of the data frames returned by [compute_indicator_change()]
-#'   (`increased` or `decreased`).
-#' @return A `DT::datatable` htmlwidget.
+#' @title Render a table of the indicators that changed
+#' @description Renders one table of [compute_indicator_change()] as a DataTable.
+#' @details The values of the two years and the change are shown to 3 significant digits
+#' (6.02M, 1.42B, 0.0752), while sorting still uses the full numbers. The percent change has
+#' one decimal, in bold green for an increase and red for a decrease. The table is one long
+#' page with compact rows.
+#' @param tab one of the data frames returned by [compute_indicator_change()] (`increased` or
+#'   `decreased`)
+#' @return `DT::datatable` htmlwidget
+#' @importFrom DT JS datatable formatRound formatStyle styleInterval
 #' @export
 #' @examples
 #' res <- compute_indicator_change(
@@ -120,6 +121,9 @@ render_change_table <- function(tab) {
   )
   result <- DT::datatable(tab,
     rownames = FALSE,
+    # compact rows by their padding, in DT's own style and (table-sm) in that of Bootstrap 5, which the
+    # app uses: a smaller line height would run the lines of a long name into each other
+    class = "display compact table-sm",
     options = list(
       paging = FALSE, # one long page, like the Index table (no inner scroll box)
       columnDefs = list(list(targets = 1:3, render = compact, className = "dt-right"))
@@ -130,6 +134,5 @@ render_change_table <- function(tab) {
     color = DT::styleInterval(0, c("#B3261E", "#1E7B34")),
     fontWeight = "bold"
   )
-  # same compact rows as the Index table
-  DT::formatStyle(result, names(tab), 0, target = "row", lineHeight = "80%")
+  return(result)
 }

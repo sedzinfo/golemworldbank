@@ -9,7 +9,6 @@
 ^legacy$
 ^app\.R$
 ^\.rscignore$
-^financial_indicators\.R$
 ^generate_package\.R$
 ^golemworldbank\.pdf$
 ^.*\.tar\.gz$

@@ -2,24 +2,24 @@
 % Please edit documentation in R/mod_about.R
 \name{mod_about_ui}
 \alias{mod_about_ui}
-\title{About tab - UI}
+\title{Build the About tab}
 \usage{
 mod_about_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{div} of Shiny UI elements
 }
 \description{
-A static page: what the app shows, where the data comes from,
-the acknowledgments, and the license and links of the package. It has no
-inputs, so it has no module server.
+Builds a static page: what the app shows, where the data comes from, the
+acknowledgments, and the license and links of the package.
+}
+\details{
+The page has no inputs, so it has no module server.
 }
 \examples{
-\dontrun{
-shiny::fluidPage(mod_about_ui(id = "about"))
-}
+shiny::fluidPage(golemworldbank:::mod_about_ui(id = "about"))
 }
 \keyword{internal}

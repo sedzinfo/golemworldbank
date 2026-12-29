@@ -74,7 +74,8 @@ load; <code><a href="get_mfi_table.html">get_mfi_table()</a></code> gives the ta
 <dd><p>Three-letter World Bank code of the country, e.g. "GRC" (factor).</p></dd>
 
 <dt>Country Name</dt>
-<dd><p>Country name, e.g. "Greece" (factor).</p></dd>
+<dd><p>Country name, e.g. "Greece", the <code>Short Name</code> of <a href="country_code.html">country_code</a>
+(factor).</p></dd>
 
 <dt>Indicator Name</dt>
 <dd><p>Indicator name, e.g. "Population, total" (factor).</p></dd>
@@ -89,20 +90,25 @@ load; <code><a href="get_mfi_table.html">get_mfi_table()</a></code> gives the ta
 </dl></div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>World Bank Open Data (<a href="https://data.worldbank.org" class="external-link">https://data.worldbank.org</a>).</p>
+    <p>World Development Indicators of the World Bank
+(<a href="https://data.worldbank.org" class="external-link">https://data.worldbank.org</a>), under the CC BY 4.0 license
+(<a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">https://creativecommons.org/licenses/by/4.0/</a>). The arms imports, the arms exports
+and the four indicators of military expenditure come from the Stockholm International
+Peace Research Institute (SIPRI, <a href="https://www.sipri.org/databases" class="external-link">https://www.sipri.org/databases</a>), whose terms and
+conditions apply to them (<a href="https://www.sipri.org/about/terms-and-conditions" class="external-link">https://www.sipri.org/about/terms-and-conditions</a>).</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mfi</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   Country Code Country Name                                         Indicator Name Year        value</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1          ABW        Aruba                          Population ages 15-64, female 1960 15424.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2          ABW        Aruba Population ages 15-64, female (% of female population) 1960    55.230695</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3          ABW        Aruba     Population ages 25-29, male (% of male population) 1960     6.602952</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4          ABW        Aruba Population ages 30-34, female (% of female population) 1960     6.142911</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5          ABW        Aruba     Population ages 30-34, male (% of male population) 1960     5.699098</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6          ABW        Aruba Population ages 35-39, female (% of female population) 1960     5.072243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   Country Code Country Name                                                Indicator Name Year     value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          ABW        Aruba Adolescent fertility rate (births per 1,000 women ages 15-19) 1960 44.732000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2          ABW        Aruba            Age dependency ratio (% of working-age population) 1960 83.046159</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3          ABW        Aruba       Age dependency ratio, old (% of working-age population) 1960  5.229128</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4          ABW        Aruba     Age dependency ratio, young (% of working-age population) 1960 77.817030</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5          ABW        Aruba                          Aquaculture production (metric tons) 1960  0.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          ABW        Aruba                          Birth rate, crude (per 1,000 people) 1960 32.043000</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
@@ -122,5 +128,5 @@ load; <code><a href="get_mfi_table.html">get_mfi_table()</a></code> gives the ta
 
 
 
-  <script src="/consent.js" defer></script></body></html>
+  <script src="/consent.js" defer></script><script src="/shiny/layout.js" defer></script></body></html>
 

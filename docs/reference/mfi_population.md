@@ -48,7 +48,9 @@ A data frame with 486,948 rows and 7 columns:
 
 ## Source
 
-World Bank Open Data (<https://data.worldbank.org>).
+World Development Indicators of the World Bank
+(<https://data.worldbank.org>), under the CC BY 4.0 license
+(<https://creativecommons.org/licenses/by/4.0/>).
 
 ## Examples
 
@@ -56,11 +58,11 @@ World Bank Open Data (<https://data.worldbank.org>).
 # \donttest{
 head(mfi_population)
 #>   Country Name                                         Indicator Name Year    value   age    unit    sex
-#> 1        Aruba     Population ages 25-29, male (% of male population) 1960 6.602952 25-29 Percent   Male
-#> 2        Aruba Population ages 30-34, female (% of female population) 1960 6.142911 30-34 Percent Female
-#> 3        Aruba     Population ages 30-34, male (% of male population) 1960 5.699098 30-34 Percent   Male
-#> 4        Aruba Population ages 35-39, female (% of female population) 1960 5.072243 35-39 Percent Female
-#> 5        Aruba     Population ages 35-39, male (% of male population) 1960 5.124928 35-39 Percent   Male
-#> 6        Aruba Population ages 40-44, female (% of female population) 1960 4.853813 40-44 Percent Female
+#> 1        Aruba Population ages 00-04, female (% of female population) 1960 14.57218 00-04 Percent Female
+#> 2        Aruba     Population ages 00-04, male (% of male population) 1960 15.63224 00-04 Percent   Male
+#> 3        Aruba Population ages 05-09, female (% of female population) 1960 14.28213 05-09 Percent Female
+#> 4        Aruba     Population ages 05-09, male (% of male population) 1960 15.23402 05-09 Percent   Male
+#> 5        Aruba Population ages 10-14, female (% of female population) 1960 12.57050 10-14 Percent Female
+#> 6        Aruba     Population ages 10-14, male (% of male population) 1960 12.77065 10-14 Percent   Male
 # }
 ```

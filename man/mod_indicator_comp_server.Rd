@@ -2,30 +2,39 @@
 % Please edit documentation in R/mod_indicator_comp.R
 \name{mod_indicator_comp_server}
 \alias{mod_indicator_comp_server}
-\title{Indicator Comparison tab - server}
+\title{Run the Indicator Comparison tab server}
 \usage{
 mod_indicator_comp_server(id, mfi)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_indicator_comp_ui]{mod_indicator_comp_ui()}}.}
+\item{id}{module namespace id, must match the id used in \code{\link[=mod_indicator_comp_ui]{mod_indicator_comp_ui()}}}
 
-\item{mfi}{Data frame of World Bank indicator values (long format, with
-\verb{Country Name}, \verb{Indicator Name}, \code{Year}, \code{value} columns).}
+\item{mfi}{data frame of World Bank indicator values in long format, with the columns
+\verb{Country Name}, \verb{Indicator Name}, \code{Year} and \code{value}}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Whenever the country changes, offers only the indicators that have a
-value for it (keeping the chosen ones), and draws \code{\link[=plot_indicator_comp]{plot_indicator_comp()}}.
+Offers the indicators that have a value for the picked country, in
+alphabetical order, and draws \code{\link[=plot_indicator_comp]{plot_indicator_comp()}}.
+}
+\details{
+The picked indicators stay picked when the country changes.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_indicator_comp_server(id = "indicator_comp", mfi = mfi)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own
+ui <- shiny::fluidPage(
+  golemworldbank:::mod_indicator_comp_ui(id = "indicator_comp")
+)
+server <- function(input, output, session) {
+  golemworldbank:::mod_indicator_comp_server(
+    id = "indicator_comp",
+    mfi = get_mfi_table()
+  )
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

@@ -10,7 +10,9 @@ A data frame with 265 rows and 31 columns, including
 \verb{Income Group}.
 }
 \source{
-World Bank Open Data (\url{https://data.worldbank.org}).
+World Development Indicators of the World Bank
+(\url{https://data.worldbank.org}), under the CC BY 4.0 license
+(\url{https://creativecommons.org/licenses/by/4.0/}).
 }
 \usage{
 country_code
