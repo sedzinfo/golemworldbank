@@ -2799,7 +2799,7 @@
       "checksum": "d1b96b5e17fe908f15f4d2471b5bc381"
     },
     "NAMESPACE": {
-      "checksum": "9299834134f4505850c562cdaf284792"
+      "checksum": "58faf6a09f7fe7bb01108587a2287ac2"
     },
     "R/_disable_autoload.R": {
       "checksum": "9d8f7f20e88b559c046ec1f59fe82cba"
@@ -2823,7 +2823,7 @@
       "checksum": "563770e3d3c4f47db70bf6af07e42b93"
     },
     "R/fct_plots.R": {
-      "checksum": "3a20ddeac85aaaa77a88606319c944f5"
+      "checksum": "25d9b778068d6654cadb595305c28056"
     },
     "R/mod_about.R": {
       "checksum": "e89a15efe0c8667777aa3bc1a92929b6"
@@ -2859,7 +2859,7 @@
       "checksum": "add03e392e3e9f2c8586a7b2a7e3382b"
     },
     "R/utils_helpers.R": {
-      "checksum": "4e33b1adb00341e53917e91c837bbbe6"
+      "checksum": "24864921d6b06290a61b8fbbfa0fa3d1"
     }
   },
   "users": null

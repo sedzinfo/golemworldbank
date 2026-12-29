@@ -5,6 +5,11 @@
 - **Preview card** (`pkgdown/assets/card.png`): its chart is older than the app's: the
   legend is at the top, cut off by the edge, and the y axis has a title. Make it again
   from `man/figures/worldbank1.png`.
+- **First chart drawn twice**: the page opens with one indicator in the picker. Then the
+  server fills the list, which empties the picker for a moment and selects the same
+  indicator again, so the open chart is drawn a second time, about 1.5 seconds after the
+  first. A click on Play in between is lost. In golemeurostat the pickers start empty
+  (`choices = NULL`) and the first chart is drawn once.
 
 ## Release
 
